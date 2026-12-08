@@ -245,7 +245,7 @@
   .legal h5 { margin-top: 1.75rem; font-size: 1rem; font-weight: 700; color: #111827; }
   .legal p { margin-top: .75rem; }
   .legal strong { font-weight: 700; color: #111827; }
-  .legal-table { margin-top: 1.25rem; overflow-x: auto; border: 1px solid rgba(17, 24, 39, .1); border-radius: 1rem; -webkit-overflow-scrolling: touch; }
+  .legal-table { position: relative; margin-top: 1.25rem; overflow-x: auto; border: 1px solid rgba(17, 24, 39, .1); border-radius: 1rem; -webkit-overflow-scrolling: touch; }
   .legal-table:focus-visible { outline: 2px solid #9A6B32; outline-offset: 2px; }
   .legal table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
   .legal th { background: #F3EFE8; text-align: left; vertical-align: top; padding: .75rem 1rem; font-weight: 700; }

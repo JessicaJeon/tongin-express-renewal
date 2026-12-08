@@ -1,0 +1,6 @@
+# 줄바꿈을 LF 로 고정 (Windows 작업 · Vercel 빌드 간 차이 방지)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.docx binary
