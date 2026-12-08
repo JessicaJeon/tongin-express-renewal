@@ -6,8 +6,11 @@
  * - estimator-preset   : GNB 해외이사 · 모달 CTA → Estimator 서비스 선택 (원본 data-preset, m-cta)
  * - apply-estimate     : Estimator 결과 → ApplyForm 자동 입력      (원본 est-apply)
  */
-import type { ServiceId, ServiceModalKey } from './estimate/data';
+import type { OptionId, ServiceId, ServiceModalKey, SizeId } from './estimate/data';
 import type { EstimateResult } from './estimate/calc';
+
+/** 견적기 선택값 (접수 시 서버가 이 값으로 금액을 다시 계산한다) */
+export type EstimateSelectionInput = { svc: ServiceId; size: SizeId; opts: OptionId[] };
 
 export type EstimatePrefill = {
   svcLabel: string;
@@ -17,6 +20,7 @@ export type EstimatePrefill = {
   /** "2,300,000 ~ 3,200,000원" */
   price: string;
   crew: string;
+  input: EstimateSelectionInput;
 };
 
 export type HomeEventMap = {
@@ -38,9 +42,10 @@ export function homeEventType(name: HomeEventName) {
 }
 
 /** calc() 결과 → 폼 자동 입력용 값 */
-export function toPrefill(r: EstimateResult): EstimatePrefill {
+export function toPrefill(r: EstimateResult, input: EstimateSelectionInput): EstimatePrefill {
   return {
     ...r.summary,
+    input,
     pkg: r.pkg,
     price: `${r.priceText}원`,
     crew: r.crew.join(' + '),

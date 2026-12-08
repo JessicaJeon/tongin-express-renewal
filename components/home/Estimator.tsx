@@ -104,7 +104,7 @@ export default function Estimator() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const applyToForm = () => emitHomeEvent('apply-estimate', toPrefill(result));
+  const applyToForm = () => emitHomeEvent('apply-estimate', toPrefill(result, { svc, size, opts: [...opts] }));
 
   return (
     <section id="estimator" className="hanji-texture relative">

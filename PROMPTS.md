@@ -118,7 +118,7 @@ CLAUDE.md 규칙대로 index.html을 Next.js 프로젝트로 이전해줘. 화�
 
 ---
 
-## 5. 견적·상담 폼과 서버 API
+## 5. 견적·상담 폼과 서버 API — ✅ 완료(2026-12-08)
 
 ```
 홈 #apply 폼과 /quote, /customer/contactus, /customer/alliance 폼을 실제로 접수되게 만들어줘.

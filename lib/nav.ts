@@ -130,10 +130,9 @@ export const EXTRA_PAGES: readonly NavPage[] = [
   },
 ];
 
-/** 헤더 · 플로팅 · 드로어 CTA
- *  /quote 페이지 내용이 준비되기 전까지는 홈 견적기로 연결 (2단계 결정, TODO: 5단계 이후 /quote 로 전환) */
+/** 헤더 · 플로팅 · 드로어 CTA — 5단계에서 /quote(견적기 + 신청 폼) 페이지로 전환 */
 export const CTA = {
-  quote: { label: '실시간 무료견적', shortLabel: '무료견적', href: '/#estimator' },
+  quote: { label: '실시간 무료견적', shortLabel: '무료견적', href: '/quote' },
 } as const;
 
 /* ---------------------------------------------------------

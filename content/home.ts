@@ -190,7 +190,8 @@ export const APPLY = {
   description: '간단한 정보만 남겨주시면 지역 전담 매니저가 배정되어 무료 방문 상담 일정을 안내해 드립니다.',
   contacts: { phoneLabel: '대표전화 (연중무휴)', emailLabel: '이메일 문의' },
   steps: ['이사 정보', '연락처', '완료'],
-  prefillTitle: 'AI 시뮬레이터 조건이 반영되었습니다',
+  prefillTitle: 'AI 시뮬레이터 조건이 함께 접수됩니다',
+  prefillRemove: '함께 보내지 않기',
   fields: {
     from: { label: '출발지 주소', placeholder: '예) 서울시 서초구 반포동' },
     to: { label: '도착지 주소', placeholder: '예) 경기도 성남시 분당구' },
@@ -214,6 +215,6 @@ export const APPLY = {
     receiptLabel: '접수번호',
     contactBefore: '전담 매니저 배정 후 ',
     contactAfter: ' 번호로 신속히 연락드리겠습니다.',
-    summaryLabels: { service: '서비스', date: '희망 일자', from: '출발지', to: '도착지', phone: '연락처' },
+    summaryLabels: { service: '서비스', date: '희망 일자', from: '출발지', to: '도착지', phone: '연락처', estimate: '예상 견적' },
   },
 } as const;

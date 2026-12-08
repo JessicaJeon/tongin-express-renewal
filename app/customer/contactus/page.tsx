@@ -1,5 +1,4 @@
-import ComingSoon from '@/components/layout/ComingSoon';
-import PageCta from '@/components/layout/PageCta';
+import SimpleInquiryForm from '@/components/forms/SimpleInquiryForm';
 import SubHero from '@/components/layout/SubHero';
 import { pageMetadata } from '@/lib/nav';
 
@@ -7,13 +6,12 @@ const PATH = '/customer/contactus';
 
 export const metadata = pageMetadata(PATH);
 
-/** /customer/contactus — 준비 중. TODO(3단계): <ComingSoon /> 자리에 페이지 내용 추가 */
+/** /customer/contactus — 고객의소리 접수 (POST /api/inquiry, type: voc) */
 export default function Page() {
   return (
     <main>
       <SubHero path={PATH} />
-      <ComingSoon />
-      <PageCta />
+      <SimpleInquiryForm type="voc" />
     </main>
   );
 }
