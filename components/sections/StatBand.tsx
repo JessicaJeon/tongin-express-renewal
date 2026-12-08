@@ -8,6 +8,8 @@ export type StatItem = {
   unit?: string;
   label: string;
   desc?: string;
+  /** false 면 카운트업·천 단위 쉼표 없이 그대로 표시 (연도 등. 예: 1987) */
+  count?: boolean;
 };
 
 export type StatBandProps = SectionBaseProps & { stats: readonly StatItem[] };
@@ -22,7 +24,7 @@ export default function StatBand({ stats, tone = 'dark', ...heading }: StatBandP
           <Reveal key={s.label} delay={i * 0.06} className={`flex flex-col p-6 sm:p-8 ${dark ? 'bg-ink-900/60' : 'bg-white'}`}>
             <dt className="order-2 mt-2 text-xs font-bold tracking-[0.2em] text-bronze-light">{s.label}</dt>
             <dd className="order-1 font-serif text-4xl font-bold sm:text-5xl">
-              <CountUp to={s.value} />
+              {s.count === false ? <span>{s.value}</span> : <CountUp to={s.value} />}
               {s.unit && <span className={`ml-1 text-2xl sm:text-3xl ${dark ? 'text-bronze-light' : 'text-bronze'}`}>{s.unit}</span>}
             </dd>
             {s.desc && <dd className={`order-3 mt-3 text-[13.5px] leading-relaxed ${dark ? 'text-white/60' : 'text-ink-700/80'}`}>{s.desc}</dd>}

@@ -1,7 +1,12 @@
 import Reveal from '@/components/ui/Reveal';
 import Section, { type SectionBaseProps } from './Section';
 
-export type ProcessStep = { title: string; desc: string };
+export type ProcessStep = {
+  title: string;
+  desc: string;
+  /** 오른쪽 위 보조 표기 (기본: STEP 01). 예: "1924 ~" */
+  meta?: string;
+};
 
 export type ProcessStepsProps = SectionBaseProps & {
   steps: readonly ProcessStep[];
@@ -36,7 +41,7 @@ export default function ProcessSteps({ steps, numbering = 'hanja', tone = 'hanji
                 </span>
               )}
               <span className={`text-[11px] font-semibold tracking-[0.2em] ${dark ? 'text-white/40' : 'text-ink/35'}`}>
-                STEP {String(i + 1).padStart(2, '0')}
+                {s.meta ?? `STEP ${String(i + 1).padStart(2, '0')}`}
               </span>
             </div>
             <h3 className="mt-6 font-serif text-xl font-bold leading-snug">{s.title}</h3>

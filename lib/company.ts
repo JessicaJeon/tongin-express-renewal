@@ -18,6 +18,10 @@ export const COMPANY = {
   emailHref: 'mailto:cs@tonginexp.com',
   kakao: 'https://pf.kakao.com/_xkhIxfj',
   hours: '연중무휴 상담 · 365일',
+  // TODO: 상담 시간 표기 확인 — 기존 사이트 '오시는 길'은 "평일 09:00 – 18:00 · 주말 상담 가능" (위 hours 와 다름)
+  officeHours: '평일 09:00 – 18:00 · 주말 상담 가능',
+  /** 카카오맵 주소 검색 링크 (본사) — 지도 좌표 확정 전까지 주소 검색으로 연결 */
+  mapUrl: `https://map.kakao.com/link/search/${encodeURIComponent('서울특별시 서초구 마방로 48')}`,
   copyright: '© 2026 (주)통인익스프레스. All rights reserved.',
 } as const;
 

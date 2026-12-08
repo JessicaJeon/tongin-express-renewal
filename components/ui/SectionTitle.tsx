@@ -28,7 +28,7 @@ export default function SectionTitle({
   align = 'left',
   tone = 'light',
   // sm:leading-10 — 원본(Tailwind v3)은 sm:text-4xl 이 줄간격 2.5rem 을 함께 적용. v4에서 같은 화면이 되도록 명시
-  titleClassName = 'font-serif text-3xl font-bold leading-snug sm:text-4xl sm:leading-10',
+  titleClassName = 'whitespace-pre-line font-serif text-3xl font-bold leading-snug sm:text-4xl sm:leading-10',
   descriptionClassName,
   className,
 }: SectionTitleProps) {
