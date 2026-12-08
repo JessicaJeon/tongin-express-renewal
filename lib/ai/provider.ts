@@ -145,7 +145,9 @@ export async function generateJson<T>(req: JsonRequest<T>): Promise<T> {
 }
 
 /* ---------------------------------------------------------
-   streamChat — 대화 이력을 받아 답변을 조각(text)으로 흘려준다 (6-B 챗봇용)
+   streamChat — 대화 이력을 받아 답변을 조각(text)으로 흘려준다 (6-B 챗봇)
+   혼잡 대응: 첫 조각이 firstChunkMs(기본 15초) 안에 오지 않거나 오류(503 등)면 중단하고
+   예비 모델(AI_MODEL_CHAT_FALLBACK)로 1회 다시 시도한다. 첫 조각을 받은 뒤에는 모델을 바꾸지 않는다.
 --------------------------------------------------------- */
 
 export type ChatMessage = { role: 'user' | 'assistant'; text: string };
@@ -154,39 +156,100 @@ export type ChatRequest = {
   kind?: AiModelKind;
   system: string;
   messages: ChatMessage[];
-  timeoutMs?: number;
+  /** 첫 조각 대기 한도 (넘으면 예비 모델로) */
+  firstChunkMs?: number;
+  /** 답변 전체 한도 */
+  totalMs?: number;
   maxOutputTokens?: number;
   /** 사용자가 연결을 끊으면 중단 */
   signal?: AbortSignal;
 };
 
-export async function* streamChat(req: ChatRequest): AsyncGenerator<string> {
-  try {
-    const ai = geminiClient();
-    const stream = await ai.interactions.create(
-      {
-        // TODO(6-B): 과부하 시 대체 모델로 넘기기 (첫 조각을 받기 전까지만 가능)
-        model: aiModels(req.kind ?? 'chat')[0],
-        system_instruction: req.system,
-        input: req.messages.map((m) => ({
-          type: m.role === 'user' ? ('user_input' as const) : ('model_output' as const),
-          content: [{ type: 'text' as const, text: m.text }],
-        })),
-        store: false,
-        stream: true,
-        generation_config: { max_output_tokens: req.maxOutputTokens ?? 1024 },
-      },
-      {
-        timeout_ms: req.timeoutMs ?? 30_000,
-        retries: { strategy: 'none' },
-        signal: req.signal,
-      },
-    );
-    for await (const event of stream) {
-      if (event.event_type === 'step.delta' && event.delta.type === 'text') yield event.delta.text;
-      else if (event.event_type === 'error') throw new AiError('upstream', event.error?.message ?? 'stream error');
-    }
-  } catch (err) {
-    throw toAiError(err);
+export type ChatStream = {
+  /** 실제로 답한 모델 */
+  model: string;
+  /** 예비 모델로 넘어갔는지 */
+  fellBack: boolean;
+  chunks: AsyncGenerator<string>;
+};
+
+type SseEvent = { event_type: string; delta?: { type: string; text?: string }; error?: { message?: string } };
+
+/** 이벤트 흐름에서 다음 텍스트 조각 (없으면 null) */
+async function nextText(it: AsyncIterator<SseEvent>): Promise<string | null> {
+  for (;;) {
+    const { value, done } = await it.next();
+    if (done) return null;
+    if (value.event_type === 'step.delta' && value.delta?.type === 'text' && value.delta.text) return value.delta.text;
+    if (value.event_type === 'error') throw new AiError('upstream', value.error?.message ?? 'stream error');
   }
+}
+
+export async function streamChat(req: ChatRequest): Promise<ChatStream> {
+  const models = aiModels(req.kind ?? 'chat').slice(0, 2);
+  const firstChunkMs = req.firstChunkMs ?? 15_000;
+  const totalMs = req.totalMs ?? 60_000;
+  let lastErr: unknown;
+
+  for (let i = 0; i < models.length; i++) {
+    const model = models[i];
+    const ctrl = new AbortController();
+    const abort = () => ctrl.abort(new DOMException('aborted', 'AbortError'));
+    req.signal?.addEventListener('abort', abort, { once: true });
+    const firstTimer = setTimeout(() => ctrl.abort(new DOMException('first chunk timeout', 'TimeoutError')), firstChunkMs);
+    const totalTimer = setTimeout(() => ctrl.abort(new DOMException('total timeout', 'TimeoutError')), totalMs);
+    const cleanup = () => {
+      clearTimeout(firstTimer);
+      clearTimeout(totalTimer);
+      req.signal?.removeEventListener('abort', abort);
+    };
+
+    try {
+      const ai = geminiClient();
+      const stream = await untilAborted(
+        ai.interactions.create(
+          {
+            model,
+            system_instruction: req.system,
+            input: req.messages.map((m) => ({
+              type: m.role === 'user' ? ('user_input' as const) : ('model_output' as const),
+              content: [{ type: 'text' as const, text: m.text }],
+            })),
+            store: false,
+            stream: true,
+            generation_config: { max_output_tokens: req.maxOutputTokens ?? 1024 },
+          },
+          { signal: ctrl.signal, retries: { strategy: 'none' } },
+        ),
+        ctrl.signal,
+      );
+      const it = (stream as AsyncIterable<SseEvent>)[Symbol.asyncIterator]();
+      const first = await untilAborted(nextText(it), ctrl.signal);
+      clearTimeout(firstTimer);
+      if (first === null) throw new AiError('invalid_output', '빈 응답');
+
+      const chunks = (async function* () {
+        try {
+          yield first;
+          for (;;) {
+            const t = await untilAborted(nextText(it), ctrl.signal);
+            if (t === null) break;
+            yield t;
+          }
+        } catch (err) {
+          throw toAiError(err);
+        } finally {
+          cleanup();
+          void it.return?.();
+        }
+      })();
+      return { model, fellBack: i > 0, chunks };
+    } catch (err) {
+      cleanup();
+      lastErr = err;
+      if (req.signal?.aborted) break; // 사용자가 떠남
+      if (i < models.length - 1) console.warn(`[ai] chat ${model} 실패(${err instanceof Error ? err.message.slice(0, 80) : err}) → ${models[i + 1]} 로 다시 시도`);
+    }
+  }
+  throw toAiError(lastErr);
 }

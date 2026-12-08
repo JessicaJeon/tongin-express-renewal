@@ -3,6 +3,7 @@ import { Noto_Serif_KR } from 'next/font/google';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import FloatingCta from '@/components/layout/FloatingCta';
+import { isAiEnabled } from '@/lib/ai/client';
 import './globals.css';
 
 // 제목·한자 넘버링용 명조. 한글 subset은 preload 대상이 아니라 preload: false (next/font 문서 기준)
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <Header />
         {children}
         <Footer />
-        <FloatingCta />
+        <FloatingCta aiEnabled={isAiEnabled()} />
       </body>
     </html>
   );

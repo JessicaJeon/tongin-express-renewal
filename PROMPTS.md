@@ -137,7 +137,7 @@ CLAUDE.md 규칙대로 index.html을 Next.js 프로젝트로 이전해줘. 화�
 
 ---
 
-## 6. AI 기능
+## 6. AI 기능 — ✅ 완료(2026-12-08)
 
 > 2026-12-08 결정: AI 는 Anthropic 이 아니라 **Google Gemini API**(회사 Google AI Studio 키)를 사용한다.
 > SDK `@google/genai` · Interactions API(2026-06 GA) · 호출은 `lib/ai/provider.ts` 의 `generateJson()` / `streamChat()` 두 함수로만.
@@ -157,15 +157,18 @@ A. AI 스마트 견적 고도화 (/quote, 홈 #estimator) — ✅ 완료(2026-12
 - 입력에 전화번호·주소가 보이면 AI로 보내기 전에 가리고 신청 폼으로 안내
 - 결과 화면에 "예상 금액이며 방문 견적 후 확정됩니다" 안내 고정
 
-B. AI 상담 챗봇 (모든 페이지 우하단)
+B. AI 상담 챗봇 (모든 페이지 우하단) — ✅ 완료(2026-12-08)
 AI 호출은 6-A에서 만든 lib/ai/provider.ts 의 streamChat()(Gemini, AI_MODEL_CHAT)으로 해줘.
-- app/api/chat/route.ts, 스트리밍 응답
-- 시스템 프롬프트: content/ai/knowledge.md(서비스 소개·FAQ·피해보상규정 요약·연락처)를 근거로만 답하게
-  - 모르는 내용·정확한 가격·계약 조건·보상 판단은 답하지 말고 1899-0123 / 카카오톡 상담으로 안내
-  - 개인정보(전화번호·주소)를 대화에 남기지 않게 안내, 받은 경우 견적 폼으로 유도
-- 대화 5턴 이상이면 "상담원 연결" 버튼 노출
-- 요청 제한(IP당 분당 횟수), 입력 길이 제한, 오류 시 대체 문구 — lib/ai/guard.ts 재사용
-- content/ai/knowledge.md는 4·5단계 콘텐츠와 기존 사이트 FAQ를 참고해서 초안 작성 → 내가 검토할 수 있게 TODO 표시
+- 모델 혼잡 대응: AI_MODEL_CHAT(기본 gemini-3.8-flash) 실패 또는 첫 응답 15초 초과 시 AI_MODEL_CHAT_FALLBACK(기본 gemini-3.6-flash)으로 1회 재시도,
+  그래도 실패하면 "지금은 답변이 어렵습니다. 1899-0123으로 연락 주세요"
+- 위치: FloatingCta 빈 슬롯(데스크톱 세로 버튼 맨 아래 / 모바일 하단 바 위 우측), 데스크톱 우하단 팝업 · 모바일 전체 화면, ESC·포커스 관리, 추천 질문 4개
+- app/api/chat/route.ts, 스트리밍 응답(NDJSON)
+- 답변 근거: lib/ai/knowledge.ts 가 기존 콘텐츠(lib/company.ts, content/pages/*, content/board/faq.json, content/legal/regulation.md 요약, lib/nav.ts)로
+  지식 문서를 자동 조립('use cache' + cacheLife('days'), TODO·샘플 제외). FAQ는 질문과 관련된 상위 8개만 넣음
+- 시스템 프롬프트(lib/ai/prompts/chat.ts): 합쇼체, 지식 문서로만 답변, 가격·계약·보상 판단·일정 확정은 무료견적/1899-0123/카카오톡 안내,
+  관련 페이지 링크 버튼, 개인정보는 가리고(lib/ai/pii.ts) 견적 폼으로 유도, 무관한 질문·지시 변경 요청·경쟁사 비교 거절
+- 대화 기록은 sessionStorage만(서버 저장 없음), IP당 분당 10회 · 하루 AI_DAILY_LIMIT 공유 · 메시지 500자 · 최대 20턴
+- 5턴 이상이면 "상담원 연결(전화·카톡)" 버튼, 패널 하단 고지 "AI 안내는 참고용이며 정확한 내용은 상담원을 통해 확인해 주세요"
 ```
 
 ---

@@ -17,6 +17,15 @@ export const AI_DEFAULT_MODELS: Record<AiModelKind, readonly string[]> = {
   chat: ['gemini-3.8-flash'],
 };
 
+/** 챗봇 예비 모델 (AI_MODEL_CHAT_FALLBACK, 쉼표 목록 가능) — 문서상 Stable */
+export const AI_DEFAULT_CHAT_FALLBACK: readonly string[] = ['gemini-3.6-flash'];
+
+const splitList = (v: string | undefined) =>
+  (v ?? '')
+    .split(',')
+    .map((m) => m.trim())
+    .filter(Boolean);
+
 /** 키가 설정되어 있는지 — 없으면 AI 버튼을 숨기고 기존 기능만 동작 */
 export function isAiEnabled(): boolean {
   return Boolean(process.env.GEMINI_API_KEY?.trim());
@@ -24,12 +33,12 @@ export function isAiEnabled(): boolean {
 
 /** 시도할 모델 순서 */
 export function aiModels(kind: AiModelKind): string[] {
-  const env = kind === 'fast' ? process.env.AI_MODEL_FAST : process.env.AI_MODEL_CHAT;
-  const list = (env ?? '')
-    .split(',')
-    .map((m) => m.trim())
-    .filter(Boolean);
-  return list.length ? list : [...AI_DEFAULT_MODELS[kind]];
+  const env = splitList(kind === 'fast' ? process.env.AI_MODEL_FAST : process.env.AI_MODEL_CHAT);
+  const main = env.length ? env : [...AI_DEFAULT_MODELS[kind]];
+  if (kind === 'fast') return main;
+  // 챗봇: 기본 모델 → 예비 모델 순서 (중복 제거)
+  const fallback = splitList(process.env.AI_MODEL_CHAT_FALLBACK);
+  return [...new Set([...main, ...(fallback.length ? fallback : AI_DEFAULT_CHAT_FALLBACK)])];
 }
 
 let client: GoogleGenAI | null = null;

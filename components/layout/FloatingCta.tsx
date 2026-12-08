@@ -1,13 +1,18 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { ArrowUp, ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, MessageCircle, MessagesSquare, Phone } from 'lucide-react';
+import { CHAT_UI } from '@/content/ai/chat';
 import { COMPANY } from '@/lib/company';
 import { CTA } from '@/lib/nav';
 
 const TOP_THRESHOLD = 400;
+
+/** AI 상담 창 — 처음 열 때만 코드를 불러온다 (모든 페이지 로딩에 영향 없음) */
+const ChatPanel = dynamic(() => import('@/components/chat/ChatPanel'), { ssr: false });
 
 /**
  * 홈의 #apply(신청 폼)가 화면에 보이는지 감시.
@@ -31,12 +36,32 @@ function ApplyWatcher({ onChange }: { onChange: (visible: boolean) => void }) {
  * - md 이상: 우하단 세로 버튼 — 맨 위로(400px 이후) · 전화 · 카카오톡 · 무료견적
  * - md 미만: 하단 고정 바 — 전화 걸기 · 카톡 상담 · 무료견적 (body 하단 여백은 layout 에서)
  * - #apply 폼이 보이면 무료견적 버튼 숨김
- * - 6단계 AI 챗봇 자리: 데스크톱은 이 세로 스택의 맨 아래 슬롯, 모바일은 하단 바 바로 위 우측
+ * - AI 상담(6-B, aiEnabled 일 때만): 데스크톱은 이 세로 스택의 맨 아래, 모바일은 하단 바 바로 위 우측
  *   (bottom: calc(4rem + safe-area + 12px)) — 두 경우 모두 기존 버튼과 겹치지 않는다
  */
-export default function FloatingCta() {
+export default function FloatingCta({ aiEnabled = false }: { /** GEMINI_API_KEY 가 있을 때만 AI 상담 버튼 (layout 에서 넘김) */ aiEnabled?: boolean }) {
   const [showTop, setShowTop] = useState(false);
   const [applyVisible, setApplyVisible] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatLoaded, setChatLoaded] = useState(false);
+  const lastLauncher = useRef<HTMLButtonElement | null>(null);
+
+  const openChat = (e: React.MouseEvent<HTMLButtonElement>) => {
+    lastLauncher.current = e.currentTarget;
+    setChatLoaded(true);
+    setChatOpen(true);
+  };
+  const restoreFocus = useRef(false);
+  const closeChat = () => {
+    restoreFocus.current = true;
+    setChatOpen(false);
+  };
+  // 닫힌 뒤(버튼이 다시 보인 뒤) 연 버튼으로 포커스를 돌려준다
+  useEffect(() => {
+    if (chatOpen || !restoreFocus.current) return;
+    restoreFocus.current = false;
+    lastLauncher.current?.focus({ preventScroll: true });
+  }, [chatOpen]);
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > TOP_THRESHOLD);
@@ -98,8 +123,37 @@ export default function FloatingCta() {
         >
           {CTA.quote.shortLabel} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-        {/* TODO(6단계): AI 챗봇 버튼은 이 아래 슬롯에 추가 */}
+        {aiEnabled && (
+          <button
+            type="button"
+            onClick={openChat}
+            aria-label={CHAT_UI.launcherLabel}
+            aria-haspopup="dialog"
+            aria-expanded={chatOpen}
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white shadow-soft transition hover:bg-ink-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
+          >
+            <MessagesSquare className="h-4 w-4 text-bronze-light" aria-hidden="true" /> {CHAT_UI.launcher}
+          </button>
+        )}
       </div>
+
+      {/* ===== 모바일: AI 상담 버튼 (하단 바 바로 위 우측) ===== */}
+      {aiEnabled && (
+        <button
+          type="button"
+          onClick={openChat}
+          aria-label={CHAT_UI.launcherLabel}
+          aria-haspopup="dialog"
+          aria-expanded={chatOpen}
+          className={`fixed right-4 z-40 h-13 w-13 place-items-center rounded-full bg-ink text-white shadow-soft md:hidden print:hidden ${chatOpen ? 'hidden' : 'grid'}`}
+          style={{ bottom: 'calc(4rem + env(safe-area-inset-bottom) + 12px)' }}
+        >
+          <MessagesSquare className="h-5 w-5 text-bronze-light" aria-hidden="true" />
+          <span className="sr-only">{CHAT_UI.launcher}</span>
+        </button>
+      )}
+
+      {aiEnabled && chatLoaded && <ChatPanel open={chatOpen} onClose={closeChat} />}
 
       {/* ===== 모바일 (md 미만): 하단 고정 바 ===== */}
       <nav
