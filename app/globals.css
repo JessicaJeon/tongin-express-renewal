@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* =========================================================
+   Design tokens — CLAUDE.md 2장 (원본: _legacy/index.html tailwind.config)
+   bg-ink, text-ink-700, bg-ink/50, text-bronze-light, bg-hanji-deep,
+   font-serif, shadow-soft, shadow-glow 등이 원본과 같은 이름으로 동작한다.
+========================================================= */
+@theme {
+  --color-ink: #111827;
+  --color-ink-700: #374151;
+  --color-ink-800: #1F2937;
+  --color-ink-900: #0B1120;
+
+  --color-bronze: #9A6B32;
+  --color-bronze-light: #C49A5E;
+  --color-bronze-pale: #F1E6D6;
+  --color-bronze-dark: #7A5225;
+
+  --color-hanji: #FAF8F5;
+  --color-hanji-deep: #F3EFE8;
+
+  /* Pretendard: CDN(app/layout.tsx) · Noto Serif KR: next/font/google → --font-noto-serif-kr */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif-kr), "Noto Serif KR", serif;
+
+  --shadow-soft: 0 10px 40px -12px rgba(17, 24, 39, .18);
+  --shadow-glow: 0 0 0 1px rgba(196, 154, 94, .35), 0 20px 60px -20px rgba(154, 107, 50, .45);
+
+  /* v3(원본 CDN)과 같은 blur 단계 유지: v4 기본값은 sm=8px 이라 원본(4px)과 다름 */
+  --blur-sm: 4px;
+}
+
+/* =========================================================
+   Base — 원본 html/body 규칙 + Tailwind v3 → v4 기본값 차이 보정
+========================================================= */
+@layer base {
+  html {
+    scroll-padding-top: 88px;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+
+  /* v3 기본: border 색 gray-200 (v4는 currentColor) */
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  /* v3 기본: placeholder gray-400 */
+  input::placeholder, textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+  /* v3 기본: 버튼 커서 pointer */
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* =========================================================
+   Components — 원본 <style> 이전
+========================================================= */
+@layer components {
+  /* Hanji texture + heritage patterns */
+  .hanji-texture {
+    background-color: #FAF8F5;
+    background-image:
+      radial-gradient(rgba(154, 107, 50, .05) 1px, transparent 1px),
+      radial-gradient(rgba(17, 24, 39, .03) 1px, transparent 1px);
+    background-size: 22px 22px, 37px 37px;
+    background-position: 0 0, 11px 7px;
+  }
+  .hero-bg {
+    background:
+      radial-gradient(1200px 600px at 85% 10%, rgba(154, 107, 50, .28), transparent 60%),
+      radial-gradient(900px 500px at 0% 100%, rgba(196, 154, 94, .12), transparent 60%),
+      linear-gradient(180deg, #0B1120 0%, #111827 100%);
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 70% 40%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 30%, transparent 75%);
+  }
+  .glass {
+    background: linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04));
+    border: 1px solid rgba(255, 255, 255, .14);
+    /* 표준 속성을 마지막에: CSS 최적화 단계가 같은 속성으로 보고 마지막 값만 남김 (-webkit- 만 남으면 Chrome에서 blur 안 됨) */
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .glass-strong {
+    background: linear-gradient(145deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .06));
+    border: 1px solid rgba(255, 255, 255, .2);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+  }
+  .gold-text {
+    background: linear-gradient(100deg, #E3C08A 0%, #C49A5E 40%, #9A6B32 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .seal {
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid #9A6B32;
+    color: #9A6B32;
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 22px;
+    transform: rotate(-3deg);
+    background: rgba(154, 107, 50, .04);
+  }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Chips / toggles */
+  .chip { transition: all .2s ease; }
+  .chip[aria-pressed="true"] { background: #111827; color: #fff; border-color: #111827; box-shadow: 0 8px 20px -10px rgba(17, 24, 39, .6); }
+  .chip[aria-pressed="true"] .chip-sub { color: #C49A5E; }
+  .opt input:checked + .opt-box { border-color: #9A6B32; background: #FBF6EF; box-shadow: 0 0 0 3px rgba(154, 107, 50, .12); }
+  .opt input:checked + .opt-box .opt-check { background: #9A6B32; border-color: #9A6B32; color: #fff; }
+  .opt input:focus-visible + .opt-box { outline: 2px solid #9A6B32; outline-offset: 2px; }
+  .region[aria-pressed="true"] { background: #9A6B32; color: #fff; border-color: #9A6B32; }
+
+  /* Number flip */
+  .flash { animation: flash .5s ease; }
+
+  /* Pulse dot */
+  .pulse-dot { position: relative; }
+  .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 9999px; border: 2px solid currentColor; opacity: .6; animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite; }
+
+  /* Route / floating */
+  .route-path { stroke-dasharray: 6 6; animation: dash 1.6s linear infinite; }
+  .floaty { animation: floaty 6s ease-in-out infinite; }
+  .floaty-2 { animation: floaty 7s ease-in-out infinite .8s; }
+
+  /* Modal (1-B에서 사용) */
+  #modal { transition: opacity .25s ease; }
+  #modal.hidden-modal { opacity: 0; pointer-events: none; }
+  #modal .modal-panel { transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  #modal.hidden-modal .modal-panel { transform: translateY(24px) scale(.98); }
+
+  /* Stepper (1-B에서 사용) */
+  .step-dot[data-state="active"] { background: #111827; color: #fff; border-color: #111827; }
+  .step-dot[data-state="done"] { background: #9A6B32; color: #fff; border-color: #9A6B32; }
+  .step-bar-fill { transition: width .5s ease; }
+  .field { transition: border-color .2s, box-shadow .2s; }
+  .field:focus { outline: none; border-color: #9A6B32; box-shadow: 0 0 0 4px rgba(154, 107, 50, .12); }
+  .field.err { border-color: #DC2626; box-shadow: 0 0 0 4px rgba(220, 38, 38, .08); }
+
+  /* Mobile drawer */
+  #drawer { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  #drawer.closed { transform: translateX(100%); }
+
+  /* Scrollbar for chip rows */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* =========================================================
+   헤더 상태 — 레이어 밖(unlayered)에 둔다.
+   Tailwind v4 에서는 utilities 레이어(text-white/80 등)가 components 레이어보다
+   항상 우선하므로, 스크롤 후 색 전환이 적용되려면 레이어 밖이어야 한다.
+========================================================= */
+/* Header state */
+#header.scrolled {
+  background: rgba(250, 248, 245, .88);
+  box-shadow: 0 1px 0 rgba(17, 24, 39, .06), 0 8px 30px -12px rgba(17, 24, 39, .12);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+#header.scrolled .hdr-text { color: #111827; }
+#header.scrolled .hdr-sub { color: #6B7280; }
+#header.scrolled .hdr-link { color: #374151; }
+#header.scrolled .hdr-link:hover { color: #9A6B32; }
+#header.scrolled .hdr-phone { border-color: rgba(17, 24, 39, .15); color: #111827; background: #fff; }
+#header.scrolled .hdr-burger { color: #111827; border-color: rgba(17, 24, 39, .15); }
+/* 이미지 로고 전환 (components/layout/Logo.tsx variant="auto") */
+.logo-on-light { display: none; }
+#header.scrolled .logo-on-dark { display: none; }
+#header.scrolled .logo-on-light { display: block; }
+/* GNB 드롭다운 — 열림 상태는 DesktopNav 가 .open 으로 제어 (호버·포커스·150ms 지연 닫힘) */
+.nav-dd { opacity: 0; visibility: hidden; transform: translate(-50%, 6px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+.nav-dd.open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+/* 현재 페이지 메뉴 활성 표시 */
+.hdr-link.is-active { color: #fff; }
+.hdr-link.is-active::after {
+  content: ""; position: absolute; left: .75rem; right: .75rem; bottom: 2px;
+  height: 2px; border-radius: 2px; background: #C49A5E;
+}
+#header.scrolled .hdr-link.is-active { color: #9A6B32; }
+#header.scrolled .hdr-link.is-active::after { background: #9A6B32; }
+
+/* =========================================================
+   Keyframes (원본과 같은 이름 — Tailwind 기본 ping은 이 정의로 대체됨)
+========================================================= */
+@keyframes flash {
+  0% { opacity: .2; transform: translateY(4px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ping {
+  75%, 100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes route {
+  from { stroke-dashoffset: 300; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* =========================================================
+   Reduced motion
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   법적 문서 본문 (.legal — lib/legal.ts 가 md 를 변환한 HTML)
+   원문 공백을 그대로 보이도록 white-space: pre-wrap
+========================================================= */
+@layer components {
+  .legal { color: #1F2937; font-size: 15px; line-height: 1.85; }
+  .legal p, .legal td, .legal th, .legal h2, .legal h3, .legal h4, .legal h5 { white-space: pre-wrap; }
+  .legal .legal-title { margin-top: 2rem; font-family: var(--font-serif); font-size: 1.625rem; font-weight: 700; line-height: 1.4; color: #111827; }
+  .legal h3 { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgba(17, 24, 39, .1); font-family: var(--font-serif); font-size: 1.375rem; font-weight: 700; line-height: 1.4; color: #111827; }
+  .legal h4 { margin-top: 2.5rem; font-size: .8125rem; font-weight: 700; letter-spacing: .12em; color: #9A6B32; }
+  .legal h5 { margin-top: 1.75rem; font-size: 1rem; font-weight: 700; color: #111827; }
+  .legal p { margin-top: .75rem; }
+  .legal strong { font-weight: 700; color: #111827; }
+  .legal-table { margin-top: 1.25rem; overflow-x: auto; border: 1px solid rgba(17, 24, 39, .1); border-radius: 1rem; -webkit-overflow-scrolling: touch; }
+  .legal-table:focus-visible { outline: 2px solid #9A6B32; outline-offset: 2px; }
+  .legal table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+  .legal th { background: #F3EFE8; text-align: left; vertical-align: top; padding: .75rem 1rem; font-weight: 700; }
+  .legal td { vertical-align: top; padding: .75rem 1rem; border-top: 1px solid rgba(17, 24, 39, .08); }
+  .legal th + th, .legal td + td { border-left: 1px solid rgba(17, 24, 39, .08); }
+}
+
+@media print {
+  .legal { font-size: 11pt; }
+  .legal-table { overflow: visible; border-radius: 0; }
+  .legal table { min-width: 0; }
+  .legal h3, .legal h4, .legal h5 { break-after: avoid; }
+  .legal tr { break-inside: avoid; }
+}

@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>통인익스프레스 | 100년의 신뢰, 한국 최초 포장이사 — 프리미엄을 위한 프리미엄</title>
+  <meta name="description" content="Since 1924. 통인익스프레스 — 포장·운송·배치·7일 무상 사후관리까지 단 하나의 베테랑 전담팀이 끝까지 책임집니다." />
+
+  <!-- Fonts: Noto Serif KR (Google Fonts) + Pretendard (jsDelivr CDN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { DEFAULT: '#111827', 800: '#1F2937', 700: '#374151', 900: '#0B1120' },
+            bronze: { DEFAULT: '#9A6B32', light: '#C49A5E', pale: '#F1E6D6', dark: '#7A5225' },
+            hanji: { DEFAULT: '#FAF8F5', deep: '#F3EFE8' }
+          },
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif KR"', 'serif']
+          },
+          boxShadow: {
+            soft: '0 10px 40px -12px rgba(17,24,39,.18)',
+            glow: '0 0 0 1px rgba(196,154,94,.35), 0 20px 60px -20px rgba(154,107,50,.45)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    html { scroll-padding-top: 88px; }
+    body { font-family: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+    .font-serif { font-family: "Noto Serif KR", serif; }
+
+    /* Hanji texture + heritage patterns */
+    .hanji-texture {
+      background-color: #FAF8F5;
+      background-image:
+        radial-gradient(rgba(154,107,50,.05) 1px, transparent 1px),
+        radial-gradient(rgba(17,24,39,.03) 1px, transparent 1px);
+      background-size: 22px 22px, 37px 37px;
+      background-position: 0 0, 11px 7px;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(1200px 600px at 85% 10%, rgba(154,107,50,.28), transparent 60%),
+        radial-gradient(900px 500px at 0% 100%, rgba(196,154,94,.12), transparent 60%),
+        linear-gradient(180deg, #0B1120 0%, #111827 100%);
+    }
+    .grid-lines {
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 70% 40%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 30%, transparent 75%);
+    }
+    .glass {
+      background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    .glass-strong {
+      background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+    }
+    .gold-text {
+      background: linear-gradient(100deg, #E3C08A 0%, #C49A5E 40%, #9A6B32 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .seal {
+      width: 52px; height: 52px; border: 1.5px solid #9A6B32; color: #9A6B32;
+      display: grid; place-items: center; border-radius: 4px; font-family: "Noto Serif KR", serif; font-weight: 700;
+      font-size: 22px; transform: rotate(-3deg); background: rgba(154,107,50,.04);
+    }
+
+    /* Header state */
+    #header.scrolled { background: rgba(250,248,245,.88); box-shadow: 0 1px 0 rgba(17,24,39,.06), 0 8px 30px -12px rgba(17,24,39,.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    #header.scrolled .hdr-text { color: #111827; }
+    #header.scrolled .hdr-sub { color: #6B7280; }
+    #header.scrolled .hdr-link { color: #374151; }
+    #header.scrolled .hdr-link:hover { color: #9A6B32; }
+    #header.scrolled .hdr-phone { border-color: rgba(17,24,39,.15); color: #111827; background: #fff; }
+    #header.scrolled .hdr-burger { color: #111827; border-color: rgba(17,24,39,.15); }
+    .nav-item:hover .nav-dd, .nav-item:focus-within .nav-dd { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    .nav-dd { opacity: 0; visibility: hidden; transform: translate(-50%, 6px); transition: all .2s ease; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Chips / toggles */
+    .chip { transition: all .2s ease; }
+    .chip[aria-pressed="true"] { background: #111827; color: #fff; border-color: #111827; box-shadow: 0 8px 20px -10px rgba(17,24,39,.6); }
+    .chip[aria-pressed="true"] .chip-sub { color: #C49A5E; }
+    .opt input:checked + .opt-box { border-color: #9A6B32; background: #FBF6EF; box-shadow: 0 0 0 3px rgba(154,107,50,.12); }
+    .opt input:checked + .opt-box .opt-check { background: #9A6B32; border-color: #9A6B32; color: #fff; }
+    .opt input:focus-visible + .opt-box { outline: 2px solid #9A6B32; outline-offset: 2px; }
+    .region[aria-pressed="true"] { background: #9A6B32; color: #fff; border-color: #9A6B32; }
+
+    /* Number flip */
+    .flash { animation: flash .5s ease; }
+    @keyframes flash { 0% { opacity: .2; transform: translateY(4px); } 100% { opacity: 1; transform: none; } }
+
+    /* Pulse dot */
+    .pulse-dot { position: relative; }
+    .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 9999px; border: 2px solid currentColor; opacity: .6; animation: ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+    @keyframes ping { 75%, 100% { transform: scale(1.9); opacity: 0; } }
+
+    /* Progress route animation */
+    @keyframes route { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }
+    .route-path { stroke-dasharray: 6 6; animation: dash 1.6s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -24; } }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .floaty { animation: floaty 6s ease-in-out infinite; }
+    .floaty-2 { animation: floaty 7s ease-in-out infinite .8s; }
+
+    /* Modal */
+    #modal { transition: opacity .25s ease; }
+    #modal.hidden-modal { opacity: 0; pointer-events: none; }
+    #modal .modal-panel { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+    #modal.hidden-modal .modal-panel { transform: translateY(24px) scale(.98); }
+
+    /* Stepper */
+    .step-dot[data-state="active"] { background: #111827; color: #fff; border-color: #111827; }
+    .step-dot[data-state="done"] { background: #9A6B32; color: #fff; border-color: #9A6B32; }
+    .step-bar-fill { transition: width .5s ease; }
+    .field { transition: border-color .2s, box-shadow .2s; }
+    .field:focus { outline: none; border-color: #9A6B32; box-shadow: 0 0 0 4px rgba(154,107,50,.12); }
+    .field.err { border-color: #DC2626; box-shadow: 0 0 0 4px rgba(220,38,38,.08); }
+
+    /* Mobile drawer */
+    #drawer { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    #drawer.closed { transform: translateX(100%); }
+
+    /* Scrollbar for chip rows */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-hanji text-ink">
+
+<!-- =========================================================
+     1. STICKY HEADER (GNB)
+========================================================== -->
+<header id="header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+  <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
+    <!-- Logo -->
+    <a href="#top" class="group flex items-center gap-3 shrink-0" aria-label="통인익스프레스 홈">
+      <span class="grid h-10 w-10 place-items-center rounded-[6px] border border-bronze-light/60 bg-bronze/10 font-serif text-lg font-bold text-bronze-light">通</span>
+      <span class="leading-tight">
+        <span class="hdr-text block font-serif text-[15px] font-bold tracking-[0.18em] text-white transition-colors">TONG-IN EXPRESS</span>
+        <span class="hdr-sub block text-[11px] tracking-wide text-white/60 transition-colors">통인익스프레스 · Since 1924</span>
+      </span>
+    </a>
+
+    <!-- Center Nav -->
+    <nav class="hidden xl:flex items-center gap-1 text-[14.5px] font-medium" aria-label="주 메뉴">
+      <div class="nav-item relative"><a href="#about" class="hdr-link block px-3 py-2 text-white/80 hover:text-white transition-colors">회사소개</a></div>
+      <div class="nav-item relative">
+        <a href="#services" class="hdr-link flex items-center gap-1 px-3 py-2 text-white/80 hover:text-white transition-colors">이사서비스 <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i></a>
+        <div class="nav-dd absolute left-1/2 top-full w-48 rounded-xl border border-ink/5 bg-white p-2 shadow-soft">
+          <a href="#services" data-open-modal="family" class="block rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-hanji hover:text-bronze">국내이사 (가정·기업)</a>
+          <a href="#estimator" data-preset="overseas" class="block rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-hanji hover:text-bronze">해외이사</a>
+        </div>
+      </div>
+      <div class="nav-item relative">
+        <a href="#services" class="hdr-link flex items-center gap-1 px-3 py-2 text-white/80 hover:text-white transition-colors">보관이사 <i data-lucide="chevron-down" class="h-3.5 w-3.5"></i></a>
+        <div class="nav-dd absolute left-1/2 top-full w-48 rounded-xl border border-ink/5 bg-white p-2 shadow-soft">
+          <a href="#services" data-open-modal="storage" class="block rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-hanji hover:text-bronze">실내창고 (항온·항습)</a>
+          <a href="#services" data-open-modal="storage" class="block rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-hanji hover:text-bronze">실외창고 (대형 컨테이너)</a>
+        </div>
+      </div>
+      <div class="nav-item relative"><a href="#services" data-open-modal="care" class="hdr-link block px-3 py-2 text-white/80 hover:text-white transition-colors">토탈홈케어</a></div>
+      <div class="nav-item relative"><a href="https://tonginland.com/" target="_blank" rel="noopener" class="hdr-link block px-3 py-2 text-white/80 hover:text-white transition-colors">부동산서비스</a></div>
+      <div class="nav-item relative"><a href="#network" class="hdr-link block px-3 py-2 text-white/80 hover:text-white transition-colors">전국네트워크</a></div>
+      <div class="nav-item relative"><a href="#apply" class="hdr-link block px-3 py-2 text-white/80 hover:text-white transition-colors">고객참여</a></div>
+    </nav>
+
+    <!-- Right CTA -->
+    <div class="flex items-center gap-2">
+      <a href="tel:18990123" class="hdr-phone hidden md:inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-sm font-semibold text-white transition-colors">
+        <i data-lucide="phone" class="h-4 w-4 text-bronze-light"></i> 1899-0123
+      </a>
+      <a href="#estimator" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-bronze px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-bronze-dark">
+        실시간 무료견적 <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+      </a>
+      <button id="burger" class="hdr-burger xl:hidden grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div id="drawer-backdrop" class="fixed inset-0 z-[60] hidden bg-ink/50 backdrop-blur-sm"></div>
+<aside id="drawer" class="closed fixed right-0 top-0 z-[61] flex h-full w-[86%] max-w-sm flex-col bg-hanji shadow-2xl" aria-label="모바일 메뉴">
+  <div class="flex items-center justify-between border-b border-ink/10 px-6 py-5">
+    <div>
+      <p class="font-serif text-sm font-bold tracking-[0.18em]">TONG-IN EXPRESS</p>
+      <p class="text-xs text-ink-700/70">통인익스프레스 · Since 1924</p>
+    </div>
+    <button id="drawer-close" class="grid h-10 w-10 place-items-center rounded-full border border-ink/10" aria-label="메뉴 닫기"><i data-lucide="x" class="h-5 w-5"></i></button>
+  </div>
+  <nav class="flex-1 overflow-y-auto px-3 py-4 text-[15px]">
+    <a href="#about" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3.5 hover:bg-white">회사소개 <i data-lucide="chevron-right" class="h-4 w-4 text-ink/30"></i></a>
+    <a href="#services" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3.5 hover:bg-white">이사서비스 <span class="text-xs text-ink/40">국내·해외이사</span></a>
+    <a href="#services" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3.5 hover:bg-white">보관이사 <span class="text-xs text-ink/40">실내·실외창고</span></a>
+    <a href="#services" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3.5 hover:bg-white">토탈홈케어 <i data-lucide="chevron-right" class="h-4 w-4 text-ink/30"></i></a>
+    <a href="https://tonginland.com/" target="_blank" rel="noopener" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3.5 hover:bg-white">부동산서비스 <i data-lucide="chevron-right" class="h-4 w-4 text-ink/30"></i></a>
+    <a href="#network" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3.5 hover:bg-white">전국네트워크 <i data-lucide="chevron-right" class="h-4 w-4 text-ink/30"></i></a>
+    <a href="#apply" class="drawer-link flex items-center justify-between rounded-xl px-4 py-3.5 hover:bg-white">고객참여 <i data-lucide="chevron-right" class="h-4 w-4 text-ink/30"></i></a>
+  </nav>
+  <div class="space-y-2 border-t border-ink/10 p-5">
+    <a href="tel:18990123" class="flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white py-3 font-semibold"><i data-lucide="phone" class="h-4 w-4 text-bronze"></i> 대표전화 1899-0123</a>
+    <a href="#estimator" class="drawer-link flex items-center justify-center gap-2 rounded-full bg-bronze py-3 font-semibold text-white">실시간 무료견적 <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+  </div>
+</aside>
+
+<main id="top">
+
+<!-- =========================================================
+     2. HERO
+========================================================== -->
+<section class="hero-bg relative overflow-hidden pt-[76px] text-white">
+  <div class="grid-lines pointer-events-none absolute inset-0"></div>
+  <!-- giant serif watermark -->
+  <div class="pointer-events-none absolute -right-10 bottom-[-60px] select-none font-serif text-[220px] font-black leading-none text-white/[0.03] sm:text-[320px]">1924</div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:px-8 lg:pb-28 lg:pt-20">
+    <!-- Copy -->
+    <div class="reveal">
+      <p class="mb-6 flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-bronze-light sm:text-xs">
+        <span class="h-px w-8 bg-bronze-light"></span> TONG-IN EXPRESS · SINCE 1924 <span class="hidden text-white/50 sm:inline">(100 YEARS OF TRUST)</span>
+      </p>
+      <h1 class="font-serif text-[38px] font-bold leading-[1.22] tracking-tight sm:text-5xl lg:text-[58px]">
+        한 번의 의뢰,<br />완벽한 이사.<br />
+        <span class="gold-text">프리미엄을 위한 프리미엄</span>
+      </h1>
+      <p class="mt-7 max-w-xl text-[15.5px] leading-relaxed text-white/70 sm:text-lg">
+        1924년부터 한 길. 포장·운송·배치·7일 무상 사후관리까지<br class="hidden sm:block" />
+        단 하나의 <strong class="font-semibold text-white">베테랑 전담팀</strong>이 끝까지 책임집니다.
+      </p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href="#estimator" class="inline-flex items-center justify-center gap-2 rounded-full bg-bronze px-7 py-4 text-[15px] font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:bg-bronze-dark">
+          <i data-lucide="sparkles" class="h-4 w-4"></i> AI 스마트 견적 시작하기
+        </a>
+        <a href="#services" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-4 text-[15px] font-semibold text-white transition hover:bg-white/10">
+          서비스 둘러보기 <i data-lucide="arrow-down" class="h-4 w-4"></i>
+        </a>
+      </div>
+      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-white/55">
+        <span class="flex items-center gap-2"><i data-lucide="award" class="h-4 w-4 text-bronze-light"></i> 한국 최초 포장이사</span>
+        <span class="flex items-center gap-2"><i data-lucide="shield-check" class="h-4 w-4 text-bronze-light"></i> 이사화물 배상 책임보험</span>
+        <span class="flex items-center gap-2"><i data-lucide="map-pin" class="h-4 w-4 text-bronze-light"></i> 전국 17개 시·도</span>
+      </div>
+    </div>
+
+    <!-- Glassmorphism Mockup: Smart Moving Control & 1:1 Manager Care -->
+    <div class="reveal relative mx-auto w-full max-w-[540px]" style="transition-delay:.15s">
+      <div class="absolute -inset-6 rounded-[36px] bg-bronze/20 blur-3xl"></div>
+
+      <div class="glass-strong relative rounded-[28px] p-5 shadow-2xl sm:p-6">
+        <!-- top bar -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="grid h-8 w-8 place-items-center rounded-lg bg-bronze/90 font-serif text-sm font-bold">通</span>
+            <div>
+              <p class="text-[13px] font-semibold">통인 스마트 이사 관제</p>
+              <p class="text-[11px] text-white/50">Order #TI-20261211-084</p>
+            </div>
+          </div>
+          <span class="flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
+            <span class="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400 text-emerald-400"></span> LIVE
+          </span>
+        </div>
+
+        <!-- grid -->
+        <div class="mt-5 grid grid-cols-6 gap-3">
+          <!-- Manager card -->
+          <div class="glass col-span-6 flex items-center gap-4 rounded-2xl p-4 sm:col-span-4">
+            <div class="relative">
+              <div class="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-bronze-light to-bronze-dark font-serif text-xl font-bold">김</div>
+              <span class="absolute -bottom-0.5 -right-0.5 grid h-5 w-5 place-items-center rounded-full border-2 border-ink bg-emerald-400"><i data-lucide="check" class="h-3 w-3 text-ink"></i></span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold tracking-wider text-bronze-light">1:1 전담 매니저</p>
+              <p class="truncate text-[15px] font-semibold">김통인 팀장 <span class="font-normal text-white/50">· 경력 21년</span></p>
+              <p class="mt-0.5 text-[12px] text-white/60">전담 팀장 배정 완료 · 오늘 09:12</p>
+            </div>
+          </div>
+          <!-- Score -->
+          <div class="glass col-span-3 rounded-2xl p-4 sm:col-span-2">
+            <p class="text-[11px] text-white/55">고객 만족도</p>
+            <p class="mt-1 font-serif text-2xl font-bold">4.9<span class="text-sm text-white/50">/5</span></p>
+            <div class="mt-1 flex gap-0.5 text-bronze-light">
+              <i data-lucide="star" class="h-3 w-3 fill-current"></i><i data-lucide="star" class="h-3 w-3 fill-current"></i><i data-lucide="star" class="h-3 w-3 fill-current"></i><i data-lucide="star" class="h-3 w-3 fill-current"></i><i data-lucide="star" class="h-3 w-3 fill-current"></i>
+            </div>
+          </div>
+          <!-- Crew -->
+          <div class="glass col-span-3 rounded-2xl p-4 sm:hidden">
+            <p class="text-[11px] text-white/55">투입 인력</p>
+            <p class="mt-1 font-serif text-2xl font-bold">6<span class="text-sm text-white/50">명</span></p>
+            <p class="text-[11px] text-white/55">패커4 · 주방1 · 팀장1</p>
+          </div>
+
+          <!-- Route / Timeline -->
+          <div class="glass col-span-6 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-[12px]">
+              <span class="flex items-center gap-1.5 text-white/70"><i data-lucide="map-pin" class="h-3.5 w-3.5 text-bronze-light"></i> 서초구 반포동</span>
+              <span class="text-white/40">23.4km</span>
+              <span class="flex items-center gap-1.5 text-white/70">성남시 분당구 <i data-lucide="flag" class="h-3.5 w-3.5 text-bronze-light"></i></span>
+            </div>
+            <svg viewBox="0 0 300 36" class="mt-2 h-9 w-full" aria-hidden="true">
+              <path d="M6 26 C 70 4, 120 34, 170 16 S 260 6, 294 20" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+              <path class="route-path" d="M6 26 C 70 4, 120 34, 170 16" fill="none" stroke="#C49A5E" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="6" cy="26" r="4" fill="#C49A5E"/><circle cx="170" cy="16" r="6" fill="#fff"/><circle cx="170" cy="16" r="3" fill="#9A6B32"/><circle cx="294" cy="20" r="4" fill="rgba(255,255,255,.4)"/>
+            </svg>
+            <div class="mt-3 grid grid-cols-4 gap-1.5 text-center text-[10.5px] sm:text-[11px]">
+              <div><div class="mb-1.5 h-1 rounded-full bg-bronze-light"></div><span class="text-white/80">포장</span></div>
+              <div><div class="mb-1.5 h-1 rounded-full bg-bronze-light"></div><span class="text-white/80">운송 중</span></div>
+              <div><div class="mb-1.5 h-1 rounded-full bg-white/15"></div><span class="text-white/45">배치</span></div>
+              <div><div class="mb-1.5 h-1 rounded-full bg-white/15"></div><span class="text-white/45">사후점검</span></div>
+            </div>
+          </div>
+
+          <!-- Badges -->
+          <div class="col-span-6 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div class="glass flex items-center gap-2 rounded-xl px-3 py-2.5 text-[12px]"><i data-lucide="user-check" class="h-4 w-4 shrink-0 text-bronze-light"></i> 전담 팀장 배정 완료</div>
+            <div class="glass flex items-center gap-2 rounded-xl px-3 py-2.5 text-[12px]"><i data-lucide="package-check" class="h-4 w-4 shrink-0 text-bronze-light"></i> 특수 포장재 100% 정품</div>
+            <div class="glass flex items-center gap-2 rounded-xl px-3 py-2.5 text-[12px]"><i data-lucide="calendar-check" class="h-4 w-4 shrink-0 text-bronze-light"></i> 7일 무상 사후점검</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- floating chips -->
+      <div class="floaty glass absolute -left-4 top-24 hidden rounded-2xl px-4 py-3 text-[12px] shadow-xl lg:block">
+        <p class="text-white/50">투입 인력</p>
+        <p class="font-semibold">패커 4 · 주방이모 1 · 팀장 1</p>
+      </div>
+      <div class="floaty-2 glass absolute -right-4 -bottom-5 hidden items-center gap-2 rounded-2xl px-4 py-3 text-[12px] shadow-xl sm:flex">
+        <i data-lucide="shield-check" class="h-5 w-5 text-bronze-light"></i>
+        <div><p class="text-white/50">파손·분실</p><p class="font-semibold">책임보험 100% 보장</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     3. BY THE NUMBERS
+========================================================== -->
+<section id="about" class="hanji-texture border-b border-ink/5">
+  <div class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+    <div class="reveal mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="mb-3 text-xs font-semibold tracking-[0.25em] text-bronze">BY THE NUMBERS</p>
+        <h2 class="font-serif text-3xl font-bold leading-snug sm:text-4xl">숫자로 증명하는<br class="sm:hidden" /> 한 세기의 신뢰</h2>
+      </div>
+      <p class="max-w-md text-[15px] leading-relaxed text-ink-700/80">1924년 서울 통인동에서 시작된 한 길. 세대를 넘어 이어진 고객의 신뢰가 오늘의 통인익스프레스를 만들었습니다.</p>
+    </div>
+
+    <div class="grid grid-cols-2 border-l border-t border-ink/10 lg:grid-cols-4">
+      <div class="reveal group border-b border-r border-ink/10 bg-white/60 p-6 transition hover:bg-white sm:p-8">
+        <p class="text-[11px] font-semibold tracking-widest text-ink/40">01 / 04</p>
+        <p class="mt-6 font-serif text-4xl font-bold sm:text-5xl"><span class="counter" data-to="100">0</span><span class="text-bronze">+</span></p>
+        <p class="mt-1 text-xs font-bold tracking-[0.2em] text-bronze">YEARS</p>
+        <p class="mt-4 text-[13.5px] leading-relaxed text-ink-700/80">1924년 창립 이래<br />한 길의 신뢰</p>
+      </div>
+      <div class="reveal group border-b border-r border-ink/10 bg-white/60 p-6 transition hover:bg-white sm:p-8" style="transition-delay:.08s">
+        <p class="text-[11px] font-semibold tracking-widest text-ink/40">02 / 04</p>
+        <p class="mt-6 font-serif text-4xl font-bold sm:text-5xl"><span class="counter" data-to="17">0</span><span class="ml-1 text-2xl sm:text-3xl">개</span></p>
+        <p class="mt-1 text-xs font-bold tracking-[0.2em] text-bronze">시·도</p>
+        <p class="mt-4 text-[13.5px] leading-relaxed text-ink-700/80">전국 직영·가맹<br />네트워크 커버리지</p>
+      </div>
+      <div class="reveal group border-b border-r border-ink/10 bg-white/60 p-6 transition hover:bg-white sm:p-8" style="transition-delay:.16s">
+        <p class="text-[11px] font-semibold tracking-widest text-ink/40">03 / 04</p>
+        <p class="mt-6 font-serif text-4xl font-bold sm:text-5xl"><span class="counter" data-to="365">0</span><span class="ml-1 text-2xl sm:text-3xl">일</span></p>
+        <p class="mt-1 text-xs font-bold tracking-[0.2em] text-bronze">ALL YEAR</p>
+        <p class="mt-4 text-[13.5px] leading-relaxed text-ink-700/80">연중무휴 1:1<br />전담 매니저 상담 운영</p>
+      </div>
+      <div class="reveal group border-b border-r border-ink/10 bg-white/60 p-6 transition hover:bg-white sm:p-8" style="transition-delay:.24s">
+        <p class="text-[11px] font-semibold tracking-widest text-ink/40">04 / 04</p>
+        <p class="mt-6 font-serif text-4xl font-bold sm:text-5xl"><span class="counter" data-to="7">0</span><span class="ml-1 text-2xl sm:text-3xl">일 무상</span></p>
+        <p class="mt-1 text-xs font-bold tracking-[0.2em] text-bronze">AFTER CARE</p>
+        <p class="mt-4 text-[13.5px] leading-relaxed text-ink-700/80">이사 완료 후<br />사후 점검 책임 케어</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     4. OUR SERVICES
+========================================================== -->
+<section id="services" class="bg-white">
+  <div class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+    <div class="reveal mb-14 text-center">
+      <p class="mb-3 text-xs font-semibold tracking-[0.25em] text-bronze">OUR SERVICES</p>
+      <h2 class="font-serif text-3xl font-bold leading-snug sm:text-4xl">삶의 모든 이동에,<br class="sm:hidden" /> 통인의 기준을</h2>
+      <p class="mx-auto mt-4 max-w-xl text-[15px] text-ink-700/75">가정부터 기업, 보관과 홈케어까지. 100년의 노하우를 네 가지 프리미엄 서비스로 정제했습니다.</p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Card template x4 -->
+      <article class="reveal group relative flex flex-col overflow-hidden rounded-3xl border border-ink/10 bg-hanji p-7 transition duration-300 hover:-translate-y-1.5 hover:border-bronze/40 hover:shadow-soft">
+        <div class="flex items-start justify-between">
+          <span class="seal">壹</span>
+          <i data-lucide="home" class="h-7 w-7 text-ink/25 transition group-hover:text-bronze"></i>
+        </div>
+        <p class="mt-8 text-[11px] font-semibold tracking-[0.2em] text-bronze">FAMILY MOVING</p>
+        <h3 class="mt-1.5 font-serif text-2xl font-bold">가정이사</h3>
+        <p class="mt-3 flex-1 text-[14px] leading-relaxed text-ink-700/80">베테랑 전담팀의 프리미엄 포장이사. 소중한 살림과 가구를 맞춤 보호하고 새 집에 정리정돈까지.</p>
+        <button data-open-modal="family" class="mt-7 inline-flex items-center gap-1.5 self-start border-b border-ink/30 pb-0.5 text-[13px] font-semibold tracking-wide transition group-hover:border-bronze group-hover:text-bronze">view detail <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
+      </article>
+
+      <article class="reveal group relative flex flex-col overflow-hidden rounded-3xl border border-ink/10 bg-hanji p-7 transition duration-300 hover:-translate-y-1.5 hover:border-bronze/40 hover:shadow-soft" style="transition-delay:.06s">
+        <div class="flex items-start justify-between">
+          <span class="seal">貳</span>
+          <i data-lucide="building-2" class="h-7 w-7 text-ink/25 transition group-hover:text-bronze"></i>
+        </div>
+        <p class="mt-8 text-[11px] font-semibold tracking-[0.2em] text-bronze">OFFICE MOVING</p>
+        <h3 class="mt-1.5 font-serif text-2xl font-bold">기업이사</h3>
+        <p class="mt-3 flex-1 text-[14px] leading-relaxed text-ink-700/80">업무 공백 없는 사무실·법인 이전. 주말·야간 작업, IT 서버와 보안 문서까지 동선을 설계합니다.</p>
+        <button data-open-modal="office" class="mt-7 inline-flex items-center gap-1.5 self-start border-b border-ink/30 pb-0.5 text-[13px] font-semibold tracking-wide transition group-hover:border-bronze group-hover:text-bronze">view detail <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
+      </article>
+
+      <article class="reveal group relative flex flex-col overflow-hidden rounded-3xl border border-ink/10 bg-hanji p-7 transition duration-300 hover:-translate-y-1.5 hover:border-bronze/40 hover:shadow-soft" style="transition-delay:.12s">
+        <div class="flex items-start justify-between">
+          <span class="seal">參</span>
+          <i data-lucide="warehouse" class="h-7 w-7 text-ink/25 transition group-hover:text-bronze"></i>
+        </div>
+        <p class="mt-8 text-[11px] font-semibold tracking-[0.2em] text-bronze">STORAGE MOVING</p>
+        <h3 class="mt-1.5 font-serif text-2xl font-bold">보관이사</h3>
+        <p class="mt-3 flex-1 text-[14px] leading-relaxed text-ink-700/80">항온·항습 실내창고와 대형 실외창고. 입주 일정이 엇갈려도 살림은 안심하고 맡기세요.</p>
+        <button data-open-modal="storage" class="mt-7 inline-flex items-center gap-1.5 self-start border-b border-ink/30 pb-0.5 text-[13px] font-semibold tracking-wide transition group-hover:border-bronze group-hover:text-bronze">view detail <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
+      </article>
+
+      <article class="reveal group relative flex flex-col overflow-hidden rounded-3xl border border-ink bg-ink p-7 text-white transition duration-300 hover:-translate-y-1.5 hover:shadow-soft" style="transition-delay:.18s">
+        <div class="flex items-start justify-between">
+          <span class="seal !border-bronze-light !text-bronze-light">肆</span>
+          <i data-lucide="sparkles" class="h-7 w-7 text-white/25 transition group-hover:text-bronze-light"></i>
+        </div>
+        <p class="mt-8 text-[11px] font-semibold tracking-[0.2em] text-bronze-light">TOTAL HOME CARE</p>
+        <h3 class="mt-1.5 font-serif text-2xl font-bold">토탈홈케어</h3>
+        <p class="mt-3 flex-1 text-[14px] leading-relaxed text-white/70">입주 청소, 전문 정리수납, 가구 재배치까지. 이사 다음 날부터 일상이 바로 시작됩니다.</p>
+        <button data-open-modal="care" class="mt-7 inline-flex items-center gap-1.5 self-start border-b border-white/30 pb-0.5 text-[13px] font-semibold tracking-wide transition group-hover:border-bronze-light group-hover:text-bronze-light">view detail <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     5. AI SMART ESTIMATOR
+========================================================== -->
+<section id="estimator" class="hanji-texture relative">
+  <div class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+    <div class="reveal mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="mb-3 flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-bronze"><i data-lucide="cpu" class="h-4 w-4"></i> AI SMART ESTIMATOR</p>
+        <h2 class="font-serif text-3xl font-bold leading-snug sm:text-4xl">AI 스마트 간편 견적 시뮬레이터</h2>
+        <p class="mt-3 text-[15px] text-ink-700/75">세 번의 클릭으로 투입 인력, 작업 시간, 예상 견적을 바로 확인하세요.</p>
+      </div>
+      <button id="est-reset" class="inline-flex items-center gap-2 self-start rounded-full border border-ink/15 bg-white px-4 py-2 text-sm font-medium text-ink-700 transition hover:border-bronze hover:text-bronze md:self-auto">
+        <i data-lucide="rotate-ccw" class="h-4 w-4"></i> 초기화
+      </button>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+      <!-- Inputs -->
+      <div class="reveal space-y-6 rounded-3xl border border-ink/10 bg-white p-6 shadow-soft sm:p-8">
+        <!-- Step 1 -->
+        <div>
+          <div class="mb-4 flex items-center gap-3">
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-ink text-xs font-bold text-white">1</span>
+            <h3 class="font-semibold">서비스 유형</h3>
+          </div>
+          <div id="svc-group" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3" role="group" aria-label="서비스 유형">
+            <!-- injected -->
+          </div>
+        </div>
+        <hr class="border-ink/5" />
+        <!-- Step 2 -->
+        <div>
+          <div class="mb-4 flex items-center gap-3">
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-ink text-xs font-bold text-white">2</span>
+            <h3 class="font-semibold">평형 / 규모</h3>
+            <span id="size-hint" class="text-xs text-ink/40"></span>
+          </div>
+          <div id="size-group" class="grid grid-cols-2 gap-2.5 sm:grid-cols-4" role="group" aria-label="평형">
+            <!-- injected -->
+          </div>
+        </div>
+        <hr class="border-ink/5" />
+        <!-- Step 3 -->
+        <div>
+          <div class="mb-4 flex items-center gap-3">
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-ink text-xs font-bold text-white">3</span>
+            <h3 class="font-semibold">추가 케어 옵션</h3>
+            <span class="text-xs text-ink/40">복수 선택 가능</span>
+          </div>
+          <div id="opt-group" class="grid gap-2.5 sm:grid-cols-2">
+            <!-- injected -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <aside class="reveal lg:sticky lg:top-24 lg:self-start" style="transition-delay:.1s">
+        <div class="relative overflow-hidden rounded-3xl bg-ink p-6 text-white shadow-2xl sm:p-8">
+          <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-bronze/30 blur-3xl"></div>
+          <div class="relative">
+            <div class="flex items-center justify-between">
+              <p class="flex items-center gap-2 text-[12px] font-semibold tracking-[0.18em] text-bronze-light"><span class="pulse-dot h-1.5 w-1.5 rounded-full bg-bronze-light text-bronze-light"></span> 실시간 AI 분석 결과</p>
+              <span id="r-tier" class="rounded-full border border-bronze-light/40 px-2.5 py-0.5 text-[11px] font-semibold text-bronze-light">PREMIUM</span>
+            </div>
+
+            <p class="mt-6 text-[12px] text-white/50">추천 패키지</p>
+            <p id="r-package" class="mt-1 font-serif text-2xl font-bold leading-snug">통인 시그니처 패밀리 30</p>
+
+            <div class="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+              <p class="text-[12px] text-white/50">예상 견적 범위 <span class="text-white/30">(VAT 별도)</span></p>
+              <p class="mt-1 font-serif text-[28px] font-bold leading-tight sm:text-3xl"><span id="r-price" class="gold-text">2,300,000 ~ 3,200,000</span><span class="ml-1 text-base text-white/60">원</span></p>
+              <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div id="r-bar" class="h-full rounded-full bg-gradient-to-r from-bronze to-bronze-light transition-all duration-500" style="width:50%"></div></div>
+            </div>
+
+            <dl class="mt-5 grid grid-cols-2 gap-3">
+              <div class="col-span-2 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                <dt class="flex items-center gap-1.5 text-[12px] text-white/50"><i data-lucide="users" class="h-3.5 w-3.5"></i> 추천 투입 인력</dt>
+                <dd id="r-crew" class="mt-1 text-[15px] font-semibold">전문 패커 4명 + 주방이모 1명</dd>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                <dt class="flex items-center gap-1.5 text-[12px] text-white/50"><i data-lucide="clock" class="h-3.5 w-3.5"></i> 예상 작업 시간</dt>
+                <dd id="r-time" class="mt-1 text-[15px] font-semibold">약 7~8시간</dd>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                <dt class="flex items-center gap-1.5 text-[12px] text-white/50"><i data-lucide="truck" class="h-3.5 w-3.5"></i> 추천 차량</dt>
+                <dd id="r-truck" class="mt-1 text-[15px] font-semibold">5톤 1대</dd>
+              </div>
+            </dl>
+
+            <ul id="r-includes" class="mt-5 space-y-2 text-[13px] text-white/70"></ul>
+
+            <button id="est-apply" class="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-bronze py-4 text-[15px] font-semibold text-white shadow-glow transition hover:bg-bronze-dark">
+              이 조건으로 1분 견적 신청하기 <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+            </button>
+            <p class="mt-3 text-center text-[11px] text-white/40">※ 시뮬레이션 결과이며, 실제 견적은 전문가 방문 상담 후 확정됩니다.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     6. HOW IT WORKS & NETWORK
+========================================================== -->
+<section id="network" class="bg-white">
+  <div class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+    <!-- Process -->
+    <div class="reveal mb-12 text-center">
+      <p class="mb-3 text-xs font-semibold tracking-[0.25em] text-bronze">HOW IT WORKS</p>
+      <h2 class="font-serif text-3xl font-bold leading-snug sm:text-4xl">단 네 걸음이면 충분합니다</h2>
+    </div>
+
+    <ol class="relative grid gap-5 md:grid-cols-4">
+      <div class="pointer-events-none absolute left-[12%] right-[12%] top-[46px] hidden h-px bg-gradient-to-r from-bronze/0 via-bronze/40 to-bronze/0 md:block"></div>
+      <li class="reveal relative rounded-3xl border border-ink/10 bg-hanji p-6 text-center">
+        <span class="relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-full border border-bronze bg-white font-serif text-xl font-bold text-bronze">壹</span>
+        <p class="mt-5 text-[11px] font-semibold tracking-widest text-ink/40">STEP 01</p>
+        <h3 class="mt-1 font-semibold">온라인 견적 1분 신청</h3>
+        <p class="mt-2 text-[13px] leading-relaxed text-ink-700/70">AI 시뮬레이터로 조건을 고르고 연락처만 남기면 끝.</p>
+      </li>
+      <li class="reveal relative rounded-3xl border border-ink/10 bg-hanji p-6 text-center" style="transition-delay:.08s">
+        <span class="relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-full border border-bronze bg-white font-serif text-xl font-bold text-bronze">貳</span>
+        <p class="mt-5 text-[11px] font-semibold tracking-widest text-ink/40">STEP 02</p>
+        <h3 class="mt-1 font-semibold">전문가 무료 방문 상담</h3>
+        <p class="mt-2 text-[13px] leading-relaxed text-ink-700/70">전담 매니저가 직접 방문해 짐량과 동선을 정밀 진단.</p>
+      </li>
+      <li class="reveal relative rounded-3xl border border-ink/10 bg-hanji p-6 text-center" style="transition-delay:.16s">
+        <span class="relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-full border border-bronze bg-white font-serif text-xl font-bold text-bronze">參</span>
+        <p class="mt-5 text-[11px] font-semibold tracking-widest text-ink/40">STEP 03</p>
+        <h3 class="mt-1 font-semibold">베테랑 팀 안전 운송</h3>
+        <p class="mt-2 text-[13px] leading-relaxed text-ink-700/70">정품 특수 포장재와 무진동 차량으로 안전하게.</p>
+      </li>
+      <li class="reveal relative rounded-3xl border border-bronze bg-ink p-6 text-center text-white" style="transition-delay:.24s">
+        <span class="relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-full border border-bronze-light bg-ink font-serif text-xl font-bold text-bronze-light">肆</span>
+        <p class="mt-5 text-[11px] font-semibold tracking-widest text-white/40">STEP 04</p>
+        <h3 class="mt-1 font-semibold">7일 무상 사후 케어</h3>
+        <p class="mt-2 text-[13px] leading-relaxed text-white/65">이사 후 7일간 설치·배치 불편 사항을 무상 점검.</p>
+      </li>
+    </ol>
+
+    <!-- Network -->
+    <div class="reveal mt-20 grid overflow-hidden rounded-[32px] border border-ink/10 lg:grid-cols-[1fr_1.1fr]">
+      <div class="bg-ink p-7 text-white sm:p-10">
+        <p class="mb-3 text-xs font-semibold tracking-[0.25em] text-bronze-light">NATIONWIDE NETWORK</p>
+        <h3 class="font-serif text-2xl font-bold leading-snug sm:text-3xl">전국 17개 시·도,<br />어디서나 같은 통인의 품질</h3>
+        <p class="mt-4 text-[14px] leading-relaxed text-white/60">권역을 선택하면 담당 센터와 주요 커버 지역을 확인할 수 있습니다.</p>
+
+        <div id="region-group" class="no-scrollbar mt-7 flex flex-wrap gap-2" role="group" aria-label="권역 선택"></div>
+      </div>
+
+      <div class="hanji-texture relative p-7 sm:p-10">
+        <div id="region-panel" class="flash">
+          <!-- injected -->
+        </div>
+        <p class="mt-8 text-[11px] text-ink/35">※ 프로토타입 시연용 샘플 데이터이며, 실제 지점 정보와 다를 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     7. 3-STEP APPLY FORM
+========================================================== -->
+<section id="apply" class="hero-bg relative overflow-hidden text-white">
+  <div class="grid-lines pointer-events-none absolute inset-0"></div>
+  <div class="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-28">
+    <div class="reveal">
+      <p class="mb-3 text-xs font-semibold tracking-[0.25em] text-bronze-light">READY TO MOVE</p>
+      <h2 class="font-serif text-3xl font-bold leading-snug sm:text-[42px] sm:leading-[1.25]">이사의 시작,<br />1분이면 충분합니다</h2>
+      <p class="mt-5 max-w-md text-[15px] leading-relaxed text-white/65">간단한 정보만 남겨주시면 지역 전담 매니저가 배정되어 무료 방문 상담 일정을 안내해 드립니다.</p>
+      <div class="mt-10 space-y-4">
+        <div class="flex items-center gap-4"><span class="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5"><i data-lucide="phone-call" class="h-5 w-5 text-bronze-light"></i></span><div><p class="text-xs text-white/50">대표전화 (연중무휴)</p><a href="tel:18990123" class="font-serif text-xl font-bold">1899-0123</a></div></div>
+        <div class="flex items-center gap-4"><span class="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5"><i data-lucide="mail" class="h-5 w-5 text-bronze-light"></i></span><div><p class="text-xs text-white/50">이메일 문의</p><a href="mailto:cs@tonginexp.com" class="font-semibold">cs@tonginexp.com</a></div></div>
+      </div>
+    </div>
+
+    <div class="reveal rounded-3xl bg-white p-6 text-ink shadow-2xl sm:p-9" style="transition-delay:.1s">
+      <!-- Stepper -->
+      <div class="mb-8">
+        <div class="relative flex items-center justify-between">
+          <div class="absolute left-5 right-5 top-5 h-0.5 bg-ink/10"><div id="step-fill" class="step-bar-fill h-full bg-bronze" style="width:0%"></div></div>
+          <div class="relative z-10 flex flex-col items-center gap-2"><span class="step-dot grid h-10 w-10 place-items-center rounded-full border-2 border-ink/15 bg-white text-sm font-bold" data-step="1" data-state="active">1</span><span class="text-xs font-semibold">이사 정보</span></div>
+          <div class="relative z-10 flex flex-col items-center gap-2"><span class="step-dot grid h-10 w-10 place-items-center rounded-full border-2 border-ink/15 bg-white text-sm font-bold text-ink/40" data-step="2">2</span><span class="text-xs font-semibold text-ink/60">연락처</span></div>
+          <div class="relative z-10 flex flex-col items-center gap-2"><span class="step-dot grid h-10 w-10 place-items-center rounded-full border-2 border-ink/15 bg-white text-sm font-bold text-ink/40" data-step="3">3</span><span class="text-xs font-semibold text-ink/60">완료</span></div>
+        </div>
+      </div>
+
+      <form id="apply-form" novalidate>
+        <!-- Step 1 -->
+        <div class="form-step space-y-4" data-step="1">
+          <div id="prefill-banner" class="hidden items-start gap-3 rounded-2xl border border-bronze/30 bg-bronze-pale/50 p-4 text-[13px]">
+            <i data-lucide="sparkles" class="mt-0.5 h-4 w-4 shrink-0 text-bronze"></i>
+            <div><p class="font-semibold text-bronze-dark">AI 시뮬레이터 조건이 반영되었습니다</p><p id="prefill-text" class="mt-0.5 text-ink-700/80"></p></div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="mb-1.5 block text-[13px] font-semibold">출발지 주소 <span class="text-bronze">*</span></span>
+              <div class="relative"><i data-lucide="map-pin" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/30"></i>
+              <input id="f-from" required class="field w-full rounded-xl border border-ink/15 bg-hanji py-3 pl-10 pr-3 text-[14px]" placeholder="예) 서울시 서초구 반포동" /></div>
+            </label>
+            <label class="block">
+              <span class="mb-1.5 block text-[13px] font-semibold">도착지 주소 <span class="text-bronze">*</span></span>
+              <div class="relative"><i data-lucide="flag" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/30"></i>
+              <input id="f-to" required class="field w-full rounded-xl border border-ink/15 bg-hanji py-3 pl-10 pr-3 text-[14px]" placeholder="예) 경기도 성남시 분당구" /></div>
+            </label>
+            <label class="block">
+              <span class="mb-1.5 block text-[13px] font-semibold">서비스 유형 <span class="text-bronze">*</span></span>
+              <select id="f-service" required class="field w-full appearance-none rounded-xl border border-ink/15 bg-hanji px-3.5 py-3 text-[14px]">
+                <option value="">선택해 주세요</option>
+                <option>가정이사</option><option>기업이사</option><option>보관이사</option><option>해외이사</option><option>미니이사</option><option>토탈홈케어</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="mb-1.5 block text-[13px] font-semibold">희망 일자 <span class="text-bronze">*</span></span>
+              <input id="f-date" type="date" required class="field w-full rounded-xl border border-ink/15 bg-hanji px-3.5 py-3 text-[14px]" />
+            </label>
+          </div>
+          <p id="err-1" class="hidden text-[13px] text-red-600"></p>
+          <button type="button" id="to-step2" class="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[15px] font-semibold text-white transition hover:bg-ink-800">다음 <i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="form-step hidden space-y-4" data-step="2">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="mb-1.5 block text-[13px] font-semibold">신청자 성함 <span class="text-bronze">*</span></span>
+              <input id="f-name" required class="field w-full rounded-xl border border-ink/15 bg-hanji px-3.5 py-3 text-[14px]" placeholder="홍길동" autocomplete="name" />
+            </label>
+            <label class="block">
+              <span class="mb-1.5 block text-[13px] font-semibold">연락처 <span class="text-bronze">*</span></span>
+              <input id="f-phone" required inputmode="numeric" maxlength="13" class="field w-full rounded-xl border border-ink/15 bg-hanji px-3.5 py-3 text-[14px] tracking-wide" placeholder="010-0000-0000" autocomplete="tel" />
+            </label>
+          </div>
+          <label class="block">
+            <span class="mb-1.5 block text-[13px] font-semibold">추가 요청사항</span>
+            <textarea id="f-memo" rows="4" class="field w-full resize-none rounded-xl border border-ink/15 bg-hanji px-3.5 py-3 text-[14px]" placeholder="피아노·대형 가전 유무, 엘리베이터 사용 여부 등을 알려주세요."></textarea>
+          </label>
+          <label class="flex items-start gap-2.5 text-[13px] text-ink-700/80">
+            <input id="f-agree" type="checkbox" class="mt-0.5 h-4 w-4 accent-[#9A6B32]" />
+            <span>[필수] 견적 상담을 위한 개인정보 수집·이용에 동의합니다.</span>
+          </label>
+          <p id="err-2" class="hidden text-[13px] text-red-600"></p>
+          <div class="flex gap-3">
+            <button type="button" id="back-step1" class="flex items-center justify-center gap-1.5 rounded-full border border-ink/15 px-6 py-4 text-[15px] font-semibold transition hover:border-ink"><i data-lucide="arrow-left" class="h-4 w-4"></i> 이전</button>
+            <button type="submit" class="flex flex-1 items-center justify-center gap-2 rounded-full bg-bronze py-4 text-[15px] font-semibold text-white shadow-glow transition hover:bg-bronze-dark">견적 신청 완료 <i data-lucide="check" class="h-4 w-4"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="form-step hidden" data-step="3">
+          <div class="text-center">
+            <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-bronze text-white shadow-glow"><i data-lucide="check" class="h-8 w-8"></i></div>
+            <h3 class="mt-5 font-serif text-2xl font-bold">견적 신청이 접수되었습니다</h3>
+            <p class="mt-2 text-[14px] text-ink-700/70"><span id="done-name">고객</span>님, 통인익스프레스를 선택해 주셔서 감사합니다.</p>
+          </div>
+          <div class="mt-7 rounded-2xl border border-ink/10 bg-hanji p-5">
+            <div class="flex items-center justify-between border-b border-dashed border-ink/15 pb-4">
+              <span class="text-[13px] text-ink-700/70">접수번호</span>
+              <span id="done-no" class="font-serif text-lg font-bold tracking-wider text-bronze">TI-20261211-084</span>
+            </div>
+            <dl id="done-summary" class="mt-4 space-y-2 text-[13px]"></dl>
+          </div>
+          <div class="mt-4 flex items-start gap-3 rounded-2xl bg-ink p-5 text-white">
+            <i data-lucide="headset" class="mt-0.5 h-5 w-5 shrink-0 text-bronze-light"></i>
+            <p class="text-[14px] leading-relaxed">전담 매니저 배정 후 <strong class="text-bronze-light">1899-0123</strong> 번호로 신속히 연락드리겠습니다.</p>
+          </div>
+          <button type="button" id="restart" class="mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-ink/15 py-3.5 text-[14px] font-semibold transition hover:border-ink"><i data-lucide="rotate-ccw" class="h-4 w-4"></i> 새 견적 신청하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     8. FOOTER
+========================================================== -->
+<footer id="footer" class="bg-ink-900 text-white/60">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <!-- Family sites -->
+    <div class="flex flex-col gap-5 border-b border-white/10 py-8 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex flex-wrap gap-2 text-[13px]">
+        <a href="https://www.tonginhnc.com/" target="_blank" rel="noopener" class="rounded-full border border-white/10 px-3.5 py-1.5 transition hover:border-bronze-light hover:text-white">통인에이치앤씨</a>
+        <a href="https://tonginending.com/" target="_blank" rel="noopener" class="rounded-full border border-white/10 px-3.5 py-1.5 transition hover:border-bronze-light hover:text-white">통인엔딩컨시어지</a>
+        <a href="https://tonginland.com/" target="_blank" rel="noopener" class="rounded-full border border-white/10 px-3.5 py-1.5 transition hover:border-bronze-light hover:text-white">통인부동산중개네트워크</a>
+        <a href="https://movjet.com/" target="_blank" rel="noopener" class="rounded-full border border-white/10 px-3.5 py-1.5 transition hover:border-bronze-light hover:text-white">무브제</a>
+        <a href="https://tonginpartners.com/" target="_blank" rel="noopener" class="rounded-full border border-white/10 px-3.5 py-1.5 transition hover:border-bronze-light hover:text-white">통인익스프레스 가맹</a>
+        <a href="https://tonginbiz.com/" target="_blank" rel="noopener" class="rounded-full border border-white/10 px-3.5 py-1.5 transition hover:border-bronze-light hover:text-white">통인익스프레스 기업이전</a>
+      </div>
+      <div class="relative shrink-0">
+        <button id="family-btn" class="flex w-full items-center justify-between gap-6 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-[13px] text-white lg:w-56" aria-expanded="false" aria-controls="family-list">
+          FAMILY SITE <i data-lucide="chevron-up" class="h-4 w-4 transition-transform" id="family-chevron"></i>
+        </button>
+        <ul id="family-list" class="absolute bottom-full right-0 mb-2 hidden w-full overflow-hidden rounded-lg border border-white/10 bg-ink-800 py-1 text-[13px] shadow-2xl lg:w-56">
+          <li><a href="https://www.tonginhnc.com/" target="_blank" rel="noopener" class="block px-4 py-2 hover:bg-white/5 hover:text-white">통인에이치앤씨</a></li>
+          <li><a href="https://tonginending.com/" target="_blank" rel="noopener" class="block px-4 py-2 hover:bg-white/5 hover:text-white">통인엔딩컨시어지</a></li>
+          <li><a href="https://tonginland.com/" target="_blank" rel="noopener" class="block px-4 py-2 hover:bg-white/5 hover:text-white">통인부동산중개네트워크</a></li>
+          <li><a href="https://movjet.com/" target="_blank" rel="noopener" class="block px-4 py-2 hover:bg-white/5 hover:text-white">무브제</a></li>
+          <li><a href="https://tonginpartners.com/" target="_blank" rel="noopener" class="block px-4 py-2 hover:bg-white/5 hover:text-white">통인익스프레스 가맹</a></li>
+          <li><a href="https://tonginbiz.com/" target="_blank" rel="noopener" class="block px-4 py-2 hover:bg-white/5 hover:text-white">통인익스프레스 기업이전</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid gap-10 py-12 lg:grid-cols-[1fr_auto]">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-[6px] border border-bronze-light/60 bg-bronze/10 font-serif text-lg font-bold text-bronze-light">通</span>
+          <div>
+            <p class="font-serif text-[15px] font-bold tracking-[0.18em] text-white">TONG-IN EXPRESS</p>
+            <p class="text-[11px]">통인익스프레스 · Since 1924</p>
+          </div>
+        </div>
+        <p class="mt-6 font-serif text-[15px] text-white/80">100년의 신뢰, 한국 최초 포장이사 — 프리미엄을 위한 프리미엄</p>
+        <address class="mt-6 space-y-1.5 text-[12.5px] not-italic leading-relaxed">
+          <p>(주)통인익스프레스 <span class="mx-1.5 text-white/20">|</span> 대표 고국종 <span class="mx-1.5 text-white/20">|</span> 사업자등록번호 307-81-43194</p>
+          <p>서울특별시 서초구 마방로 48, 통인빌딩 5층</p>
+          <p>TEL <a href="tel:18990123" class="text-white/80 hover:text-white">1899-0123</a> <span class="mx-1.5 text-white/20">|</span> <a href="mailto:cs@tonginexp.com" class="text-white/80 hover:text-white">cs@tonginexp.com</a></p>
+        </address>
+      </div>
+      <div class="flex flex-col gap-3 text-[13px] lg:items-end">
+        <div class="flex gap-5">
+          <a href="#" class="hover:text-white">이용약관</a>
+          <a href="#" class="font-semibold text-white/85 hover:text-white">개인정보처리방침</a>
+          <a href="#" class="hover:text-white">고객센터</a>
+        </div>
+        <a href="tel:18990123" class="mt-2 font-serif text-3xl font-bold text-white">1899-0123</a>
+        <p class="text-[12px]">연중무휴 상담 · 365일</p>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-6 text-[12px] text-white/40">© 2026 (주)통인익스프레스. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- Floating mobile CTA -->
+<a href="#estimator" id="float-cta" class="fixed bottom-4 left-4 right-4 z-40 flex items-center justify-center gap-2 rounded-full bg-bronze py-3.5 text-[15px] font-semibold text-white shadow-glow transition-all duration-300 sm:hidden translate-y-24 opacity-0">
+  <i data-lucide="sparkles" class="h-4 w-4"></i> 실시간 무료견적
+</a>
+
+<!-- =========================================================
+     SERVICE DETAIL MODAL
+========================================================== -->
+<div id="modal" class="hidden-modal fixed inset-0 z-[70] flex items-end justify-center bg-ink/60 p-0 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal-panel relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-hanji shadow-2xl sm:rounded-3xl">
+    <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-ink/10 bg-hanji/95 p-6 backdrop-blur sm:p-8">
+      <div class="flex items-center gap-4">
+        <span id="m-seal" class="seal">壹</span>
+        <div>
+          <p id="m-eng" class="text-[11px] font-semibold tracking-[0.2em] text-bronze">FAMILY MOVING</p>
+          <h3 id="m-title" class="font-serif text-2xl font-bold">가정이사</h3>
+        </div>
+      </div>
+      <button id="m-close" class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/10 bg-white transition hover:border-ink" aria-label="닫기"><i data-lucide="x" class="h-5 w-5"></i></button>
+    </div>
+    <div class="p-6 sm:p-8">
+      <p id="m-desc" class="text-[15px] leading-relaxed text-ink-700/85"></p>
+      <h4 class="mt-8 flex items-center gap-2 text-[13px] font-bold tracking-wider text-ink"><i data-lucide="list-ordered" class="h-4 w-4 text-bronze"></i> 세부 작업 절차</h4>
+      <ol id="m-steps" class="mt-4 space-y-3"></ol>
+      <h4 class="mt-8 flex items-center gap-2 text-[13px] font-bold tracking-wider text-ink"><i data-lucide="shield-check" class="h-4 w-4 text-bronze"></i> 통인 보장 내역</h4>
+      <ul id="m-guarantee" class="mt-4 grid gap-2.5 sm:grid-cols-2"></ul>
+      <button id="m-cta" class="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[15px] font-semibold text-white transition hover:bg-ink-800">이 서비스로 견적 시뮬레이션 <i data-lucide="arrow-up-right" class="h-4 w-4"></i></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     DATA
+  --------------------------------------------------------- */
+  const SERVICES = [
+    { id: 'home',     label: '가정이사',   sub: 'Family',   icon: 'home' },
+    { id: 'office',   label: '기업이사',   sub: 'Office',   icon: 'building-2' },
+    { id: 'storage',  label: '보관이사',   sub: 'Storage',  icon: 'warehouse' },
+    { id: 'overseas', label: '해외이사',   sub: 'Global',   icon: 'globe-2' },
+    { id: 'mini',     label: '미니이사',   sub: 'Mini',     icon: 'package' },
+    { id: 'care',     label: '토탈홈케어', sub: 'Home Care', icon: 'sparkles' }
+  ];
+  const SIZES = [
+    { id: 0, label: '10평대 이하', sub: '원룸·투룸',  office: '10인 이하' },
+    { id: 1, label: '20평대',     sub: '소형 아파트', office: '10~30인' },
+    { id: 2, label: '30평대',     sub: '중형 아파트', office: '30~70인' },
+    { id: 3, label: '40평대 이상', sub: '대형·주택',   office: '70인 이상' }
+  ];
+  const OPTIONS = [
+    { id: 'clean',    label: '입주·거주 청소', sub: '+토탈홈케어',     icon: 'spray-can' },
+    { id: 'organize', label: '전문 정리수납 컨설팅', sub: '수납 동선 설계', icon: 'layout-grid' },
+    { id: 'store',    label: '단기·장기 창고 보관', sub: '항온·항습 창고', icon: 'warehouse' },
+    { id: 'ladder',   label: '사다리차 필요', sub: '고층·좁은 동선',    icon: 'arrow-up-from-line' }
+  ];
+
+  // Price ranges (만원) per service per size
+  const PRICE = {
+    home:     [[90,140],[150,220],[230,320],[330,480]],
+    office:   [[250,400],[400,650],[650,950],[950,1500]],
+    storage:  [[130,190],[200,280],[290,400],[410,580]],
+    overseas: [[450,800],[700,1100],[1000,1600],[1500,2500]],
+    mini:     [[35,60],[55,90],[80,120],[110,160]],
+    care:     [[40,70],[60,100],[90,140],[130,200]]
+  };
+  const OPT_PRICE = {
+    clean:    [[25,40],[35,55],[45,70],[60,95]],
+    organize: [[30,50],[45,70],[60,95],[85,130]],
+    store:    [[20,35],[30,50],[45,70],[60,95]],
+    ladder:   [[15,25],[18,30],[22,35],[25,40]]
+  };
+  const PACKAGE_NAME = {
+    home: '시그니처 패밀리', office: '비즈니스 무브', storage: '세이프 스토리지',
+    overseas: '글로벌 프레스티지', mini: '라이트 무브', care: '토탈 홈케어'
+  };
+  const TRUCK = {
+    home: ['2.5톤 1대','5톤 1대','5톤 1대 + 1톤','5톤 2대'],
+    office: ['5톤 1대','5톤 2대','5톤 3대','5톤 4대 이상'],
+    storage: ['2.5톤 + 보관 컨테이너','5톤 + 보관 컨테이너','5톤 2대 + 컨테이너','5톤 2대 + 대형 컨테이너'],
+    overseas: ['20ft 컨테이너(LCL)','20ft 컨테이너','40ft 컨테이너','40ft HC 컨테이너'],
+    mini: ['1톤 1대','1톤 1대','2.5톤 1대','2.5톤 1대'],
+    care: ['장비 차량 1대','장비 차량 1대','장비 차량 2대','장비 차량 2대']
+  };
+
+  const state = { svc: 'home', size: 2, opts: new Set() };
+
+  /* ---------------------------------------------------------
+     HELPERS
+  --------------------------------------------------------- */
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const won = (man) => (man * 10000).toLocaleString('ko-KR');
+  const icons = () => window.lucide && window.lucide.createIcons();
+  const flash = (el) => { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
+
+  /* ---------------------------------------------------------
+     HEADER / DRAWER / FLOAT CTA
+  --------------------------------------------------------- */
+  const header = $('#header');
+  const floatCta = $('#float-cta');
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 40);
+    const show = y > 600 && y < document.body.scrollHeight - window.innerHeight - 500;
+    floatCta.classList.toggle('translate-y-24', !show);
+    floatCta.classList.toggle('opacity-0', !show);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const drawer = $('#drawer'), backdrop = $('#drawer-backdrop'), burger = $('#burger');
+  const openDrawer = () => { drawer.classList.remove('closed'); backdrop.classList.remove('hidden'); burger.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; };
+  const closeDrawer = () => { drawer.classList.add('closed'); backdrop.classList.add('hidden'); burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+  burger.addEventListener('click', openDrawer);
+  $('#drawer-close').addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  $$('.drawer-link').forEach(a => a.addEventListener('click', closeDrawer));
+
+  /* ---------------------------------------------------------
+     REVEAL + COUNT UP
+  --------------------------------------------------------- */
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal').forEach(el => revealIO.observe(el));
+
+  const countUp = (el) => {
+    const to = +el.dataset.to, dur = 1800, start = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(to * eased).toLocaleString('ko-KR');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { countUp(e.target); countIO.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  $$('.counter').forEach(el => countIO.observe(el));
+
+  /* ---------------------------------------------------------
+     SERVICE MODAL
+  --------------------------------------------------------- */
+  const MODAL = {
+    family: {
+      seal: '壹', eng: 'FAMILY MOVING', title: '가정이사', svc: 'home',
+      desc: '베테랑 전담팀이 견적부터 사후 점검까지 한 팀으로 책임지는 통인의 대표 프리미엄 포장이사입니다. 가구·가전·의류·주방 살림을 품목별 전용 포장재로 보호하고, 새 집에서는 기존 생활 동선에 맞춰 그대로 정리해 드립니다.',
+      steps: [
+        ['전담 매니저 방문 상담', '짐량·동선·특수 품목을 정밀 진단하고 확정 견적을 안내합니다.'],
+        ['품목별 맞춤 포장', '가구 모서리·가전·그릇·의류 전용 정품 포장재로 1:1 보호 포장합니다.'],
+        ['무진동 차량 안전 운송', '무진동 차량과 적재 매뉴얼에 따라 파손 없이 운송합니다.'],
+        ['배치 · 정리정돈', '배치도에 따라 가구를 놓고 주방·옷장 살림을 원래 자리대로 정리합니다.'],
+        ['7일 무상 사후 점검', '설치·배치 불편 사항을 이사 후 7일간 무상으로 점검합니다.']
+      ],
+      guarantee: ['전담 팀장 1인 책임 배정', '특수 포장재 100% 정품 사용', '이사화물 배상 책임보험 가입', '추가 요금 없는 확정 견적제']
+    },
+    office: {
+      seal: '貳', eng: 'OFFICE MOVING', title: '기업이사', svc: 'office',
+      desc: '업무 공백을 최소화하는 사무실·법인 이전 전문 서비스입니다. 주말·야간 작업으로 월요일 아침 바로 업무를 시작할 수 있도록 하고, IT 서버·네트워크 장비와 보안 문서는 별도 동선과 봉인 절차로 관리합니다.',
+      steps: [
+        ['사전 실사 · 이전 계획 수립', '부서별 좌석 배치도와 이전 일정, 엘리베이터 사용 계획을 수립합니다.'],
+        ['IT · 보안 자산 분리 관리', '서버·PC는 라벨링 후 정전기 방지 포장, 보안 문서는 봉인 박스로 이송합니다.'],
+        ['주말 · 야간 집중 이전', '업무 시간 외 작업으로 영업 중단 시간을 최소화합니다.'],
+        ['좌석별 배치 · 셋업 지원', '배치도대로 집기를 설치하고 PC 연결까지 지원합니다.'],
+        ['이전 후 안정화 점검', '이전 후 7일간 누락·파손 여부를 함께 점검합니다.']
+      ],
+      guarantee: ['법인 전담 PM 배정', '보안 문서 봉인 · 이력 관리', '주말 · 야간 작업 가능', '세금계산서 · 법인 정산 지원']
+    },
+    storage: {
+      seal: '參', eng: 'STORAGE MOVING', title: '보관이사', svc: 'storage',
+      desc: '입주일이 맞지 않거나 리모델링 기간이 필요할 때, 살림을 안전하게 맡아 두는 보관이사 서비스입니다. 항온·항습 실내창고와 대형 실외창고 중 품목과 기간에 맞춰 선택할 수 있습니다.',
+      steps: [
+        ['보관 품목 · 기간 상담', '보관 기간과 품목 특성에 맞는 창고 유형을 추천합니다.'],
+        ['보관 전용 포장', '장기 보관에 적합한 방습·방진 포장으로 품목을 보호합니다.'],
+        ['실내 · 실외 창고 입고', '항온·항습 실내창고 또는 대형 실외창고에 개별 구역 단위로 입고합니다.'],
+        ['보관 중 안전 관리', 'CCTV·출입 통제·정기 점검으로 보관 기간 동안 상태를 관리합니다.'],
+        ['출고 · 새 집 배치', '원하는 날짜에 출고해 새 집에 배치와 정리까지 마칩니다.']
+      ],
+      guarantee: ['항온 · 항습 실내창고 운영', '24시간 CCTV · 출입 통제', '보관 물품 보험 적용', '단기 · 장기 유연한 보관 기간']
+    },
+    care: {
+      seal: '肆', eng: 'TOTAL HOME CARE', title: '토탈홈케어', svc: 'care',
+      desc: '이사는 짐을 옮기는 것으로 끝나지 않습니다. 입주 청소부터 전문 정리수납, 가구 재배치까지 새 집에서의 일상을 바로 시작할 수 있도록 한 번에 케어합니다.',
+      steps: [
+        ['입주 · 거주 청소', '이사 전 빈 집 상태에서 주방·욕실·창틀까지 전문 장비로 청소합니다.'],
+        ['정리수납 컨설팅', '가족 구성과 생활 패턴에 맞춘 수납 동선을 설계합니다.'],
+        ['전문 정리수납 시공', '옷장·주방·팬트리를 카테고리별로 정리하고 라벨링합니다.'],
+        ['가구 재배치', '생활 동선과 채광을 고려해 가구 배치를 최적화합니다.'],
+        ['케어 완료 점검', '고객과 함께 최종 확인 후 7일 내 불편 사항을 재방문 케어합니다.']
+      ],
+      guarantee: ['청소 · 수납 전문 인력 직접 투입', '친환경 세제 · 전문 장비 사용', '이사와 원스톱 일정 연동', '재방문 보완 케어 보장']
+    }
+  };
+
+  const modal = $('#modal');
+  let lastFocus = null, currentModalSvc = 'home';
+  const openModal = (key) => {
+    const d = MODAL[key]; if (!d) return;
+    currentModalSvc = d.svc;
+    $('#m-seal').textContent = d.seal;
+    $('#m-eng').textContent = d.eng;
+    $('#m-title').textContent = d.title;
+    $('#m-desc').textContent = d.desc;
+    $('#m-steps').innerHTML = d.steps.map((s, i) => `
+      <li class="flex gap-4 rounded-2xl border border-ink/10 bg-white p-4">
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink font-serif text-sm font-bold text-white">${i + 1}</span>
+        <div><p class="font-semibold">${s[0]}</p><p class="mt-0.5 text-[13px] leading-relaxed text-ink-700/75">${s[1]}</p></div>
+      </li>`).join('');
+    $('#m-guarantee').innerHTML = d.guarantee.map(g => `
+      <li class="flex items-center gap-2.5 rounded-xl border border-bronze/20 bg-bronze-pale/40 px-4 py-3 text-[13.5px] font-medium">
+        <i data-lucide="badge-check" class="h-4 w-4 shrink-0 text-bronze"></i>${g}
+      </li>`).join('');
+    icons();
+    lastFocus = document.activeElement;
+    modal.classList.remove('hidden-modal');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => $('#m-close').focus(), 50);
+  };
+  const closeModal = () => {
+    modal.classList.add('hidden-modal');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  };
+  $$('[data-open-modal]').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); closeDrawer(); openModal(b.dataset.openModal); }));
+  $('#m-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden-modal')) closeModal(); });
+  $('#m-cta').addEventListener('click', () => {
+    closeModal();
+    selectService(currentModalSvc);
+    $('#estimator').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  /* ---------------------------------------------------------
+     ESTIMATOR
+  --------------------------------------------------------- */
+  const svcGroup = $('#svc-group'), sizeGroup = $('#size-group'), optGroup = $('#opt-group');
+
+  svcGroup.innerHTML = SERVICES.map(s => `
+    <button type="button" class="chip flex items-center gap-3 rounded-2xl border border-ink/10 bg-hanji px-4 py-3.5 text-left hover:border-ink/30" data-svc="${s.id}" aria-pressed="false">
+      <i data-lucide="${s.icon}" class="h-5 w-5 shrink-0"></i>
+      <span><span class="block text-[14px] font-semibold">${s.label}</span><span class="chip-sub block text-[11px] text-ink/45">${s.sub}</span></span>
+    </button>`).join('');
+
+  const renderSizes = () => {
+    const isOffice = state.svc === 'office';
+    $('#size-hint').textContent = isOffice ? '기업이사는 인원 기준으로 표시됩니다' : '';
+    sizeGroup.innerHTML = SIZES.map(z => `
+      <button type="button" class="chip rounded-2xl border border-ink/10 bg-hanji px-3 py-3.5 text-center hover:border-ink/30" data-size="${z.id}" aria-pressed="${state.size === z.id}">
+        <span class="block text-[14px] font-semibold">${z.label}</span>
+        <span class="chip-sub block text-[11px] text-ink/45">${isOffice ? z.office : z.sub}</span>
+      </button>`).join('');
+    $$('[data-size]', sizeGroup).forEach(b => b.addEventListener('click', () => { state.size = +b.dataset.size; renderSizes(); calc(); }));
+  };
+
+  optGroup.innerHTML = OPTIONS.map(o => `
+    <label class="opt cursor-pointer">
+      <input type="checkbox" class="sr-only" value="${o.id}" />
+      <span class="opt-box flex items-center gap-3 rounded-2xl border border-ink/10 bg-hanji px-4 py-3.5 transition hover:border-ink/30">
+        <span class="opt-check grid h-5 w-5 shrink-0 place-items-center rounded-md border-2 border-ink/20 text-transparent transition"><i data-lucide="check" class="h-3 w-3"></i></span>
+        <span class="flex-1"><span class="block text-[14px] font-semibold">${o.label}</span><span class="block text-[11px] text-ink/45">${o.sub}</span></span>
+        <i data-lucide="${o.icon}" class="h-4 w-4 text-ink/30"></i>
+      </span>
+    </label>`).join('');
+
+  const selectService = (id) => {
+    state.svc = id;
+    $$('[data-svc]', svcGroup).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.svc === id)));
+    // Auto-suggest: storage service implies storage option
+    const storeCb = $('input[value="store"]', optGroup);
+    if (id === 'storage' && !state.opts.has('store')) { storeCb.checked = true; state.opts.add('store'); }
+    renderSizes(); icons(); calc();
+  };
+  $$('[data-svc]', svcGroup).forEach(b => b.addEventListener('click', () => selectService(b.dataset.svc)));
+  $$('input', optGroup).forEach(cb => cb.addEventListener('change', () => {
+    cb.checked ? state.opts.add(cb.value) : state.opts.delete(cb.value); calc();
+  }));
+  $('#est-reset').addEventListener('click', () => {
+    state.opts.clear(); $$('input', optGroup).forEach(cb => cb.checked = false);
+    state.size = 2; selectService('home');
+  });
+
+  // Preset links (e.g., 해외이사 in GNB)
+  $$('[data-preset]').forEach(a => a.addEventListener('click', () => selectService(a.dataset.preset)));
+
+  let lastResult = null;
+  function calc() {
+    const { svc, size, opts } = state;
+    let [lo, hi] = PRICE[svc][size];
+    opts.forEach(o => {
+      if (svc === 'storage' && o === 'store') return; // already included
+      if (svc === 'care' && o === 'clean') return;    // already included
+      lo += OPT_PRICE[o][size][0]; hi += OPT_PRICE[o][size][1];
+    });
+
+    // Crew
+    const crew = [];
+    let hours;
+    switch (svc) {
+      case 'home': case 'storage':
+        crew.push(`전문 패커 ${[2,3,4,6][size]}명`, `주방이모 ${size >= 3 ? 2 : 1}명`);
+        hours = [[4,5],[5,7],[7,8],[8,10]][size]; break;
+      case 'office':
+        crew.push(`이전 전문 인력 ${[4,8,14,22][size]}명`, `IT 이전 엔지니어 ${[1,1,2,3][size]}명`, '전담 PM 1명');
+        hours = [[6,8],[8,10],[10,14],[14,20]][size]; break;
+      case 'overseas':
+        crew.push(`수출 포장 전문가 ${[3,4,5,6][size]}명`, '통관 코디네이터 1명');
+        hours = [[6,8],[8,10],[10,12],[12,16]][size]; break;
+      case 'mini':
+        crew.push(`전문 패커 ${[1,2,2,3][size]}명`);
+        hours = [[2,3],[3,4],[4,5],[5,6]][size]; break;
+      case 'care':
+        crew.push(`클리닝 전문가 ${[2,3,4,5][size]}명`);
+        hours = [[3,4],[4,6],[6,7],[7,9]][size]; break;
+    }
+    if (opts.has('clean') && svc !== 'care') { crew.push(`클리닝 전문가 ${size >= 2 ? 3 : 2}명`); }
+    if (opts.has('organize')) { crew.push(`정리수납 전문가 ${size >= 2 ? 3 : 2}명`); hours = [hours[0] + 1, hours[1] + 2]; }
+    if (opts.has('ladder')) { crew.push('사다리차 기사 1명'); hours = [Math.max(2, hours[0] - 1), Math.max(3, hours[1] - 1)]; }
+
+    // Tier & package
+    const tierScore = opts.size + (size >= 2 ? 1 : 0);
+    const tier = tierScore >= 4 ? 'ROYAL' : tierScore >= 2 ? 'PREMIUM' : 'STANDARD';
+    const sizeNum = [10, 20, 30, 40][size];
+    const pkg = `통인 ${PACKAGE_NAME[svc]} ${svc === 'office' ? ['S','M','L','XL'][size] : sizeNum}${tier === 'ROYAL' ? ' 로열' : tier === 'PREMIUM' ? ' 프리미엄' : ''}`;
+    const timeText = svc === 'overseas' ? `포장 ${hours[0]}~${hours[1]}시간 · 해상 4~8주` : `약 ${hours[0]}~${hours[1]}시간`;
+
+    // Includes
+    const inc = ['전담 팀장 1:1 배정', '특수 포장재 100% 정품', '7일 무상 사후점검'];
+    if (opts.has('clean') || svc === 'care') inc.push('입주·거주 전문 청소');
+    if (opts.has('organize')) inc.push('정리수납 컨설팅 & 시공');
+    if (opts.has('store') || svc === 'storage') inc.push('항온·항습 창고 보관');
+    if (opts.has('ladder')) inc.push('사다리차 작업 포함');
+
+    // Render
+    const set = (sel, html) => { const el = $(sel); el.innerHTML = html; flash(el); };
+    set('#r-package', pkg);
+    set('#r-price', `${won(lo)} ~ ${won(hi)}`);
+    set('#r-crew', crew.join(' + '));
+    set('#r-time', timeText);
+    set('#r-truck', TRUCK[svc][size]);
+    $('#r-tier').textContent = tier;
+    $('#r-bar').style.width = Math.min(100, Math.max(12, (hi / 2800) * 100)) + '%';
+    $('#r-includes').innerHTML = inc.map(t => `<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-bronze-light"></i>${t}</li>`).join('');
+    icons();
+
+    lastResult = {
+      svcLabel: SERVICES.find(s => s.id === svc).label,
+      sizeLabel: svc === 'office' ? `${SIZES[size].label}(${SIZES[size].office})` : SIZES[size].label,
+      optLabels: OPTIONS.filter(o => opts.has(o.id)).map(o => o.label),
+      pkg, price: `${won(lo)} ~ ${won(hi)}원`, crew: crew.join(' + ')
+    };
+  }
+
+  // Apply estimator → form
+  $('#est-apply').addEventListener('click', () => {
+    if (!lastResult) return;
+    const r = lastResult;
+    $('#f-service').value = r.svcLabel;
+    const memo = `[AI 견적 시뮬레이터] ${r.pkg}\n· 규모: ${r.sizeLabel}\n· 추가 옵션: ${r.optLabels.length ? r.optLabels.join(', ') : '없음'}\n· 예상 견적: ${r.price}\n· 추천 인력: ${r.crew}`;
+    $('#f-memo').value = memo;
+    $('#prefill-text').textContent = `${r.svcLabel} · ${r.sizeLabel}${r.optLabels.length ? ' · ' + r.optLabels.join(', ') : ''} — 예상 ${r.price}`;
+    const banner = $('#prefill-banner'); banner.classList.remove('hidden'); banner.classList.add('flex'); flash(banner);
+    goStep(1);
+    $('#apply').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => $('#f-from').focus({ preventScroll: true }), 700);
+  });
+
+  /* ---------------------------------------------------------
+     NETWORK REGIONS
+  --------------------------------------------------------- */
+  const REGIONS = [
+    { id: 'seoul',   name: '서울',   hub: '서울 본사 · 서초 통합관제센터', centers: ['강남·서초 직영센터', '송파·강동 센터', '마포·용산 센터', '노원·강북 센터'], cover: '서울 25개 자치구 전역', tel: '1899-0123' },
+    { id: 'incheon', name: '인천',   hub: '인천 서부 센터', centers: ['송도·연수 센터', '부평·계양 센터', '청라·서구 센터'], cover: '인천 전역 · 강화·옹진 협의', tel: '1899-0123' },
+    { id: 'gyeonggi',name: '경기',   hub: '경기 남부 거점 · 물류창고', centers: ['분당·판교 센터', '수원·용인 센터', '일산·파주 센터', '하남·남양주 센터'], cover: '경기 31개 시·군 전역', tel: '1899-0123' },
+    { id: 'gangwon', name: '강원',   hub: '강원 센터', centers: ['춘천 센터', '원주 센터', '강릉 센터'], cover: '강원 영서·영동 전역', tel: '1899-0123' },
+    { id: 'chung',   name: '대전·충청', hub: '대전 중부 거점', centers: ['대전 유성 센터', '세종 센터', '천안·아산 센터', '청주 센터'], cover: '대전·세종·충북·충남', tel: '1899-0123' },
+    { id: 'jeolla',  name: '광주·전라', hub: '광주 호남 거점', centers: ['광주 상무 센터', '전주 센터', '여수·순천 센터'], cover: '광주·전북·전남', tel: '1899-0123' },
+    { id: 'daegu',   name: '대구·경북', hub: '대구 영남 북부 거점', centers: ['대구 수성 센터', '포항 센터', '구미 센터'], cover: '대구·경북 전역', tel: '1899-0123' },
+    { id: 'busan',   name: '부산·울산·경남', hub: '부산 영남 남부 거점', centers: ['부산 해운대 센터', '울산 센터', '창원 센터'], cover: '부산·울산·경남 전역', tel: '1899-0123' },
+    { id: 'jeju',    name: '제주',   hub: '제주 센터 · 해상 연계', centers: ['제주시 센터', '서귀포 협력점'], cover: '제주 전역 · 육지↔제주 해상 이사', tel: '1899-0123' }
+  ];
+  const regionGroup = $('#region-group'), regionPanel = $('#region-panel');
+  regionGroup.innerHTML = REGIONS.map((r, i) => `
+    <button type="button" class="region rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white/85 transition hover:border-bronze-light" data-region="${r.id}" aria-pressed="${i === 0}">${r.name}</button>`).join('');
+  const renderRegion = (id) => {
+    const r = REGIONS.find(x => x.id === id);
+    $$('[data-region]', regionGroup).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.region === id)));
+    regionPanel.innerHTML = `
+      <div class="flex items-center gap-3">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-ink text-white"><i data-lucide="map-pinned" class="h-6 w-6 text-bronze-light"></i></span>
+        <div><p class="text-[11px] font-semibold tracking-[0.2em] text-bronze">REGION</p><p class="font-serif text-2xl font-bold">${r.name} 권역</p></div>
+      </div>
+      <div class="mt-6 rounded-2xl border border-ink/10 bg-white p-5">
+        <p class="text-[12px] text-ink/45">권역 거점</p>
+        <p class="mt-1 font-semibold">${r.hub}</p>
+      </div>
+      <p class="mt-6 text-[12px] font-semibold tracking-wider text-ink/45">주요 지점</p>
+      <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+        ${r.centers.map(c => `<li class="flex items-center gap-2 rounded-xl border border-ink/10 bg-white/70 px-4 py-3 text-[14px]"><i data-lucide="building" class="h-4 w-4 text-bronze"></i>${c}</li>`).join('')}
+      </ul>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="flex items-center gap-2 text-[14px] text-ink-700"><i data-lucide="radar" class="h-4 w-4 text-bronze"></i>커버리지: <strong>${r.cover}</strong></p>
+        <a href="tel:18990123" class="inline-flex items-center gap-1.5 self-start rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white"><i data-lucide="phone" class="h-3.5 w-3.5"></i> ${r.tel}</a>
+      </div>`;
+    flash(regionPanel); icons();
+  };
+  $$('[data-region]', regionGroup).forEach(b => b.addEventListener('click', () => renderRegion(b.dataset.region)));
+
+  /* ---------------------------------------------------------
+     3-STEP FORM
+  --------------------------------------------------------- */
+  const form = $('#apply-form');
+  const today = new Date();
+  const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  $('#f-date').min = ymd(today);
+
+  function goStep(n) {
+    $$('.form-step', form).forEach(s => s.classList.toggle('hidden', +s.dataset.step !== n));
+    $$('.step-dot').forEach(d => {
+      const k = +d.dataset.step;
+      d.dataset.state = k < n ? 'done' : k === n ? 'active' : '';
+      d.classList.toggle('text-ink/40', k > n);
+      d.innerHTML = k < n ? '<i data-lucide="check" class="h-4 w-4"></i>' : k;
+      d.nextElementSibling.classList.toggle('text-ink/60', k > n);
+    });
+    $('#step-fill').style.width = n === 1 ? '0%' : n === 2 ? '50%' : '100%';
+    icons();
+  }
+
+  const markErr = (el, bad) => el.classList.toggle('err', bad);
+  const showErr = (id, msg) => { const e = $(id); e.textContent = msg; e.classList.toggle('hidden', !msg); };
+
+  $('#to-step2').addEventListener('click', () => {
+    const fields = ['#f-from', '#f-to', '#f-service', '#f-date'].map(s => $(s));
+    let ok = true;
+    fields.forEach(f => { const bad = !f.value.trim(); markErr(f, bad); if (bad) ok = false; });
+    if (!ok) { showErr('#err-1', '필수 항목(*)을 모두 입력해 주세요.'); return; }
+    showErr('#err-1', '');
+    goStep(2);
+    setTimeout(() => $('#f-name').focus(), 50);
+  });
+  $('#back-step1').addEventListener('click', () => goStep(1));
+  $$('.field', form).forEach(f => f.addEventListener('input', () => f.classList.remove('err')));
+
+  // Auto-hyphen phone
+  const phone = $('#f-phone');
+  phone.addEventListener('input', () => {
+    let v = phone.value.replace(/\D/g, '').slice(0, 11);
+    if (v.startsWith('02')) {
+      v = v.slice(0, 10);
+      if (v.length > 5) v = v.length < 10 ? `${v.slice(0,2)}-${v.slice(2,5)}-${v.slice(5)}` : `${v.slice(0,2)}-${v.slice(2,6)}-${v.slice(6)}`;
+      else if (v.length > 2) v = `${v.slice(0,2)}-${v.slice(2)}`;
+    } else {
+      if (v.length > 7) v = v.length < 11 ? `${v.slice(0,3)}-${v.slice(3,6)}-${v.slice(6)}` : `${v.slice(0,3)}-${v.slice(3,7)}-${v.slice(7)}`;
+      else if (v.length > 3) v = `${v.slice(0,3)}-${v.slice(3)}`;
+    }
+    phone.value = v;
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('#f-name'), ph = $('#f-phone'), agree = $('#f-agree');
+    const nameBad = !name.value.trim();
+    const phBad = ph.value.replace(/\D/g, '').length < 9;
+    markErr(name, nameBad); markErr(ph, phBad);
+    if (nameBad || phBad) { showErr('#err-2', nameBad ? '성함을 입력해 주세요.' : '올바른 연락처를 입력해 주세요.'); return; }
+    if (!agree.checked) { showErr('#err-2', '개인정보 수집·이용에 동의해 주세요.'); return; }
+    showErr('#err-2', '');
+
+    const now = new Date();
+    const no = `TI-${ymd(now).replace(/-/g, '')}-${String(Math.floor(Math.random() * 900) + 100)}`;
+    $('#done-no').textContent = no;
+    $('#done-name').textContent = name.value.trim();
+    const esc = (s) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const rows = [
+      ['서비스', $('#f-service').value],
+      ['희망 일자', $('#f-date').value],
+      ['출발지', $('#f-from').value],
+      ['도착지', $('#f-to').value],
+      ['연락처', ph.value]
+    ];
+    $('#done-summary').innerHTML = rows.map(([k, v]) => `<div class="flex justify-between gap-4"><dt class="shrink-0 text-ink/50">${k}</dt><dd class="text-right font-medium">${esc(v)}</dd></div>`).join('');
+    goStep(3);
+  });
+
+  $('#restart').addEventListener('click', () => {
+    form.reset();
+    const banner = $('#prefill-banner'); banner.classList.add('hidden'); banner.classList.remove('flex');
+    goStep(1);
+  });
+
+  /* ---------------------------------------------------------
+     FOOTER FAMILY SITE DROPDOWN
+  --------------------------------------------------------- */
+  const famBtn = $('#family-btn'), famList = $('#family-list');
+  famBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = famList.classList.toggle('hidden') === false;
+    famBtn.setAttribute('aria-expanded', String(open));
+    $('#family-chevron').style.transform = open ? 'rotate(180deg)' : '';
+  });
+  document.addEventListener('click', () => { famList.classList.add('hidden'); famBtn.setAttribute('aria-expanded', 'false'); $('#family-chevron').style.transform = ''; });
+
+  /* ---------------------------------------------------------
+     INIT
+  --------------------------------------------------------- */
+  selectService('home');
+  renderRegion('seoul');
+  goStep(1);
+  icons();
+})();
+</script>
+</body>
+</html>

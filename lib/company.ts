@@ -1,0 +1,55 @@
+/**
+ * 회사 고정 정보 — CLAUDE.md 4장. 회사 정보는 이 파일에서만 관리한다.
+ */
+
+export const COMPANY = {
+  name: '(주)통인익스프레스',
+  brandKo: '통인익스프레스',
+  brandEn: 'TONG-IN EXPRESS',
+  since: 1924,
+  tagline: 'Since 1924',
+  slogan: '100년의 신뢰, 한국 최초 포장이사 — 프리미엄을 위한 프리미엄',
+  ceo: '고국종',
+  bizNo: '307-81-43194',
+  address: '서울특별시 서초구 마방로 48, 통인빌딩 5층',
+  phone: '1899-0123',
+  phoneHref: 'tel:18990123',
+  email: 'cs@tonginexp.com',
+  emailHref: 'mailto:cs@tonginexp.com',
+  kakao: 'https://pf.kakao.com/_xkhIxfj',
+  hours: '연중무휴 상담 · 365일',
+  copyright: '© 2026 (주)통인익스프레스. All rights reserved.',
+} as const;
+
+export type FamilySite = { name: string; url: string };
+
+/** 패밀리사이트 — 새 탭 + rel="noopener"로 연다 */
+export const FAMILY_SITES: readonly FamilySite[] = [
+  { name: '통인에이치앤씨', url: 'https://www.tonginhnc.com/' },
+  { name: '통인엔딩컨시어지', url: 'https://tonginending.com/' },
+  { name: '통인부동산중개네트워크', url: 'https://tonginland.com/' },
+  { name: '무브제', url: 'https://movjet.com/' },
+  { name: '통인익스프레스 가맹', url: 'https://tonginpartners.com/' },
+  { name: '통인익스프레스 기업이전', url: 'https://tonginbiz.com/' },
+];
+
+export type SocialId = 'instagram' | 'youtube' | 'naverBlog';
+export type SocialLink = { id: SocialId; label: string; url: string };
+
+/** SNS — 기존 tonginexp.com 푸터 기준 (2026-12-08 확인) */
+export const SOCIAL_LINKS: readonly SocialLink[] = [
+  { id: 'instagram', label: '인스타그램', url: 'https://www.instagram.com/tonginexp_official' },
+  { id: 'youtube', label: '유튜브', url: 'https://www.youtube.com/@tonginexpress345' },
+  // 2026-12-08 확정: tonginhome (PROMPTS.md 의 tonginexp_gb 는 사용하지 않음)
+  { id: 'naverBlog', label: '네이버 블로그', url: 'https://blog.naver.com/tonginhome' },
+];
+
+/**
+ * 푸터 정책 링크
+ * - 개인정보처리방침은 별도 경로(/privacy). 기존 사이트는 /regulation(피해보상규정)으로 연결돼 있었음
+ * - 이용약관: 기존 사이트에 없음 (필요 시 추가)
+ */
+export const POLICY_LINKS = [
+  { label: '개인정보처리방침', href: '/privacy', emphasis: true },
+  { label: '피해보상규정', href: '/regulation' },
+] as const;
