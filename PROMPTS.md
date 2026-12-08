@@ -139,23 +139,32 @@ CLAUDE.md 규칙대로 index.html을 Next.js 프로젝트로 이전해줘. 화�
 
 ## 6. AI 기능
 
-```
-리뉴얼 사이트에 AI 기능 2가지를 넣어줘. AI 호출은 반드시 서버(Route Handler)에서만, API 키는 .env.local의 ANTHROPIC_API_KEY.
-모델명은 환경변수 AI_MODEL로 받아서 바꿀 수 있게 해줘.
+> 2026-12-08 결정: AI 는 Anthropic 이 아니라 **Google Gemini API**(회사 Google AI Studio 키)를 사용한다.
+> SDK `@google/genai` · Interactions API(2026-06 GA) · 호출은 `lib/ai/provider.ts` 의 `generateJson()` / `streamChat()` 두 함수로만.
 
-A. AI 스마트 견적 고도화 (/quote, 홈 #estimator)
+```
+리뉴얼 사이트에 AI 기능 2가지를 넣어줘. AI 호출은 반드시 서버(Route Handler)에서만, API 키는 .env.local의 GEMINI_API_KEY.
+모델명은 환경변수로 바꿀 수 있게: AI_MODEL_FAST(견적 문장 해석, 기본 gemini-3.5-flash-lite), AI_MODEL_CHAT(챗봇, 기본 gemini-3.8-flash).
+다른 AI 로 바꿀 수 있게 lib/ai/provider.ts 의 generateJson()·streamChat() 으로 감싸고, 화면·API 코드는 이 두 함수만 호출.
+공통 보호(lib/ai/guard.ts): IP당 요청 제한, 사이트 전체 하루 상한(AI_DAILY_LIMIT), 입력 길이 제한, 타임아웃, 오류 시 대체 문구.
+키가 없으면 AI 버튼을 숨기고 기존 기능은 그대로 동작.
+
+A. AI 스마트 견적 고도화 (/quote, 홈 #estimator) — ✅ 완료(2026-12-08)
 - 기본 계산은 지금처럼 lib/estimate/calc.ts 규칙 기반 유지 (가격은 AI가 만들지 않음)
-- 추가: 고객이 짐 상황을 자유롭게 적으면("3룸, 피아노 1대, 엘리베이터 없음 4층") AI가 평형·옵션을 추출해서
-  시뮬레이터 입력값을 자동으로 채워주는 기능 → app/api/estimate/parse/route.ts, 응답은 JSON 스키마로 검증
+- 추가: 고객이 짐 상황을 자유롭게 적으면("3룸, 피아노 1대, 엘리베이터 없음 4층") AI가 서비스·평형·옵션을 추출해서
+  시뮬레이터 입력값을 자동으로 채워주는 기능 → app/api/estimate/parse/route.ts
+  응답은 Gemini 구조화 출력(JSON 스키마) + zod 재검증, data.ts 목록에 없는 값은 버림
+- 입력에 전화번호·주소가 보이면 AI로 보내기 전에 가리고 신청 폼으로 안내
 - 결과 화면에 "예상 금액이며 방문 견적 후 확정됩니다" 안내 고정
 
 B. AI 상담 챗봇 (모든 페이지 우하단)
+AI 호출은 6-A에서 만든 lib/ai/provider.ts 의 streamChat()(Gemini, AI_MODEL_CHAT)으로 해줘.
 - app/api/chat/route.ts, 스트리밍 응답
 - 시스템 프롬프트: content/ai/knowledge.md(서비스 소개·FAQ·피해보상규정 요약·연락처)를 근거로만 답하게
   - 모르는 내용·정확한 가격·계약 조건·보상 판단은 답하지 말고 1899-0123 / 카카오톡 상담으로 안내
   - 개인정보(전화번호·주소)를 대화에 남기지 않게 안내, 받은 경우 견적 폼으로 유도
 - 대화 5턴 이상이면 "상담원 연결" 버튼 노출
-- 요청 제한(IP당 분당 횟수), 입력 길이 제한, 오류 시 대체 문구
+- 요청 제한(IP당 분당 횟수), 입력 길이 제한, 오류 시 대체 문구 — lib/ai/guard.ts 재사용
 - content/ai/knowledge.md는 4·5단계 콘텐츠와 기존 사이트 FAQ를 참고해서 초안 작성 → 내가 검토할 수 있게 TODO 표시
 ```
 

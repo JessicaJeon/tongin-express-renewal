@@ -7,7 +7,7 @@
 import { calc } from '@/lib/estimate/calc';
 import { fieldErrors, inquirySchema, todayKST } from '@/lib/forms/schema';
 import { deliverInquiry } from '@/lib/inquiry';
-import { rateLimit } from '@/lib/inquiry/rate-limit';
+import { clientIp, rateLimit } from '@/lib/rate-limit';
 import { createReceiptNo } from '@/lib/inquiry/receipt';
 import type { EstimateSnapshot, InquiryPayload } from '@/lib/inquiry/types';
 
@@ -16,11 +16,6 @@ const MAX_BODY = 16_000;
 const HONEYPOT = 'website';
 
 const json = (body: unknown, status = 200, headers?: HeadersInit) => Response.json(body, { status, headers });
-
-function clientIp(request: Request): string {
-  const fwd = request.headers.get('x-forwarded-for');
-  return fwd?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
-}
 
 export async function POST(request: Request) {
   const limit = rateLimit(clientIp(request));

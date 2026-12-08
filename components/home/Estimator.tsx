@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowUpFromLine,
@@ -21,11 +21,13 @@ import {
   Warehouse,
   type LucideIcon,
 } from 'lucide-react';
+import EstimatorAiBox from '@/components/home/EstimatorAiBox';
 import Reveal from '@/components/ui/Reveal';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { buttonClass } from '@/components/ui/Button';
 import { ESTIMATOR } from '@/content/home';
 import { useHomeEvent } from '@/hooks/useHomeEvent';
+import type { ParsedEstimate } from '@/lib/estimate/ai-parse';
 import { calc } from '@/lib/estimate/calc';
 import {
   DEFAULT_SERVICE,
@@ -64,10 +66,12 @@ function StepHeading({ n, title, hint }: { n: number; title: string; hint?: stri
 }
 
 /* ===== 5. AI SMART ESTIMATOR ===== */
-export default function Estimator() {
+export default function Estimator({ aiEnabled = false }: { /** GEMINI_API_KEY 가 있을 때만 AI 입력칸 표시 (서버 페이지에서 넘김) */ aiEnabled?: boolean }) {
   const [svc, setSvc] = useState<ServiceId>(DEFAULT_SERVICE);
   const [size, setSize] = useState<SizeId>(DEFAULT_SIZE);
   const [opts, setOpts] = useState<ReadonlySet<OptionId>>(() => new Set());
+  /** AI 반영 직전 선택 (되돌리기용) */
+  const beforeAi = useRef<{ svc: ServiceId; size: SizeId; opts: ReadonlySet<OptionId> } | null>(null);
 
   const result = useMemo(() => calc({ svc, size, opts }), [svc, size, opts]);
   const t = ESTIMATOR;
@@ -104,6 +108,26 @@ export default function Estimator() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /** AI 해석 결과 → 선택 반영 (알 수 없는 항목은 지금 선택 유지, 옵션은 AI 판단으로 교체) */
+  const applyAi = (r: ParsedEstimate) => {
+    beforeAi.current ??= { svc, size, opts };
+    const nextSvc = r.service ?? svc;
+    const nextOpts = new Set<OptionId>(r.options);
+    if (nextSvc === 'storage') nextOpts.add('store');
+    setSvc(nextSvc);
+    if (r.size !== null) setSize(r.size);
+    setOpts(nextOpts);
+  };
+
+  const undoAi = () => {
+    const prev = beforeAi.current;
+    if (!prev) return;
+    setSvc(prev.svc);
+    setSize(prev.size);
+    setOpts(prev.opts);
+    beforeAi.current = null;
+  };
+
   const applyToForm = () => emitHomeEvent('apply-estimate', toPrefill(result, { svc, size, opts: [...opts] }));
 
   return (
@@ -125,6 +149,12 @@ export default function Estimator() {
             <RotateCcw className="h-4 w-4" aria-hidden="true" /> {t.reset}
           </button>
         </Reveal>
+
+        {aiEnabled && (
+          <Reveal>
+            <EstimatorAiBox onApply={applyAi} onUndo={undoAi} />
+          </Reveal>
+        )}
 
         <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
           {/* Inputs */}
@@ -233,6 +263,7 @@ export default function Estimator() {
                     </span>
                     <span className="ml-1 text-base text-white/60">원</span>
                   </p>
+                  <p className="mt-2 text-[12px] font-medium text-bronze-light">{t.result.estimateNote}</p>
                   <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
                     <div
                       className="h-full rounded-full bg-gradient-to-r from-bronze to-bronze-light transition-all duration-500"
@@ -280,7 +311,6 @@ export default function Estimator() {
                 <button type="button" onClick={applyToForm} className={buttonClass('primary', { block: true, className: 'mt-7 py-4 text-[15px]' })}>
                   {t.result.apply} <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <p className="mt-3 text-center text-[11px] text-white/40">{t.result.disclaimer}</p>
               </div>
             </div>
           </Reveal>

@@ -148,11 +148,12 @@ export const ESTIMATOR = {
     package: '추천 패키지',
     price: '예상 견적 범위',
     vat: '(VAT 별도)',
+    /** 고정 안내 (6-A) — 가격은 규칙 기반 계산이며 AI 가 만들지 않음 */
+    estimateNote: '예상 금액이며 방문 견적 후 확정됩니다.',
     crew: '추천 투입 인력',
     time: '예상 작업 시간',
     truck: '추천 차량',
     apply: '이 조건으로 1분 견적 신청하기',
-    disclaimer: '※ 시뮬레이션 결과이며, 실제 견적은 전문가 방문 상담 후 확정됩니다.',
   },
 } as const;
 

@@ -160,7 +160,8 @@ _legacy/index.html   원본 프로토타입 보관 (수정 금지, 비교 기준
 - 외부 링크는 `target="_blank" rel="noopener"`
 - **비밀값은 `.env.local`에만** (커밋 금지). 필요한 변수는 `.env.example`에 이름과 설명만
 - 샘플 데이터에 실제 고객 개인정보 금지. 후기 이름은 마스킹(예: 김*수), 확인되지 않은 데이터는 "샘플" 표기
-- AI 호출은 서버 Route Handler에서만, 키는 `ANTHROPIC_API_KEY`, 모델명은 환경변수 `AI_MODEL`
+- AI 는 **Google Gemini**(`@google/genai`). 호출은 서버 Route Handler에서만, 키는 `GEMINI_API_KEY`, 모델명은 환경변수 `AI_MODEL_FAST`(견적 해석)·`AI_MODEL_CHAT`(챗봇)
+- AI 호출은 `lib/ai/provider.ts` 의 `generateJson()`·`streamChat()` 으로만 한다 (다른 AI 로 교체 시 이 파일만 수정). 보호(요청 제한·하루 상한·길이·타임아웃·대체 문구)는 `lib/ai/guard.ts`
 - 페이지마다 `metadata`(title, description, OG) 설정
 
 ### 캐시 · 렌더링 (Next.js 16, `cacheComponents: true`)

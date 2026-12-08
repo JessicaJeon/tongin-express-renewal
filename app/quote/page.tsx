@@ -1,5 +1,6 @@
 import ApplyForm from '@/components/home/ApplyForm';
 import Estimator from '@/components/home/Estimator';
+import { isAiEnabled } from '@/lib/ai/client';
 import SubHero from '@/components/layout/SubHero';
 import { pageMetadata } from '@/lib/nav';
 
@@ -12,7 +13,7 @@ export default function Page() {
   return (
     <main>
       <SubHero path={PATH} />
-      <Estimator />
+      <Estimator aiEnabled={isAiEnabled()} />
       <ApplyForm />
     </main>
   );
