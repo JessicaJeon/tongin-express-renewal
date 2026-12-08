@@ -26,9 +26,12 @@ export function CategoryTabs({
   options,
   current,
   keep,
+  param = 'category',
 }: {
   path: string;
   label: string;
+  /** 쿼리 이름 (기본 category) */
+  param?: string;
   /** value '' = 전체 */
   options: readonly { value: string; label: string }[];
   current: string;
@@ -43,7 +46,7 @@ export function CategoryTabs({
           return (
             <li key={o.value || 'all'} className="shrink-0">
               <Link
-                href={boardHref(path, { ...keep, category: o.value })}
+                href={boardHref(path, { ...keep, [param]: o.value })}
                 aria-current={active ? 'page' : undefined}
                 className={`inline-flex rounded-full px-4 py-2 text-[13.5px] font-semibold transition ${
                   active ? 'bg-ink text-white' : 'border border-ink/15 bg-white text-ink-700 hover:border-ink'
@@ -60,13 +63,25 @@ export function CategoryTabs({
 }
 
 /** 제목 검색 — next/form: 제출하면 ?q= 로 이동 (클라이언트 내비게이션, JS 없이도 동작) */
-export function BoardSearch({ path, q, hidden }: { path: string; q: string; hidden?: Record<string, string> }) {
+export function BoardSearch({
+  path,
+  q,
+  hidden,
+  label = BOARD_UI.searchLabel,
+  placeholder = BOARD_UI.searchPlaceholder,
+}: {
+  path: string;
+  q: string;
+  hidden?: Record<string, string>;
+  label?: string;
+  placeholder?: string;
+}) {
   return (
     <Form action={path} role="search" className="flex w-full items-center gap-2 sm:w-auto">
       {hidden &&
         Object.entries(hidden).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null))}
       <label htmlFor="board-q" className="sr-only">
-        {BOARD_UI.searchLabel}
+        {label}
       </label>
       <div className="relative flex-1 sm:w-72">
         <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40" aria-hidden="true" />
@@ -75,7 +90,7 @@ export function BoardSearch({ path, q, hidden }: { path: string; q: string; hidd
           name="q"
           type="search"
           defaultValue={q}
-          placeholder={BOARD_UI.searchPlaceholder}
+          placeholder={placeholder}
           className="field w-full rounded-full border border-ink/15 bg-white py-2.5 pl-10 pr-4 text-[14px]"
         />
       </div>
@@ -108,7 +123,12 @@ export function Pagination({
   params: Record<string, string>;
 }) {
   if (totalPages <= 1) return null;
-  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+  // 첫·끝 페이지와 현재 ±1 만 보이고 사이는 … (좁은 화면에서도 한 줄)
+  const pages: (number | 'gap')[] = [];
+  for (let n = 1; n <= totalPages; n++) {
+    if (n === 1 || n === totalPages || Math.abs(n - page) <= 1) pages.push(n);
+    else if (pages[pages.length - 1] !== 'gap') pages.push('gap');
+  }
   const arrow = 'grid h-10 w-10 place-items-center rounded-full border border-ink/15 transition hover:border-ink';
   return (
     <nav aria-label={BOARD_UI.pagination} className="mt-10 flex items-center justify-center gap-1.5">
@@ -121,19 +141,25 @@ export function Pagination({
           <ChevronLeft className="h-4 w-4" />
         </span>
       )}
-      {pages.map((n) => (
-        <Link
-          key={n}
-          href={boardHref(path, { ...params, page: n })}
-          aria-current={n === page ? 'page' : undefined}
-          aria-label={BOARD_UI.pageN(n)}
-          className={`grid h-10 min-w-10 place-items-center rounded-full px-3 text-[14px] font-semibold transition ${
-            n === page ? 'bg-ink text-white' : 'text-ink-700 hover:bg-ink/5'
-          }`}
-        >
-          {n}
-        </Link>
-      ))}
+      {pages.map((n, i) =>
+        n === 'gap' ? (
+          <span key={`gap-${i}`} className="px-1 text-ink/40" aria-hidden="true">
+            …
+          </span>
+        ) : (
+          <Link
+            key={n}
+            href={boardHref(path, { ...params, page: n })}
+            aria-current={n === page ? 'page' : undefined}
+            aria-label={BOARD_UI.pageN(n)}
+            className={`grid h-10 min-w-10 place-items-center rounded-full px-3 text-[14px] font-semibold transition ${
+              n === page ? 'bg-ink text-white' : 'text-ink-700 hover:bg-ink/5'
+            }`}
+          >
+            {n}
+          </Link>
+        ),
+      )}
       {page < totalPages ? (
         <Link href={boardHref(path, { ...params, page: page + 1 })} className={arrow} aria-label={BOARD_UI.nextPage}>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />

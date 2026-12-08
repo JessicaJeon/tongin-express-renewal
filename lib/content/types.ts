@@ -71,12 +71,5 @@ export type Faq = {
 };
 
 /* ---------- 가맹점 (4-B) ---------- */
-export type Franchisee = {
-  id: string;
-  name: string;
-  /** 17개 시·도 중 하나 */
-  sido: string;
-  /** 홈 #network 권역 id */
-  regionId: string;
-  tel: string;
-};
+/** 지점 — 데이터는 content/regions.ts (홈 #network 와 같은 데이터) */
+export type { Branch as Franchisee, Sido } from '@/content/regions';
