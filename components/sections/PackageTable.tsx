@@ -73,7 +73,7 @@ export default function PackageTable({ tiers, rows, note, tone = 'white', ...hea
             </tbody>
           </table>
         </div>
-        {note && <p className="mt-4 text-[13px] leading-relaxed text-ink-700/70">{note}</p>}
+        {note && <p className="mt-4 whitespace-pre-line text-[13px] leading-relaxed text-ink-700/70">{note}</p>}
       </Reveal>
     </Section>
   );

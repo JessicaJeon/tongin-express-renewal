@@ -31,6 +31,12 @@ export const SERVICES: readonly Service[] = [
   { id: 'care', label: '토탈홈케어', sub: 'Home Care', icon: 'sparkles' },
 ];
 
+/** 문자열이 서비스 id 인지 (URL ?preset= 검사용) */
+export const isServiceId = (v: unknown): v is ServiceId => SERVICES.some((s) => s.id === v);
+
+/** 다른 페이지 → 홈 견적기로 이동하며 서비스를 미리 선택하는 주소 (Estimator 가 ?preset= 을 읽는다) */
+export const estimatorHref = (id: ServiceId) => `/?preset=${id}#estimator`;
+
 export const SIZES: readonly Size[] = [
   { id: 0, label: '10평대 이하', sub: '원룸·투룸', office: '10인 이하' },
   { id: 1, label: '20평대', sub: '소형 아파트', office: '10~30인' },

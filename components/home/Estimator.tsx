@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowUpFromLine,
@@ -37,6 +37,7 @@ import {
   type OptionId,
   type ServiceId,
   type SizeId,
+  isServiceId,
 } from '@/lib/estimate/data';
 import { emitHomeEvent, toPrefill } from '@/lib/events';
 
@@ -95,6 +96,13 @@ export default function Estimator() {
 
   // GNB 해외이사 프리셋 · 서비스 모달 CTA
   useHomeEvent('estimator-preset', selectService);
+
+  // 서브페이지에서 온 프리셋 (/?preset=overseas#estimator) — 첫 렌더 이후에만 URL 을 읽는다
+  useEffect(() => {
+    const preset = new URLSearchParams(window.location.search).get('preset');
+    if (isServiceId(preset)) selectService(preset);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const applyToForm = () => emitHomeEvent('apply-estimate', toPrefill(result));
 
