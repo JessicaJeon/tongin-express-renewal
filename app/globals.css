@@ -260,3 +260,26 @@
   .legal h3, .legal h4, .legal h5 { break-after: avoid; }
   .legal tr { break-inside: avoid; }
 }
+
+/* =========================================================
+   게시판 본문 (.board-body — lib/content/markdown.ts 가 변환한 HTML)
+========================================================= */
+@layer components {
+  .board-body { color: #1F2937; font-size: 15.5px; line-height: 1.9; }
+  .board-body > * + * { margin-top: 1rem; }
+  .board-body h3 { margin-top: 2.5rem; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; line-height: 1.45; color: #111827; }
+  .board-body h4 { margin-top: 2rem; font-size: 1rem; font-weight: 700; color: #111827; }
+  .board-body ul { list-style: disc; padding-left: 1.25rem; }
+  .board-body ol { list-style: decimal; padding-left: 1.25rem; }
+  .board-body li + li { margin-top: .35rem; }
+  .board-body li::marker { color: #9A6B32; }
+  .board-body strong { font-weight: 700; color: #111827; }
+  .board-body a { color: #9A6B32; text-decoration: underline; text-underline-offset: 3px; }
+  .board-body blockquote { border-left: 3px solid #C49A5E; padding-left: 1rem; color: #374151; }
+  .board-table { position: relative; overflow-x: auto; border: 1px solid rgba(17, 24, 39, .1); border-radius: 1rem; -webkit-overflow-scrolling: touch; }
+  .board-table:focus-visible { outline: 2px solid #9A6B32; outline-offset: 2px; }
+  .board-body table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+  .board-body th { background: #F3EFE8; text-align: left; padding: .75rem 1rem; font-weight: 700; }
+  .board-body td { padding: .75rem 1rem; border-top: 1px solid rgba(17, 24, 39, .08); }
+  .board-body th + th, .board-body td + td { border-left: 1px solid rgba(17, 24, 39, .08); }
+}
