@@ -25,6 +25,16 @@ export const COMPANY = {
   copyright: '© 2026 (주)통인익스프레스. All rights reserved.',
 } as const;
 
+/** 보관 센터 — 기존 tonginexp.com/outdoor '찾아오시는 길' 기준 (2026-12-08 확인) */
+export const WAREHOUSES = {
+  outdoor: {
+    name: '하남 실외창고',
+    address: '경기도 하남시 광암동 263-3',
+    mapUrl: `https://map.kakao.com/link/search/${encodeURIComponent('경기도 하남시 광암동 263-3')}`,
+  },
+  // TODO: 실내창고 위치는 기존 페이지에 없음 — 확인되면 추가
+} as const;
+
 export type FamilySite = { name: string; url: string };
 
 /** 패밀리사이트 — 새 탭 + rel="noopener"로 연다 */
