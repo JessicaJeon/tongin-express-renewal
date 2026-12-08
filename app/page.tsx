@@ -1,5 +1,6 @@
 import About from '@/components/home/About';
 import ApplyForm from '@/components/home/ApplyForm';
+import BlogLatest from '@/components/home/BlogLatest';
 import Estimator from '@/components/home/Estimator';
 import Hero from '@/components/home/Hero';
 import Network from '@/components/home/Network';
@@ -14,6 +15,8 @@ export default function Home() {
       <Services />
       <Estimator />
       <Network />
+      {/* 네이버 블로그 최신 글 3개 (원본 프로토타입에는 없음 — 기존 사이트 홈 구성 참고) */}
+      <BlogLatest />
       <ApplyForm />
     </main>
   );

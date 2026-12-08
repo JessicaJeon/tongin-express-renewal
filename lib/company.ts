@@ -54,7 +54,7 @@ export type SocialLink = { id: SocialId; label: string; url: string };
 export const SOCIAL_LINKS: readonly SocialLink[] = [
   { id: 'instagram', label: '인스타그램', url: 'https://www.instagram.com/tonginexp_official' },
   { id: 'youtube', label: '유튜브', url: 'https://www.youtube.com/@tonginexpress345' },
-  // 2026-12-08 확정: tonginhome (PROMPTS.md 의 tonginexp_gb 는 사용하지 않음)
+  // 2026-12-08 확정: tonginhome
   { id: 'naverBlog', label: '네이버 블로그', url: 'https://blog.naver.com/tonginhome' },
 ];
 

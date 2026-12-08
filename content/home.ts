@@ -175,6 +175,14 @@ export const NETWORK = {
   sampleNotice: '※ 프로토타입 시연용 샘플 데이터이며, 실제 지점 정보와 다를 수 있습니다.',
 } as const;
 
+/* ---------- 6-1. 블로그 최신 글 (네이버 블로그 RSS) ---------- */
+export const BLOG = {
+  label: 'TONG-IN JOURNAL',
+  title: '통인의 이사 이야기',
+  description: '이사 준비 팁과 지역별 현장 이야기를 네이버 블로그에서 전해 드립니다.',
+  more: '블로그 전체 보기',
+} as const;
+
 /* ---------- 7. READY TO MOVE (신청 폼) ---------- */
 export const APPLY = {
   label: 'READY TO MOVE',

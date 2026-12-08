@@ -77,3 +77,15 @@ export const FRANCHISEE_UI = {
   partnerDesc: '가맹 절차와 조건은 통인익스프레스 가맹 사이트에서 안내해 드립니다.',
   partnerButton: '가맹 문의하기',
 } as const;
+
+export const BLOG_UI = {
+  label: 'TONG-IN JOURNAL',
+  title: '이사 준비에 도움이 되는 이야기',
+  description: '통인익스프레스 네이버 블로그의 최신 글입니다. 글을 누르면 네이버 블로그에서 전체 내용을 보실 수 있습니다.',
+  categoryLabel: '블로그 분류',
+  more: '글 더 보기',
+  newTab: '(네이버 블로그 새 창)',
+  emptyTitle: '블로그 글을 불러오지 못했습니다',
+  emptyDesc: '잠시 후 다시 확인해 주시거나, 네이버 블로그에서 직접 보실 수 있습니다.',
+  visit: '네이버 블로그 바로가기',
+} as const;

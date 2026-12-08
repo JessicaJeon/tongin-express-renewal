@@ -101,7 +101,7 @@ CLAUDE.md 규칙대로 index.html을 Next.js 프로젝트로 이전해줘. 화�
 
 ---
 
-## 4. 게시판형 페이지 (공지·이벤트·칭찬·FAQ·블로그·가맹점)
+## 4. 게시판형 페이지 (공지·이벤트·칭찬·FAQ·블로그·가맹점) — ✅ 완료(2026-12-08)
 
 ```
 고객참여 메뉴의 게시판형 페이지를 만들어줘. 지금은 관리자 기능 없이 파일 기반으로 시작하고, 나중에 CMS로 바꾸기 쉬운 구조로.
@@ -112,7 +112,7 @@ CLAUDE.md 규칙대로 index.html을 Next.js 프로젝트로 이전해줘. 화�
 - /customer/qna: 카테고리 탭 + 아코디언 FAQ, FAQPage 구조화 데이터(JSON-LD)
 - /customer/compliment: 후기 카드 목록 (고객 이름은 마스킹 예: 김*수)
 - /customer/franchisee: 지역(17개 시·도) 필터 + 지점 카드, 홈 #network 지도와 같은 데이터 사용
-- /blog: 네이버 블로그(blog.naver.com/tonginexp_gb) RSS를 서버에서 읽어 최신 글 카드로 표시 (revalidate 1시간), 실패하면 빈 상태 안내
+- /blog: 네이버 블로그(blog.naver.com/tonginhome) RSS를 서버에서 읽어 최신 글 카드로 표시 ('use cache' + cacheLife('hours')), 실패하면 빈 상태 안내
 - 샘플 데이터는 각 3~5개만, 실제 고객 개인정보는 절대 넣지 마
 ```
 
