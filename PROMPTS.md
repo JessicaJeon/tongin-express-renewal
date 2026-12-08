@@ -197,3 +197,8 @@ AI 호출은 6-A에서 만든 lib/ai/provider.ts 의 streamChat()(Gemini, AI_MOD
 - vercel 프로젝트 이름 tongin-express-renewal, 먼저 미리보기(preview) 배포만 하고 URL을 알려줘
 - 실제 도메인(tonginexp.com) 연결과 프로덕션 배포는 내가 확인한 뒤 따로 요청할게
 ```
+
+배포 체크리스트 (6단계에서 넘겨받은 항목)
+- [ ] AI 요청 제한(IP당 분당 횟수·하루 상한)을 서버 메모리에서 Vercel Firewall 또는 KV로 이전 (lib/rate-limit.ts, lib/ai/usage.ts)
+- [ ] Gemini 회사 계정 유료 등급 전환 후 AI_MODEL_CHAT을 상위 모델로 변경
+- [ ] 환경변수(GEMINI_API_KEY·AI_MODEL_* 등)를 바꾸면 반드시 재배포 — AI 버튼 표시 여부는 빌드 때 결정됨
