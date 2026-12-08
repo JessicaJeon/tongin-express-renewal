@@ -19,22 +19,6 @@ export const PAGE_CTA = {
   kakaoLabel: '카카오톡 상담',
 } as const;
 
-/** /land — 부동산 서비스는 통인부동산중개네트워크(tonginland.com)에서 운영 */
-export const LAND = {
-  label: 'TONG-IN LAND',
-  title: '이사 전, 집을 찾는 일부터\n통인이 함께합니다.',
-  description:
-    '부동산 중개 서비스는 통인그룹의 통인부동산중개네트워크에서 운영합니다. 매물 상담부터 계약, 입주 이사까지 한 흐름으로 연결해 드립니다.',
-  points: [
-    '통인그룹 부동산 중개 네트워크 연계',
-    '계약 이후 입주 이사 일정까지 한 번에 상담',
-    '이사 서비스와 연계한 맞춤 안내',
-  ],
-  // 외부 사이트 주소는 lib/company.ts 의 FAMILY_SITES 에서 가져온다
-  siteName: '통인부동산중개네트워크',
-  buttonLabel: '통인부동산중개네트워크 바로가기',
-} as const;
-
 /** 법적 문서 페이지(/regulation 등) 화면 문구 — 본문은 content/legal/*.md */
 export const LEGAL_UI = {
   tocTitle: '목차',
