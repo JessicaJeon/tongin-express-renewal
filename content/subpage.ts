@@ -27,3 +27,15 @@ export const LEGAL_UI = {
   previousEmpty: '등록된 이전 버전이 없습니다.',
   printLabel: '인쇄',
 } as const;
+
+/** 404 — 없는 주소 (app/not-found.tsx) */
+export const NOT_FOUND = {
+  label: '404 · PAGE NOT FOUND',
+  title: '찾으시는 페이지가\n없습니다.',
+  description:
+    '주소가 바뀌었거나 더 이상 제공하지 않는 페이지입니다. 홈페이지가 새로 단장하면서 일부 게시글 주소가 정리되었습니다. 아래 메뉴에서 원하시는 안내를 찾아보시거나 상담으로 문의해 주십시오.',
+  homeLabel: '홈으로 돌아가기',
+  linksTitle: '자주 찾으시는 페이지',
+  phoneLabel: '대표전화',
+  links: ['/company', '/delivery', '/indoor', '/homecare', '/customer/qna', '/customer/contactus'],
+} as const;

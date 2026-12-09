@@ -7,6 +7,7 @@ import RevealScript from '@/components/layout/RevealScript';
 import { isAiEnabled } from '@/lib/ai/client';
 import { COMPANY } from '@/lib/company';
 import { OG_DEFAULTS, SKIP_LINK } from '@/lib/nav';
+import { isIndexable } from '@/lib/site';
 import './globals.css';
 
 // 제목·한자 넘버링용 명조. 한글 subset은 preload 대상이 아니라 preload: false (next/font 문서 기준)
@@ -29,6 +30,8 @@ export const metadata: Metadata = {
     'Since 1924. 통인익스프레스 — 포장·운송·배치·7일 무상 사후관리까지 단 하나의 베테랑 전담팀이 끝까지 책임집니다.',
   openGraph: { ...OG_DEFAULTS, url: '/' },
   twitter: { card: 'summary_large_image' },
+  // 공개 전(미리보기·오픈 전 프로덕션)에는 검색엔진 수집 금지 — lib/site.ts
+  ...(!isIndexable() && { robots: { index: false, follow: false } }),
   // 네이버 서치어드바이저 · 구글 서치콘솔 소유 확인 — 값이 있을 때만 출력 (.env.example)
   verification: {
     ...(process.env.GOOGLE_SITE_VERIFICATION && { google: process.env.GOOGLE_SITE_VERIFICATION }),

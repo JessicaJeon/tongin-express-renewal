@@ -85,7 +85,7 @@ export function aiErrorResponse(err: unknown, route: string, scope: AiScope = 'e
  */
 export async function guardAiRequest(request: Request, scope: AiScope = 'estimate'): Promise<{ body: Record<string, unknown> } | { response: Response }> {
   if (!isAiEnabled()) return { response: aiFail('disabled', undefined, scope) };
-  const limit = LIMITERS[scope](clientIp(request));
+  const limit = await LIMITERS[scope](clientIp(request));
   if (!limit.ok) return { response: aiFail('rate_limited', { 'Retry-After': String(limit.retryAfter) }, scope) };
   const raw = await request.text();
   if (raw.length > MAX_BODY[scope]) return { response: aiFail('bad_request', undefined, scope) };

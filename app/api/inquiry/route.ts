@@ -18,7 +18,7 @@ const HONEYPOT = 'website';
 const json = (body: unknown, status = 200, headers?: HeadersInit) => Response.json(body, { status, headers });
 
 export async function POST(request: Request) {
-  const limit = rateLimit(clientIp(request));
+  const limit = await rateLimit(clientIp(request));
   if (!limit.ok) return json({ ok: false, error: 'rate_limited' }, 429, { 'Retry-After': String(limit.retryAfter) });
 
   const raw = await request.text();

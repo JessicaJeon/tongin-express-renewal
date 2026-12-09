@@ -189,7 +189,7 @@ AI 호출은 6-A에서 만든 lib/ai/provider.ts 의 streamChat()(Gemini, AI_MOD
 
 ---
 
-## 8. Vercel 배포
+## 8. Vercel 배포 — 🔄 진행 중(2026-12-09 · 미리보기 단계, 프로덕션·도메인은 미진행)
 
 ```
 이 프로젝트를 Vercel에 배포할 준비를 해줘.
@@ -199,6 +199,13 @@ AI 호출은 6-A에서 만든 lib/ai/provider.ts 의 streamChat()(Gemini, AI_MOD
 ```
 
 배포 체크리스트 (6단계에서 넘겨받은 항목)
-- [ ] AI 요청 제한(IP당 분당 횟수·하루 상한)을 서버 메모리에서 Vercel Firewall 또는 KV로 이전 (lib/rate-limit.ts, lib/ai/usage.ts)
-- [ ] Gemini 회사 계정 유료 등급 전환 후 AI_MODEL_CHAT을 상위 모델로 변경
-- [ ] 환경변수(GEMINI_API_KEY·AI_MODEL_* 등)를 바꾸면 반드시 재배포 — AI 버튼 표시 여부는 빌드 때 결정됨
+- [~] AI 요청 제한(IP당 분당 횟수·하루 상한)을 서버 메모리에서 Vercel Firewall 또는 KV로 이전 (lib/rate-limit.ts, lib/ai/usage.ts)
+  - Firewall 규칙 설정 방법 안내 완료(docs/deploy-vercel.md 5장) — 대시보드 적용은 사용자 진행
+  - 코드: 분당 제한·하루 상한 모두 저장소 인터페이스(RateLimitStore·UsageStore)로 분리 완료, KV 도입은 확인 대기
+- [ ] TODO: Gemini 회사 계정 유료 등급 전환 후 AI_MODEL_CHAT을 상위 모델로 변경 (회사 확인 대기)
+- [x] 환경변수(GEMINI_API_KEY·AI_MODEL_* 등)를 바꾸면 반드시 재배포 — README.md 에 명시
+- [x] 배포 전 점검: .gitignore·.vercelignore 확인, README(실행·환경변수 표·배포·모델 전환), 빌드 통과
+- [x] 공개 전 보호: SITE_INDEXABLE(robots 전체 차단 + noindex), SITE_PASSWORD 잠금(proxy.ts), 배포 보호 안내
+- [x] 404 페이지(app/not-found.tsx), Vercel 연결 안내(docs/deploy-vercel.md), 점검표(docs/preview-checklist.md)
+- [ ] 대시보드 Import·환경변수 입력·프로덕션 브랜치 변경·배포 보호 켜기 (사용자 진행)
+- [ ] 미리보기 점검표 확인 → 301 리다이렉트 확정 → 도메인 연결·프로덕션 배포 (별도 요청)
