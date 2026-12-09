@@ -207,5 +207,7 @@ AI 호출은 6-A에서 만든 lib/ai/provider.ts 의 streamChat()(Gemini, AI_MOD
 - [x] 배포 전 점검: .gitignore·.vercelignore 확인, README(실행·환경변수 표·배포·모델 전환), 빌드 통과
 - [x] 공개 전 보호: SITE_INDEXABLE(robots 전체 차단 + noindex), SITE_PASSWORD 잠금(proxy.ts), 배포 보호 안내
 - [x] 404 페이지(app/not-found.tsx), Vercel 연결 안내(docs/deploy-vercel.md), 점검표(docs/preview-checklist.md)
-- [ ] 대시보드 Import·환경변수 입력·프로덕션 브랜치 변경·배포 보호 켜기 (사용자 진행)
-- [ ] 미리보기 점검표 확인 → 301 리다이렉트 확정 → 도메인 연결·프로덕션 배포 (별도 요청)
+- [x] 대시보드 Import·환경변수 입력·배포 보호(Standard) 켜기 — 2026-12-09, tongin-express-renewal.vercel.app 비밀번호 잠금 확인
+  - 시안 공유용으로 프로덕션 브랜치는 master 유지 (master push = 프로덕션 배포, SITE_PASSWORD 로 잠금)
+- [ ] 미리보기 점검표 확인(docs/preview-checklist.md)
+- [ ] 도메인 연결 시: 프로덕션 브랜치 정리(master → 정식 오픈용 브랜치 결정), 301 리다이렉트 확정, SITE_PASSWORD 제거·SITE_INDEXABLE=true, 도메인 연결·프로덕션 배포 (별도 요청)
