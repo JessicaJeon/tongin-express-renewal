@@ -18,6 +18,7 @@ import type { EstimateSelectionInput } from '@/lib/events';
 import { formatPhone } from '@/lib/forms/phone';
 import { fieldErrors, quoteSchema, todayKST } from '@/lib/forms/schema';
 import { submitInquiry } from '@/lib/forms/submit';
+import PhoneLink from '@/components/ui/PhoneLink';
 
 type Step = 1 | 2 | 3;
 type Fields = { from: string; to: string; service: string; date: string; name: string; phone: string; memo: string; agree: boolean };
@@ -197,9 +198,9 @@ export default function ApplyForm() {
               </span>
               <div>
                 <p className="text-xs text-white/50">{t.contacts.phoneLabel}</p>
-                <a href={COMPANY.phoneHref} className="font-serif text-xl font-bold">
+                <PhoneLink className="font-serif text-xl font-bold">
                   {COMPANY.phone}
-                </a>
+                </PhoneLink>
               </div>
             </div>
             <div className="flex items-center gap-4">

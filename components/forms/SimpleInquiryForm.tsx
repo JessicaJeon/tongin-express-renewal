@@ -13,6 +13,7 @@ import { COMPANY } from '@/lib/company';
 import { formatPhone } from '@/lib/forms/phone';
 import { fieldErrors, simpleSchema, todayKST } from '@/lib/forms/schema';
 import { submitInquiry } from '@/lib/forms/submit';
+import PhoneLink from '@/components/ui/PhoneLink';
 
 type Kind = 'voc' | 'alliance';
 
@@ -105,9 +106,9 @@ export default function SimpleInquiryForm({ type }: { type: Kind }) {
                 </span>
                 <div>
                   <p className="text-xs text-ink/65">{FORM_SIDE.phoneLabel}</p>
-                  <a href={COMPANY.phoneHref} className="font-serif text-lg font-bold">
+                  <PhoneLink className="font-serif text-lg font-bold">
                     {COMPANY.phone}
-                  </a>
+                  </PhoneLink>
                 </div>
               </li>
               <li className="flex items-center gap-4">

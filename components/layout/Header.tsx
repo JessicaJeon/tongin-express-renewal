@@ -9,6 +9,7 @@ import { CTA, MAIN_NAV, isPathActive } from '@/lib/nav';
 import DesktopNav from './DesktopNav';
 import Logo from './Logo';
 import MobileDrawer from './MobileDrawer';
+import PhoneLink from '@/components/ui/PhoneLink';
 
 /** 현재 경로가 속한 메뉴 그룹 (드로어를 열 때 그 그룹을 펼쳐 둠) */
 function groupOf(pathname: string): string | null {
@@ -63,12 +64,11 @@ export default function Header() {
           <DesktopNav />
 
           <div className="flex items-center gap-2">
-            <a
-              href={COMPANY.phoneHref}
+            <PhoneLink
               className="hdr-phone hidden items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-sm font-semibold text-white transition-colors md:inline-flex"
             >
               <Phone className="h-4 w-4 text-bronze-light" aria-hidden="true" /> {COMPANY.phone}
-            </a>
+            </PhoneLink>
             <Link
               href={CTA.quote.href}
               className="hidden items-center gap-1.5 rounded-full bg-bronze px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-bronze-dark sm:inline-flex"

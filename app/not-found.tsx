@@ -5,6 +5,7 @@ import Button from '@/components/ui/Button';
 import { NOT_FOUND } from '@/content/subpage';
 import { COMPANY } from '@/lib/company';
 import { CTA, getPage } from '@/lib/nav';
+import PhoneLink from '@/components/ui/PhoneLink';
 
 // 404 응답에는 Next.js 가 noindex 를 자동으로 붙인다
 export const metadata: Metadata = { title: '페이지를 찾을 수 없습니다' };
@@ -54,9 +55,9 @@ export default function NotFound() {
           </ul>
           <p className="mt-10 text-[14px] text-ink-700">
             {NOT_FOUND.phoneLabel}{' '}
-            <a href={COMPANY.phoneHref} className="font-serif font-bold text-ink underline-offset-4 hover:underline">
+            <PhoneLink className="font-serif font-bold text-ink underline-offset-4 hover:underline">
               {COMPANY.phone}
-            </a>
+            </PhoneLink>
           </p>
         </div>
       </section>

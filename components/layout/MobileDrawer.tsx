@@ -7,6 +7,7 @@ import { COMPANY } from '@/lib/company';
 import { CTA, MAIN_NAV } from '@/lib/nav';
 import IsActive from './IsActive';
 import Logo from './Logo';
+import PhoneLink from '@/components/ui/PhoneLink';
 
 type Props = {
   open: boolean;
@@ -150,12 +151,11 @@ export default function MobileDrawer({ open, onClose, openGroup, onToggleGroup }
 
         <div className="space-y-2 border-t border-ink/10 p-5">
           <div className="grid grid-cols-2 gap-2">
-            <a
-              href={COMPANY.phoneHref}
+            <PhoneLink
               className="flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-white py-3 text-[14px] font-semibold"
             >
               <Phone className="h-4 w-4 text-bronze" aria-hidden="true" /> {COMPANY.phone}
-            </a>
+            </PhoneLink>
             <a
               href={COMPANY.kakao}
               target="_blank"

@@ -11,6 +11,7 @@ import { SIDO } from '@/content/regions';
 import { getFranchisees } from '@/lib/content/board';
 import { FAMILY_SITES } from '@/lib/company';
 import { pageMetadata } from '@/lib/nav';
+import PhoneLink from '@/components/ui/PhoneLink';
 
 const PATH = '/customer/franchisee';
 const partnersUrl = FAMILY_SITES.find((s) => s.name === '통인익스프레스 가맹')?.url ?? '/';
@@ -82,14 +83,14 @@ async function BranchList({ searchParams }: { searchParams: SearchParams }) {
                   </p>
                 </div>
               </div>
-              <a
-                href={`tel:${b.tel.replace(/\D/g, '')}`}
+              <PhoneLink
+                phone={b.tel}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-ink-800"
                 aria-label={`${b.name} ${FRANCHISEE_UI.call} ${b.tel}`}
               >
                 <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                 {FRANCHISEE_UI.call}
-              </a>
+              </PhoneLink>
             </li>
           ))}
         </ul>

@@ -4,6 +4,7 @@ import { FOOTER_COLUMNS } from '@/lib/nav';
 import SocialIcon from '@/components/ui/SocialIcon';
 import FamilySiteDropdown from './FamilySiteDropdown';
 import Logo from './Logo';
+import PhoneLink from '@/components/ui/PhoneLink';
 
 /* ===== 8. FOOTER ===== */
 export default function Footer() {
@@ -58,9 +59,9 @@ export default function Footer() {
               <p>{COMPANY.address}</p>
               <p>
                 TEL{' '}
-                <a href={COMPANY.phoneHref} className="text-white/80 hover:text-white">
+                <PhoneLink className="text-white/80 hover:text-white">
                   {COMPANY.phone}
-                </a>{' '}
+                </PhoneLink>{' '}
                 <span className="mx-1.5 text-white/20" aria-hidden="true">|</span>{' '}
                 <a href={COMPANY.emailHref} className="text-white/80 hover:text-white">
                   {COMPANY.email}
@@ -96,9 +97,9 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <a href={COMPANY.phoneHref} className="mt-2 font-serif text-3xl font-bold text-white">
+            <PhoneLink className="mt-2 font-serif text-3xl font-bold text-white">
               {COMPANY.phone}
-            </a>
+            </PhoneLink>
             <p className="text-[12px]">{COMPANY.hours}</p>
           </div>
         </div>

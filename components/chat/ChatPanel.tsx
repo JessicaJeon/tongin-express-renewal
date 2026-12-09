@@ -7,6 +7,7 @@ import { CHAT_FALLBACK, CHAT_UI as T } from '@/content/ai/chat';
 import { maskPii } from '@/lib/ai/pii';
 import { COMPANY } from '@/lib/company';
 import { PAGES } from '@/lib/nav';
+import PhoneLink from '@/components/ui/PhoneLink';
 
 /** lib/ai/prompts/chat.ts CHAT_LIMITS 와 같은 값 (서버 전용 파일이라 여기서 다시 둔다) */
 const MAX_CHARS = 500;
@@ -323,9 +324,9 @@ export default function ChatPanel({ open, onClose }: Props) {
               <Headset className="h-4 w-4 text-bronze" aria-hidden="true" /> {T.agentTitle}
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <a href={COMPANY.phoneHref} className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-3 py-2.5 text-[13px] font-semibold text-white transition hover:bg-ink-800">
+              <PhoneLink className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-3 py-2.5 text-[13px] font-semibold text-white transition hover:bg-ink-800">
                 <Phone className="h-4 w-4" aria-hidden="true" /> {T.agentPhone}
-              </a>
+              </PhoneLink>
               <a
                 href={COMPANY.kakao}
                 target="_blank"

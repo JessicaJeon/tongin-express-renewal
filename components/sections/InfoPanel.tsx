@@ -3,6 +3,8 @@ import { ArrowUpRight } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Reveal from '@/components/ui/Reveal';
 import Section, { type SectionBaseProps } from './Section';
+import PhoneLink from '@/components/ui/PhoneLink';
+import { phoneFromHref } from '@/lib/company';
 
 export type InfoRow = { icon: LucideIcon; label: string; value: string; href?: string };
 export type InfoAction = { label: string; href: string; external?: boolean };
@@ -30,7 +32,11 @@ export default function InfoPanel({ rows, actions, tone = 'hanji', ...heading }:
                   {r.label}
                 </dt>
                 <dd className="mt-1 break-keep text-[15.5px] font-semibold">
-                  {r.href ? (
+                  {r.href?.startsWith('tel:') ? (
+                    <PhoneLink phone={phoneFromHref(r.href)} className="transition hover:text-bronze">
+                      {r.value}
+                    </PhoneLink>
+                  ) : r.href ? (
                     <a href={r.href} className="transition hover:text-bronze">
                       {r.value}
                     </a>

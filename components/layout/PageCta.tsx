@@ -3,6 +3,7 @@ import Button from '@/components/ui/Button';
 import { COMPANY } from '@/lib/company';
 import { CTA } from '@/lib/nav';
 import { PAGE_CTA } from '@/content/subpage';
+import PhoneLink from '@/components/ui/PhoneLink';
 
 /** 서브페이지 하단 상담 CTA — 무료견적 · 전화 · 카카오톡 */
 export default function PageCta() {
@@ -22,10 +23,10 @@ export default function PageCta() {
             <Button href={CTA.quote.href} className="px-7 py-4 text-[15px]">
               {CTA.quote.label} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Button>
-            <a href={COMPANY.phoneHref} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-4 text-[15px] font-semibold text-white transition hover:bg-white/10">
+            <PhoneLink className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-4 text-[15px] font-semibold text-white transition hover:bg-white/10">
               <Phone className="h-4 w-4 text-bronze-light" aria-hidden="true" />
               {PAGE_CTA.phoneLabel} <span className="font-serif">{COMPANY.phone}</span>
-            </a>
+            </PhoneLink>
             <a
               href={COMPANY.kakao}
               target="_blank"

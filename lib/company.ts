@@ -29,6 +29,11 @@ export const COMPANY = {
   copyright: '© 2026 (주)통인익스프레스. All rights reserved.',
 } as const;
 
+/** tel: 주소 → 표시용 번호 (대표번호면 하이픈 표기, 그 밖에는 숫자 그대로) */
+export function phoneFromHref(href: string): string {
+  return href === COMPANY.phoneHref ? COMPANY.phone : href.replace(/^tel:/, '');
+}
+
 /** 보관 센터 — 기존 tonginexp.com/outdoor '찾아오시는 길' 기준 (2026-12-08 확인) */
 export const WAREHOUSES = {
   outdoor: {

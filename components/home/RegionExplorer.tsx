@@ -6,6 +6,7 @@ import SectionTitle from '@/components/ui/SectionTitle';
 import Reveal from '@/components/ui/Reveal';
 import { NETWORK } from '@/content/home';
 import { DEFAULT_REGION_ID, REGIONS } from '@/content/regions';
+import PhoneLink from '@/components/ui/PhoneLink';
 
 /** 전국 네트워크 — 권역 버튼을 누르면 지점 안내 전환 (원본 renderRegion) */
 export default function RegionExplorer() {
@@ -76,12 +77,12 @@ export default function RegionExplorer() {
               <Radar className="h-4 w-4 text-bronze" aria-hidden="true" />
               커버리지: <strong>{r.cover}</strong>
             </p>
-            <a
-              href={`tel:${r.tel.replace(/\D/g, '')}`}
+            <PhoneLink
+              phone={r.tel}
               className="inline-flex items-center gap-1.5 self-start rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" /> {r.tel}
-            </a>
+            </PhoneLink>
           </div>
         </div>
         <p className="mt-8 text-[11px] text-ink/65">{NETWORK.sampleNotice}</p>

@@ -8,6 +8,7 @@ import { ArrowUp, ArrowUpRight, MessageCircle, MessagesSquare, Phone } from 'luc
 import { CHAT_UI } from '@/content/ai/chat';
 import { COMPANY } from '@/lib/company';
 import { CTA } from '@/lib/nav';
+import PhoneLink from '@/components/ui/PhoneLink';
 
 const TOP_THRESHOLD = 400;
 
@@ -97,14 +98,13 @@ export default function FloatingCta({ aiEnabled = false }: { /** GEMINI_API_KEY 
         >
           <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </button>
-        <a
-          href={COMPANY.phoneHref}
+        <PhoneLink
           aria-label={`전화 상담 ${COMPANY.phone}`}
           title={`전화 상담 ${COMPANY.phone}`}
           className={`${round} bg-ink text-white hover:bg-ink-800`}
         >
           <Phone className="h-5 w-5" aria-hidden="true" />
-        </a>
+        </PhoneLink>
         <a
           href={COMPANY.kakao}
           target="_blank"
@@ -161,10 +161,10 @@ export default function FloatingCta({ aiEnabled = false }: { /** GEMINI_API_KEY 
         aria-label="빠른 상담"
       >
         <div className={`grid h-16 ${showQuote ? 'grid-cols-3' : 'grid-cols-2'}`}>
-          <a href={COMPANY.phoneHref} className="flex flex-col items-center justify-center gap-1 text-[12px] font-semibold text-ink">
+          <PhoneLink className="flex flex-col items-center justify-center gap-1 text-[12px] font-semibold text-ink">
             <Phone className="h-5 w-5 text-bronze" aria-hidden="true" />
             전화 걸기
-          </a>
+          </PhoneLink>
           <a
             href={COMPANY.kakao}
             target="_blank"

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import PhoneLink from '@/components/ui/PhoneLink';
+import { phoneFromHref } from '@/lib/company';
 
 /**
  * 버튼 — CLAUDE.md 2장 버튼 스타일 (모두 rounded-full · font-semibold)
@@ -39,6 +41,14 @@ export default function Button(props: LinkButtonProps | NativeButtonProps) {
   const cls = buttonClass(variant, { block, className });
 
   if (props.href !== undefined) {
+    // 전화 링크는 PhoneLink (PC 에서는 번호 복사 팝오버)
+    if (props.href.startsWith('tel:')) {
+      return (
+        <PhoneLink phone={phoneFromHref(props.href)} className={cls}>
+          {children}
+        </PhoneLink>
+      );
+    }
     if (props.external) {
       return (
         <a href={props.href} target="_blank" rel="noopener" className={cls}>
