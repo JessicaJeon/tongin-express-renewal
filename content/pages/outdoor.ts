@@ -14,7 +14,7 @@ import { COMPANY, WAREHOUSES } from '@/lib/company';
 export const OUTDOOR_PAGE = {
   lead: '대형 컨테이너 단위로 넉넉하게. 장기 보관이나 많은 짐도 합리적으로 맡기실 수 있는 실외 보관 공간입니다.',
   description: '대형 컨테이너로 장기·대량 보관을 해결하는 통인익스프레스 실외창고 보관이사와 하남 보관센터 위치를 안내합니다.',
-  heroImage: { src: '/images/outdoor/hero.jpg', alt: '통인익스프레스 실외창고 컨테이너 전경' },
+  heroImage: { src: '/images/outdoor/hero.jpg', alt: '크레인과 컨테이너가 쌓인 야적장 전경' },
 } as const;
 
 export const OUTDOOR_FEATURES = {
@@ -34,9 +34,7 @@ export const OUTDOOR_GALLERY = {
   label: 'GALLERY',
   title: '실외창고 보관 현장',
   images: [
-    { src: '/images/outdoor/gallery-1.jpg', alt: '실외창고 컨테이너 전경', label: '실외창고 컨테이너 전경', ratio: '4/3' },
-    { src: '/images/outdoor/gallery-2.jpg', alt: '실외창고 고객별 공간 분리 모습', label: '실외창고 공간 분리', ratio: '4/3' },
-    { src: '/images/outdoor/gallery-3.jpg', alt: '실외창고 컨테이너 내부 보관 모습', label: '실외창고 내부 보관', ratio: '4/3' },
+    { src: '/images/outdoor/gallery-1.jpg', alt: '크레인으로 옮겨지는 컨테이너와 층층이 쌓인 컨테이너', label: '실외창고 컨테이너 전경', ratio: '4/3' },
   ] satisfies ImageSpec[],
 } as const;
 

@@ -30,7 +30,7 @@ export default function Page({ searchParams }: { searchParams: SearchParams }) {
         <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-ink/5" aria-busy="true" aria-label={BOARD_UI.loading} />}>
           <BranchList searchParams={searchParams} />
         </Suspense>
-        <p className="mt-8 text-[12.5px] text-ink-700/60">{FRANCHISEE_UI.sampleNotice}</p>
+        <p className="mt-8 text-[12.5px] text-ink-700/80">{FRANCHISEE_UI.sampleNotice}</p>
       </Section>
 
       {/* 가맹 문의 → 통인익스프레스 가맹 사이트 */}
@@ -61,11 +61,11 @@ async function BranchList({ searchParams }: { searchParams: SearchParams }) {
   return (
     <>
       <CategoryTabs path={PATH} label={FRANCHISEE_UI.filterLabel} options={SIDO_OPTIONS} current={sido} param="sido" />
-      <p className="mt-8 text-[13.5px] text-ink-700/70" aria-live="polite">
+      <p className="mt-8 text-[13.5px] text-ink-700/80" aria-live="polite">
         {FRANCHISEE_UI.count(branches.length)}
       </p>
       {branches.length === 0 ? (
-        <p className="mt-4 rounded-3xl border border-dashed border-ink/15 bg-white px-6 py-16 text-center text-[14px] text-ink-700/70">{FRANCHISEE_UI.empty}</p>
+        <p className="mt-4 rounded-3xl border border-dashed border-ink/15 bg-white px-6 py-16 text-center text-[14px] text-ink-700/80">{FRANCHISEE_UI.empty}</p>
       ) : (
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {branches.map((b) => (
@@ -76,7 +76,7 @@ async function BranchList({ searchParams }: { searchParams: SearchParams }) {
                 </span>
                 <div className="min-w-0">
                   <h3 className="truncate font-semibold">{b.name}</h3>
-                  <p className="mt-0.5 flex items-center gap-1 text-[13px] text-ink-700/65">
+                  <p className="mt-0.5 flex items-center gap-1 text-[13px] text-ink-700/80">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     {b.sido}
                   </p>

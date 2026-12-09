@@ -123,7 +123,7 @@ export default function Hero() {
                   <span className="flex items-center gap-1.5 text-white/70">
                     <MapPin className="h-3.5 w-3.5 text-bronze-light" aria-hidden="true" /> {m.route.from}
                   </span>
-                  <span className="text-white/40">{m.route.distance}</span>
+                  <span className="text-white/55">{m.route.distance}</span>
                   <span className="flex items-center gap-1.5 text-white/70">
                     {m.route.to} <Flag className="h-3.5 w-3.5 text-bronze-light" aria-hidden="true" />
                   </span>
@@ -140,7 +140,7 @@ export default function Hero() {
                   {m.progress.map((p) => (
                     <div key={p.label}>
                       <div className={`mb-1.5 h-1 rounded-full ${p.done ? 'bg-bronze-light' : 'bg-white/15'}`} />
-                      <span className={p.done ? 'text-white/80' : 'text-white/45'}>{p.label}</span>
+                      <span className={p.done ? 'text-white/80' : 'text-white/55'}>{p.label}</span>
                     </div>
                   ))}
                 </div>

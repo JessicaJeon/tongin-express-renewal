@@ -103,7 +103,7 @@ export default function GalleryGrid({ images }: { images: readonly GalleryImage[
           <div className="w-full max-w-4xl">
             <Visual image={current} sizes="(min-width: 1024px) 896px, 100vw" large />
             <p className="mt-4 text-center text-[14px] text-white/80">
-              {current.alt} <span className="ml-2 text-white/40">{index + 1} / {images.length}</span>
+              {current.alt} <span className="ml-2 text-white/55">{index + 1} / {images.length}</span>
             </p>
           </div>
           <button ref={closeRef} type="button" onClick={close} aria-label="닫기" className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20">

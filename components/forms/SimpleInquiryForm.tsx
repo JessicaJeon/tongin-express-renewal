@@ -104,7 +104,7 @@ export default function SimpleInquiryForm({ type }: { type: Kind }) {
                   <PhoneCall className="h-4 w-4 text-bronze" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs text-ink/50">{FORM_SIDE.phoneLabel}</p>
+                  <p className="text-xs text-ink/65">{FORM_SIDE.phoneLabel}</p>
                   <a href={COMPANY.phoneHref} className="font-serif text-lg font-bold">
                     {COMPANY.phone}
                   </a>
@@ -123,7 +123,7 @@ export default function SimpleInquiryForm({ type }: { type: Kind }) {
                   <Mail className="h-4 w-4 text-bronze" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs text-ink/50">{FORM_SIDE.emailLabel}</p>
+                  <p className="text-xs text-ink/65">{FORM_SIDE.emailLabel}</p>
                   <a href={COMPANY.emailHref} className="text-[14px] font-semibold hover:text-bronze">
                     {COMPANY.email}
                   </a>
@@ -142,9 +142,9 @@ export default function SimpleInquiryForm({ type }: { type: Kind }) {
               <h3 ref={doneRef} tabIndex={-1} className="mt-5 font-serif text-2xl font-bold outline-none">
                 {t.doneTitle}
               </h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-ink-700/70">{t.doneDesc}</p>
+              <p className="mt-2 text-[14px] leading-relaxed text-ink-700/80">{t.doneDesc}</p>
               <div className="mx-auto mt-7 flex max-w-sm items-center justify-between rounded-2xl border border-ink/10 bg-hanji p-5">
-                <span className="text-[13px] text-ink-700/70">{FORM_TEXT.receiptLabel}</span>
+                <span className="text-[13px] text-ink-700/80">{FORM_TEXT.receiptLabel}</span>
                 <span className="font-serif text-lg font-bold tracking-wider text-bronze">{receiptNo}</span>
               </div>
               <button
@@ -208,7 +208,7 @@ function Field({ type, field: f, value, error, onChange }: { type: Kind; field: 
     <div className={f.wide ? 'sm:col-span-2' : undefined}>
       <label htmlFor={id} className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold">
         {f.label}
-        {f.required ? <span className="text-bronze">*</span> : <span className="text-[11px] font-normal text-ink/40">({FORM_TEXT.optional})</span>}
+        {f.required ? <span className="text-bronze">*</span> : <span className="text-[11px] font-normal text-ink/65">({FORM_TEXT.optional})</span>}
       </label>
       {f.kind === 'textarea' ? (
         <textarea {...common} rows={6} maxLength={f.maxLength} onChange={(e) => onChange(e.target.value)} className={`${cls} resize-y`} placeholder={f.placeholder} />

@@ -33,7 +33,7 @@ export default function FaqList({ items, dark }: { items: readonly FaqItem[]; da
                   </span>
                   <span>
                     {item.tag && (
-                      <span className={`mb-1 block text-[12px] font-semibold ${dark ? 'text-white/50' : 'text-ink-700/55'}`}>{item.tag}</span>
+                      <span className={`mb-1 block text-[12px] font-semibold ${dark ? 'text-white/50' : 'text-ink-700/80'}`}>{item.tag}</span>
                     )}
                     {item.q}
                   </span>

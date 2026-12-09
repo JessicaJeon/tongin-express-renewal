@@ -40,9 +40,9 @@ export default function Network() {
                 >
                   {s.seal}
                 </span>
-                <p className={`mt-5 text-[11px] font-semibold tracking-widest ${dark ? 'text-white/40' : 'text-ink/40'}`}>{s.step}</p>
+                <p className={`mt-5 text-[11px] font-semibold tracking-widest ${dark ? 'text-white/55' : 'text-ink/65'}`}>{s.step}</p>
                 <h3 className="mt-1 font-semibold">{s.title}</h3>
-                <p className={`mt-2 text-[13px] leading-relaxed ${dark ? 'text-white/65' : 'text-ink-700/70'}`}>{s.desc}</p>
+                <p className={`mt-2 text-[13px] leading-relaxed ${dark ? 'text-white/65' : 'text-ink-700/80'}`}>{s.desc}</p>
               </Reveal>
             );
           })}

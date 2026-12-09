@@ -92,7 +92,7 @@ export default function ServiceModal() {
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink font-serif text-sm font-bold text-white">{i + 1}</span>
                 <div>
                   <p className="font-semibold">{title}</p>
-                  <p className="mt-0.5 text-[13px] leading-relaxed text-ink-700/75">{desc}</p>
+                  <p className="mt-0.5 text-[13px] leading-relaxed text-ink-700/80">{desc}</p>
                 </div>
               </li>
             ))}

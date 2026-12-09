@@ -5,6 +5,7 @@
  * URL은 기존 tonginexp.com 과 동일하게 유지한다 (검색 노출 보존, 변경 금지).
  */
 import type { Metadata } from 'next';
+import { COMPANY } from './company';
 import type { ServiceId, ServiceModalKey } from './estimate/data';
 
 /** 메뉴의 실제 페이지 하나 */
@@ -135,6 +136,9 @@ export const CTA = {
   quote: { label: '실시간 무료견적', shortLabel: '무료견적', href: '/quote' },
 } as const;
 
+/** 본문 바로가기(skip link) — 키보드 사용자가 헤더 메뉴를 건너뛴다 */
+export const SKIP_LINK = { label: '본문 바로가기', targetId: 'content' } as const;
+
 /* ---------------------------------------------------------
    파생 데이터 · 도우미
 --------------------------------------------------------- */
@@ -171,6 +175,9 @@ export function getPage(path: string): PageInfo {
   return page;
 }
 
+/** openGraph 공통값 — 페이지의 openGraph 는 layout 값을 통째로 덮으므로 페이지마다 함께 넣는다 */
+export const OG_DEFAULTS = { siteName: COMPANY.brandKo, locale: 'ko_KR', type: 'website' } as const;
+
 /** 서브페이지 metadata — title 은 layout 의 template('%s | 통인익스프레스')과 합쳐짐 */
 export function pageMetadata(path: string): Metadata {
   const page = getPage(path);
@@ -178,7 +185,7 @@ export function pageMetadata(path: string): Metadata {
     title: page.label,
     description: page.description,
     alternates: { canonical: path },
-    openGraph: { title: `${page.label} | 통인익스프레스`, description: page.description, url: path },
+    openGraph: { ...OG_DEFAULTS, title: `${page.label} | ${COMPANY.brandKo}`, description: page.description, url: path },
   };
 }
 

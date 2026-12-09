@@ -66,7 +66,7 @@ async function NoticeBoard({ searchParams }: { searchParams: SearchParams }) {
         <BoardSearch path={PATH} q={q} hidden={{ category }} />
       </div>
 
-      <p className="mt-8 text-[13.5px] text-ink-700/70" aria-live="polite">
+      <p className="mt-8 text-[13.5px] text-ink-700/80" aria-live="polite">
         {BOARD_UI.total(matches.length)}
       </p>
 
@@ -111,7 +111,7 @@ function NoticeRow({ notice, pinned }: { notice: Notice; pinned?: boolean }) {
           <span className="truncate text-[15.5px] font-semibold group-hover:text-bronze">{notice.title}</span>
           {notice.sample && <SampleBadge />}
         </span>
-        <time dateTime={notice.date} className="shrink-0 text-[13px] text-ink-700/60">
+        <time dateTime={notice.date} className="shrink-0 text-[13px] text-ink-700/80">
           {formatDate(notice.date)}
         </time>
       </Link>

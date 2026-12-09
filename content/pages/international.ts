@@ -30,7 +30,7 @@ export const INTERNATIONAL_PAGE = {
   lead: '출국과 귀국, 주재원 발령과 이민까지. 한국의 집에서 해외의 집으로, 삶의 이유가 담긴 짐을 안전하게 옮깁니다.',
   description:
     '해외이사·귀국이사·국제 특송부터 해외 전시·공연 운송, 관공서·외교 이사까지. 통인익스프레스 해외이사 서비스와 진행 방식을 안내합니다.',
-  heroImage: { src: '/images/international/hero.jpg', alt: '해외이사 화물을 컨테이너에 적재하는 모습' },
+  heroImage: { src: '/images/international/hero.jpg', alt: '컨테이너 항만과 화물선, 항공기가 보이는 국제 물류 풍경' },
 } as const;
 
 export const INTERNATIONAL_TABS: TabItem[] = [
@@ -98,7 +98,7 @@ export const ESTIMATE = {
   actions: [{ label: '해외이사 예상 견적 보기', href: estimatorHref('overseas') }],
   image: {
     src: '/images/international/estimate.jpg',
-    alt: '해외이사 방문 견적 상담 장면',
+    alt: '사무실에서 직원들이 이삿짐 상자를 옮기는 모습',
     label: '해외이사 방문 상담 사진',
     ratio: '4/3',
   } satisfies ImageSpec,

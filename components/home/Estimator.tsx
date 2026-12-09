@@ -60,7 +60,7 @@ function StepHeading({ n, title, hint }: { n: number; title: string; hint?: stri
     <div className="mb-4 flex items-center gap-3">
       <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-xs font-bold text-white">{n}</span>
       <h3 className="font-semibold">{title}</h3>
-      {hint && <span className="text-xs text-ink/40">{hint}</span>}
+      {hint && <span className="text-xs text-ink/65">{hint}</span>}
     </div>
   );
 }
@@ -139,7 +139,7 @@ export default function Estimator({ aiEnabled = false }: { /** GEMINI_API_KEY ê°
             labelIcon={<Cpu className="h-4 w-4" aria-hidden="true" />}
             title={t.title}
             description={t.description}
-            descriptionClassName="mt-3 text-[15px] text-ink-700/75"
+            descriptionClassName="mt-3 text-[15px] text-ink-700/80"
           />
           <button
             type="button"
@@ -176,7 +176,7 @@ export default function Estimator({ aiEnabled = false }: { /** GEMINI_API_KEY ê°
                       <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                       <span>
                         <span className="block text-[14px] font-semibold">{s.label}</span>
-                        <span className="chip-sub block text-[11px] text-ink/45">{s.sub}</span>
+                        <span className="chip-sub block text-[11px] text-ink/65">{s.sub}</span>
                       </span>
                     </button>
                   );
@@ -197,7 +197,7 @@ export default function Estimator({ aiEnabled = false }: { /** GEMINI_API_KEY ê°
                     className="chip rounded-2xl border border-ink/10 bg-hanji px-3 py-3.5 text-center hover:border-ink/30"
                   >
                     <span className="block text-[14px] font-semibold">{z.label}</span>
-                    <span className="chip-sub block text-[11px] text-ink/45">{isOffice ? z.office : z.sub}</span>
+                    <span className="chip-sub block text-[11px] text-ink/65">{isOffice ? z.office : z.sub}</span>
                   </button>
                 ))}
               </div>
@@ -224,7 +224,7 @@ export default function Estimator({ aiEnabled = false }: { /** GEMINI_API_KEY ê°
                         </span>
                         <span className="flex-1">
                           <span className="block text-[14px] font-semibold">{o.label}</span>
-                          <span className="block text-[11px] text-ink/45">{o.sub}</span>
+                          <span className="block text-[11px] text-ink/65">{o.sub}</span>
                         </span>
                         <Icon className="h-4 w-4 text-ink/30" aria-hidden="true" />
                       </span>
@@ -255,7 +255,7 @@ export default function Estimator({ aiEnabled = false }: { /** GEMINI_API_KEY ê°
 
                 <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
                   <p className="text-[12px] text-white/50">
-                    {t.result.price} <span className="text-white/30">{t.result.vat}</span>
+                    {t.result.price} <span className="text-white/55">{t.result.vat}</span>
                   </p>
                   <p className="mt-1 font-serif text-[28px] font-bold leading-tight sm:text-3xl sm:leading-9">
                     <span key={result.priceText} className="flash gold-text">

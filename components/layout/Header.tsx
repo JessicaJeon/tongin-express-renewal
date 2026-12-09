@@ -57,7 +57,7 @@ export default function Header() {
       <header id="header" className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 print:hidden${scrolled ? ' scrolled' : ''}`}>
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
           <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label={`${COMPANY.brandKo} 홈`}>
-            <Logo variant="auto" height={40} priority />
+            <Logo variant="auto" height={40} eager />
           </Link>
 
           <DesktopNav />

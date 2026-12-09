@@ -17,7 +17,7 @@ export default function PostNav({ prev, next, listHref }: { prev: PostLink; next
           <li key={label}>
             {post ? (
               <Link href={post.href} className="group flex items-center gap-4 px-5 py-4 transition hover:bg-hanji sm:px-7">
-                <span className="flex w-20 shrink-0 items-center gap-1.5 text-[13px] font-semibold text-ink-700/70">
+                <span className="flex w-20 shrink-0 items-center gap-1.5 text-[13px] font-semibold text-ink-700/80">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                   {label}
                 </span>

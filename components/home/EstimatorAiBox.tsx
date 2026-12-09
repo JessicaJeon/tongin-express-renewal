@@ -79,7 +79,7 @@ export default function EstimatorAiBox({ onApply, onUndo }: Props) {
           <Sparkles className="h-4 w-4 text-bronze" aria-hidden="true" />
           {T.label}
         </label>
-        <p id="ai-estimate-hint" className="mt-1 text-[13px] text-ink-700/70">
+        <p id="ai-estimate-hint" className="mt-1 text-[13px] text-ink-700/80">
           {T.hint}
         </p>
         <textarea
@@ -94,7 +94,7 @@ export default function EstimatorAiBox({ onApply, onUndo }: Props) {
           className="field mt-3 w-full resize-none rounded-xl border border-ink/15 bg-hanji px-3.5 py-3 text-[14px]"
         />
         <div className="mt-3 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex items-center gap-1.5 text-[12px] text-ink/50">
+          <p className="flex items-center gap-1.5 text-[12px] text-ink/65">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {T.privacy}
             <span className="ml-1 tabular-nums">{T.counter(text.length, AI_INPUT_MAX)}</span>
@@ -137,7 +137,7 @@ export default function EstimatorAiBox({ onApply, onUndo }: Props) {
                 <button
                   type="button"
                   onClick={undo}
-                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-semibold text-ink/60 transition hover:text-ink"
+                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-semibold text-ink/65 transition hover:text-ink"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> {T.undo}
                 </button>
@@ -153,14 +153,14 @@ export default function EstimatorAiBox({ onApply, onUndo }: Props) {
                 ] as const
               ).map(([k, v]) => (
                 <div key={k} className="rounded-xl bg-white px-3 py-2">
-                  <dt className="text-[11px] text-ink/45">{k}</dt>
+                  <dt className="text-[11px] text-ink/65">{k}</dt>
                   <dd className="mt-0.5 font-semibold">{v}</dd>
                 </div>
               ))}
             </dl>
             {result.followUps.length > 0 && (
               <div className="mt-3">
-                <p className="text-[12px] font-semibold text-ink/55">{T.followUpsTitle}</p>
+                <p className="text-[12px] font-semibold text-ink/65">{T.followUpsTitle}</p>
                 <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[13px] text-ink-700/85">
                   {result.followUps.map((f) => (
                     <li key={f}>{f}</li>
@@ -168,7 +168,7 @@ export default function EstimatorAiBox({ onApply, onUndo }: Props) {
                 </ul>
               </div>
             )}
-            <p className="mt-3 text-[12px] text-ink/50">{T.editNote}</p>
+            <p className="mt-3 text-[12px] text-ink/65">{T.editNote}</p>
           </div>
         )}
       </div>

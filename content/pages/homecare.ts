@@ -44,7 +44,7 @@ export const CLEANING = {
   ],
   image: {
     src: '/images/homecare/cleaning.jpg',
-    alt: '입주청소 작업 현장',
+    alt: '작업자가 거실 카펫을 진공청소기로 청소하는 모습',
     label: '입주청소 현장 사진',
     ratio: '4/3',
   } satisfies ImageSpec,

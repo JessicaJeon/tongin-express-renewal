@@ -53,7 +53,7 @@ export default function Page() {
 
         <h3 className="mb-6 mt-16 font-serif text-2xl font-bold">{IDENTITY.colorsTitle}</h3>
         <ColorPalette colors={IDENTITY.colors} />
-        <p className="mt-4 text-[13px] text-ink-700/70">{IDENTITY.colorsNote}</p>
+        <p className="mt-4 text-[13px] text-ink-700/80">{IDENTITY.colorsNote}</p>
       </Section>
 
       {/* 브랜드 아키텍처 */}

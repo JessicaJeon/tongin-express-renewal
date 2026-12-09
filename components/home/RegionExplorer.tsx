@@ -59,10 +59,10 @@ export default function RegionExplorer() {
             </div>
           </div>
           <div className="mt-6 rounded-2xl border border-ink/10 bg-white p-5">
-            <p className="text-[12px] text-ink/45">권역 거점</p>
+            <p className="text-[12px] text-ink/65">권역 거점</p>
             <p className="mt-1 font-semibold">{r.hub}</p>
           </div>
-          <p className="mt-6 text-[12px] font-semibold tracking-wider text-ink/45">주요 지점</p>
+          <p className="mt-6 text-[12px] font-semibold tracking-wider text-ink/65">주요 지점</p>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {r.centers.map((c) => (
               <li key={c} className="flex items-center gap-2 rounded-xl border border-ink/10 bg-white/70 px-4 py-3 text-[14px]">
@@ -84,7 +84,7 @@ export default function RegionExplorer() {
             </a>
           </div>
         </div>
-        <p className="mt-8 text-[11px] text-ink/35">{NETWORK.sampleNotice}</p>
+        <p className="mt-8 text-[11px] text-ink/65">{NETWORK.sampleNotice}</p>
       </div>
     </Reveal>
   );

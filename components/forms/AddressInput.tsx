@@ -161,7 +161,7 @@ export default function AddressInput({ id, label, value, onChange, placeholder, 
         closeLabel={FORM_TEXT.close}
         bodyClassName="px-4 pb-4 sm:px-6 sm:pb-6"
       >
-        {state === 'loading' && <p className="px-2 py-3 text-[13px] text-ink/50">{FORM_TEXT.addressLoading}</p>}
+        {state === 'loading' && <p className="px-2 py-3 text-[13px] text-ink/65">{FORM_TEXT.addressLoading}</p>}
         {state === 'failed' ? (
           <p role="alert" className="px-2 py-3 text-[13px] text-red-600">
             {FORM_TEXT.addressLoadFail}
@@ -169,7 +169,7 @@ export default function AddressInput({ id, label, value, onChange, placeholder, 
         ) : (
           <div ref={box} className="h-[470px] overflow-hidden rounded-xl border border-ink/10" />
         )}
-        <p className="mt-3 px-1 text-[12px] text-ink/50">{FORM_TEXT.addressHint}</p>
+        <p className="mt-3 px-1 text-[12px] text-ink/65">{FORM_TEXT.addressHint}</p>
       </Modal>
     </div>
   );

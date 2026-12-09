@@ -52,7 +52,7 @@ export default function PackageTable({ tiers, rows, note, tone = 'white', ...hea
                     className={`px-4 py-5 text-center align-bottom ${t.highlight ? 'bg-ink text-white' : 'bg-hanji-deep'}`}
                   >
                     <span className="block font-serif text-lg font-bold">{t.name}</span>
-                    {t.sub && <span className={`mt-1 block text-[12px] font-medium ${t.highlight ? 'text-bronze-light' : 'text-ink-700/70'}`}>{t.sub}</span>}
+                    {t.sub && <span className={`mt-1 block text-[12px] font-medium ${t.highlight ? 'text-bronze-light' : 'text-ink-700/80'}`}>{t.sub}</span>}
                   </th>
                 ))}
               </tr>
@@ -73,7 +73,7 @@ export default function PackageTable({ tiers, rows, note, tone = 'white', ...hea
             </tbody>
           </table>
         </div>
-        {note && <p className="mt-4 whitespace-pre-line text-[13px] leading-relaxed text-ink-700/70">{note}</p>}
+        {note && <p className="mt-4 whitespace-pre-line text-[13px] leading-relaxed text-ink-700/80">{note}</p>}
       </Reveal>
     </Section>
   );

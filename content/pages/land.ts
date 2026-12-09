@@ -28,7 +28,7 @@ export const LAND_INTRO = {
   actions: [{ label: '통인부동산중개네트워크 바로가기', href: landSite, external: true }],
   image: {
     src: '/images/land/intro.jpg',
-    alt: '공인중개사가 고객과 매물 상담을 하는 모습',
+    alt: '노트북 화면 위로 매물·계약·가격 아이콘이 떠 있는 부동산 서비스 이미지',
     label: '부동산 상담 사진',
     ratio: '4/3',
   } satisfies ImageSpec,

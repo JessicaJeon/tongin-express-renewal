@@ -151,12 +151,13 @@ export function Pagination({
             key={n}
             href={boardHref(path, { ...params, page: n })}
             aria-current={n === page ? 'page' : undefined}
-            aria-label={BOARD_UI.pageN(n)}
             className={`grid h-10 min-w-10 place-items-center rounded-full px-3 text-[14px] font-semibold transition ${
               n === page ? 'bg-ink text-white' : 'text-ink-700 hover:bg-ink/5'
             }`}
           >
+            {/* 보이는 숫자가 접근 가능한 이름에 포함되도록 aria-label 대신 숨김 글자 */}
             {n}
+            <span className="sr-only">{BOARD_UI.pageSuffix}</span>
           </Link>
         ),
       )}
@@ -178,7 +179,7 @@ export function BoardEmpty({ title = BOARD_UI.emptyTitle, desc = BOARD_UI.emptyD
   return (
     <div className="rounded-3xl border border-dashed border-ink/15 bg-white px-6 py-16 text-center">
       <p className="font-serif text-lg font-bold">{title}</p>
-      <p className="mt-2 text-[14px] text-ink-700/70">{desc}</p>
+      <p className="mt-2 text-[14px] text-ink-700/80">{desc}</p>
     </div>
   );
 }
@@ -186,7 +187,7 @@ export function BoardEmpty({ title = BOARD_UI.emptyTitle, desc = BOARD_UI.emptyD
 /** 샘플 데이터 배지 */
 export function SampleBadge() {
   return (
-    <span className="inline-flex shrink-0 items-center rounded-full border border-ink/15 px-2 py-0.5 text-[11px] font-semibold text-ink-700/60">
+    <span className="inline-flex shrink-0 items-center rounded-full border border-ink/15 px-2 py-0.5 text-[11px] font-semibold text-ink-700/80">
       {BOARD_UI.sampleBadge}
     </span>
   );

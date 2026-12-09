@@ -250,7 +250,7 @@ export default function ChatPanel({ open, onClose }: Props) {
 
         {userTurns === 0 && (
           <div>
-            <p className="mb-2 px-1 text-[12px] font-semibold text-ink/50">{T.suggestionsTitle}</p>
+            <p className="mb-2 px-1 text-[12px] font-semibold text-ink/65">{T.suggestionsTitle}</p>
             <div className="flex flex-wrap gap-2">
               {T.suggestions.map((q) => (
                 <button
@@ -290,7 +290,7 @@ export default function ChatPanel({ open, onClose }: Props) {
             <div key={i}>
               {pending ? (
                 <Bubble role="assistant">
-                  <span className="inline-flex items-center gap-2 text-ink/50">
+                  <span className="inline-flex items-center gap-2 text-ink/65">
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> {T.thinking}
                   </span>
                 </Bubble>
@@ -368,7 +368,7 @@ export default function ChatPanel({ open, onClose }: Props) {
             {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
           </button>
         </div>
-        <div className="mt-2 flex items-start justify-between gap-3 text-[11px] text-ink/45">
+        <div className="mt-2 flex items-start justify-between gap-3 text-[11px] text-ink/65">
           <p>{T.disclaimer}</p>
           <span className="shrink-0 tabular-nums">{T.counter(input.length, MAX_CHARS)}</span>
         </div>

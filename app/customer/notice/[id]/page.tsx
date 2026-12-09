@@ -7,6 +7,7 @@ import PostNav from '@/components/board/PostNav';
 import { BOARD_UI } from '@/content/board/ui';
 import { getNotice, getNotices } from '@/lib/content/board';
 import { excerpt, renderMarkdown } from '@/lib/content/markdown';
+import { OG_DEFAULTS } from '@/lib/nav';
 
 const LIST = '/customer/notice';
 
@@ -27,7 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: notice.title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'article', title: `${notice.title} | 통인익스프레스`, description, url, publishedTime: notice.date },
+    // 샘플 게시글은 검색에 노출하지 않는다
+    ...(notice.sample && { robots: { index: false, follow: true } }),
+    openGraph: { ...OG_DEFAULTS, type: 'article', title: `${notice.title} | 통인익스프레스`, description, url, publishedTime: notice.date },
   };
 }
 
@@ -59,7 +62,7 @@ export default async function Page({ params }: Props) {
                 {notice.sample && <SampleBadge />}
               </div>
               <h2 className="mt-4 font-serif text-2xl font-bold leading-snug sm:text-3xl sm:leading-snug">{notice.title}</h2>
-              <time dateTime={notice.date} className="mt-3 block text-[13.5px] text-ink-700/60">
+              <time dateTime={notice.date} className="mt-3 block text-[13.5px] text-ink-700/80">
                 {formatDate(notice.date)}
               </time>
             </header>

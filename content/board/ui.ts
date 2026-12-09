@@ -14,7 +14,7 @@ export const BOARD_UI = {
   pagination: '페이지 이동',
   prevPage: '이전 페이지',
   nextPage: '다음 페이지',
-  pageN: (n: number) => `${n}페이지`,
+  pageSuffix: '페이지',
   prevPost: '이전글',
   nextPost: '다음글',
   noPost: '글이 없습니다',

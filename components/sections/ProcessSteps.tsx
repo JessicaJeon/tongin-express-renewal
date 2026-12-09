@@ -40,7 +40,7 @@ export default function ProcessSteps({ steps, numbering = 'hanja', tone = 'hanji
                   {String(i + 1).padStart(2, '0')}
                 </span>
               )}
-              <span className={`text-[11px] font-semibold tracking-[0.2em] ${dark ? 'text-white/40' : 'text-ink/35'}`}>
+              <span className={`text-[11px] font-semibold tracking-[0.2em] ${dark ? 'text-white/55' : 'text-ink/65'}`}>
                 {s.meta ?? `STEP ${String(i + 1).padStart(2, '0')}`}
               </span>
             </div>

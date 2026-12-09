@@ -68,7 +68,7 @@ function EventCard({ event }: { event: BoardEvent }) {
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
       />
       <div className="flex flex-1 flex-col p-6">
-        <p className="flex items-center gap-1.5 text-[12.5px] font-medium text-ink-700/70">
+        <p className="flex items-center gap-1.5 text-[12.5px] font-medium text-ink-700/80">
           <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="sr-only">{EVENT_UI.period}</span>
           <time dateTime={event.startDate}>{formatDate(event.startDate)}</time> ~ <time dateTime={event.endDate}>{formatDate(event.endDate)}</time>

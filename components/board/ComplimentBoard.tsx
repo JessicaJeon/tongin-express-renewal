@@ -37,12 +37,12 @@ export default function ComplimentBoard({ items }: { items: readonly Compliment[
         ))}
       </div>
 
-      <p className="mt-8 text-[13.5px] text-ink-700/70" aria-live="polite">
+      <p className="mt-8 text-[13.5px] text-ink-700/80" aria-live="polite">
         {COMPLIMENT_UI.shown(shown.length, filtered.length)}
       </p>
 
       {shown.length === 0 ? (
-        <p className="mt-4 rounded-3xl border border-dashed border-ink/15 bg-white px-6 py-16 text-center text-[14px] text-ink-700/70">{COMPLIMENT_UI.empty}</p>
+        <p className="mt-4 rounded-3xl border border-dashed border-ink/15 bg-white px-6 py-16 text-center text-[14px] text-ink-700/80">{COMPLIMENT_UI.empty}</p>
       ) : (
         <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((c) => (
@@ -58,7 +58,7 @@ export default function ComplimentBoard({ items }: { items: readonly Compliment[
                 </div>
                 <h3 className="mt-5 font-serif text-lg font-bold leading-snug">{c.title}</h3>
                 <p className="mt-3 flex-1 text-[14px] leading-relaxed text-ink-700/85">{c.body}</p>
-                <footer className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink/10 pt-4 text-[12.5px] text-ink-700/65">
+                <footer className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink/10 pt-4 text-[12.5px] text-ink-700/80">
                   <span className="font-semibold text-ink-700">{c.author}</span>
                   <span className="flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />

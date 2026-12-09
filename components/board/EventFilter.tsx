@@ -50,7 +50,7 @@ export function EventFilter({ path, items, children }: { path: string; items: re
       {today && visible === 0 && (
         <div className="mt-8 rounded-3xl border border-dashed border-ink/15 bg-white px-6 py-16 text-center">
           <p className="font-serif text-lg font-bold">{tab === 'ended' ? EVENT_UI.emptyEnded : EVENT_UI.emptyOngoing}</p>
-          <p className="mt-2 text-[14px] text-ink-700/70">{EVENT_UI.emptyDesc}</p>
+          <p className="mt-2 text-[14px] text-ink-700/80">{EVENT_UI.emptyDesc}</p>
         </div>
       )}
     </FilterContext>

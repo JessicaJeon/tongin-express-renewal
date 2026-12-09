@@ -52,8 +52,8 @@ export default function Footer() {
             <p className="mt-6 font-serif text-[15px] text-white/80">{COMPANY.slogan}</p>
             <address className="mt-6 space-y-1.5 text-[12.5px] not-italic leading-relaxed">
               <p>
-                {COMPANY.name} <span className="mx-1.5 text-white/20">|</span> 대표 {COMPANY.ceo}{' '}
-                <span className="mx-1.5 text-white/20">|</span> 사업자등록번호 {COMPANY.bizNo}
+                {COMPANY.name} <span className="mx-1.5 text-white/20" aria-hidden="true">|</span> 대표 {COMPANY.ceo}{' '}
+                <span className="mx-1.5 text-white/20" aria-hidden="true">|</span> 사업자등록번호 {COMPANY.bizNo}
               </p>
               <p>{COMPANY.address}</p>
               <p>
@@ -61,7 +61,7 @@ export default function Footer() {
                 <a href={COMPANY.phoneHref} className="text-white/80 hover:text-white">
                   {COMPANY.phone}
                 </a>{' '}
-                <span className="mx-1.5 text-white/20">|</span>{' '}
+                <span className="mx-1.5 text-white/20" aria-hidden="true">|</span>{' '}
                 <a href={COMPANY.emailHref} className="text-white/80 hover:text-white">
                   {COMPANY.email}
                 </a>
@@ -103,7 +103,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 py-6 text-[12px] text-white/40">{COMPANY.copyright}</div>
+        <div className="border-t border-white/10 py-6 text-[12px] text-white/55">{COMPANY.copyright}</div>
       </div>
     </footer>
   );

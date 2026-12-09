@@ -2,7 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { imageExists } from '@/components/ui/SiteImage';
+import JsonLd from '@/components/seo/JsonLd';
 import { getPage } from '@/lib/nav';
+import { breadcrumbJsonLd } from '@/lib/seo/jsonld';
 
 /**
  * 서브페이지 상단 — 페이지 제목 · 브레드크럼 · 짧은 설명 (hero-bg 다크 배경)
@@ -17,9 +19,10 @@ export default function SubHero({ path, lead, image }: { path: string; lead?: st
 
   return (
     <section className="hero-bg relative overflow-hidden pt-[76px] text-white">
+      <JsonLd data={breadcrumbJsonLd(path)} />
       {bg && (
         <>
-          <Image src={bg.src} alt="" fill priority sizes="100vw" className="object-cover opacity-30" />
+          <Image src={bg.src} alt="" fill preload fetchPriority="high" sizes="100vw" className="object-cover opacity-30" />
           <div className="absolute inset-0 bg-gradient-to-r from-ink-900 via-ink-900/80 to-ink-900/30" aria-hidden="true" />
         </>
       )}

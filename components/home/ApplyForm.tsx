@@ -229,12 +229,12 @@ export default function ApplyForm() {
                 return (
                   <li key={label} className="relative z-10 flex flex-col items-center gap-2" aria-current={k === step ? 'step' : undefined}>
                     <span
-                      className={`step-dot grid h-10 w-10 place-items-center rounded-full border-2 border-ink/15 bg-white text-sm font-bold${k > step ? ' text-ink/40' : ''}`}
+                      className={`step-dot grid h-10 w-10 place-items-center rounded-full border-2 border-ink/15 bg-white text-sm font-bold${k > step ? ' text-ink/65' : ''}`}
                       data-state={state}
                     >
                       {k < step ? <Check className="h-4 w-4" aria-hidden="true" /> : k}
                     </span>
-                    <span className={`text-xs font-semibold${k > step ? ' text-ink/60' : ''}`}>{label}</span>
+                    <span className={`text-xs font-semibold${k > step ? ' text-ink/65' : ''}`}>{label}</span>
                   </li>
                 );
               })}
@@ -259,7 +259,7 @@ export default function ApplyForm() {
                     onClick={() => setEstimate(null)}
                     aria-label={t.prefillRemove}
                     title={t.prefillRemove}
-                    className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-ink/50 transition hover:bg-white hover:text-ink"
+                    className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-ink/65 transition hover:bg-white hover:text-ink"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -436,20 +436,20 @@ export default function ApplyForm() {
                 <h3 ref={doneRef} tabIndex={-1} className="mt-5 font-serif text-2xl font-bold outline-none">
                   {t.done.title}
                 </h3>
-                <p className="mt-2 text-[14px] text-ink-700/70">
+                <p className="mt-2 text-[14px] text-ink-700/80">
                   <span>{receipt.name || '고객'}</span>
                   {t.done.thanks}
                 </p>
               </div>
               <div className="mt-7 rounded-2xl border border-ink/10 bg-hanji p-5">
                 <div className="flex items-center justify-between border-b border-dashed border-ink/15 pb-4">
-                  <span className="text-[13px] text-ink-700/70">{t.done.receiptLabel}</span>
+                  <span className="text-[13px] text-ink-700/80">{t.done.receiptLabel}</span>
                   <span className="font-serif text-lg font-bold tracking-wider text-bronze">{receipt.no}</span>
                 </div>
                 <dl className="mt-4 space-y-2 text-[13px]">
                   {summary.map(([k, v]) => (
                     <div key={k} className="flex justify-between gap-4">
-                      <dt className="shrink-0 text-ink/50">{k}</dt>
+                      <dt className="shrink-0 text-ink/65">{k}</dt>
                       <dd className="text-right font-medium">{v}</dd>
                     </div>
                   ))}

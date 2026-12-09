@@ -22,7 +22,7 @@ export default function BlogCard({ post, sizes }: { post: BlogPost; sizes: strin
         )}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-center gap-2 text-[12.5px] text-ink-700/65">
+        <div className="flex items-center gap-2 text-[12.5px] text-ink-700/80">
           {post.category && <span className="rounded-full bg-hanji-deep px-2.5 py-0.5 font-semibold text-ink-700">{post.category}</span>}
           {post.date && <time dateTime={post.date}>{post.date.replaceAll('-', '.')}</time>}
         </div>

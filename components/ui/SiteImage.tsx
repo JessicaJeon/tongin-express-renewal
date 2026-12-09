@@ -29,20 +29,21 @@ export default function SiteImage({
   image,
   sizes,
   className = '',
-  priority,
+  preload,
 }: {
   image: ImageSpec;
   /** next/image sizes (예: "(min-width: 1024px) 50vw, 100vw") */
   sizes: string;
   className?: string;
-  priority?: boolean;
+  /** 페이지 맨 위 가장 큰 이미지(LCP)에만 — 미리 불러오기 + 높은 우선순위 */
+  preload?: boolean;
 }) {
   if (!imageExists(image.src)) {
     return <ImagePlaceholder label={image.label} ratio={image.ratio} src={image.src} className={className} />;
   }
   return (
     <div className={`relative overflow-hidden ${ratioClass(image.ratio)} ${className}`}>
-      <Image src={image.src} alt={image.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      <Image src={image.src} alt={image.alt} fill sizes={sizes} preload={preload} fetchPriority={preload ? 'high' : undefined} className="object-cover" />
     </div>
   );
 }

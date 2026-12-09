@@ -65,7 +65,7 @@ async function FaqBoard({ searchParams }: { searchParams: SearchParams }) {
         <BoardSearch path={PATH} q={q} hidden={{ category }} label={FAQ_UI.searchLabel} placeholder={FAQ_UI.searchPlaceholder} />
       </div>
 
-      <p className="mt-8 text-[13.5px] text-ink-700/70" aria-live="polite">
+      <p className="mt-8 text-[13.5px] text-ink-700/80" aria-live="polite">
         {BOARD_UI.total(matches.length)}
       </p>
 

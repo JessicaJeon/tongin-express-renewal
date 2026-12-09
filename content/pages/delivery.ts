@@ -19,7 +19,7 @@ export const DELIVERY_PAGE = {
   lead: '가정과 원룸, 기업 사무실, 임직원 발령까지. 100년의 포장 기술로 모든 형태의 이사를 한 기준으로 책임집니다.',
   description:
     '무브제이사·가정이사·원(투)룸이사·기업이사·임직원 발령이사. 통인익스프레스 국내 포장이사의 서비스와 등급별 구성, 진행 절차를 안내합니다.',
-  heroImage: { src: '/images/delivery/hero.jpg', alt: '통인익스프레스 전담팀의 포장이사 현장' },
+  heroImage: { src: '/images/delivery/hero.jpg', alt: '아파트 단지에 정차한 통인익스프레스 이사 트럭' },
 } as const;
 
 export const DELIVERY_TABS: TabItem[] = [
@@ -115,7 +115,7 @@ export const CONCIERGE = {
   actions: [{ label: '무브제 사이트 바로가기', href: site('무브제'), external: true }],
   image: {
     src: '/images/delivery/concierge.jpg',
-    alt: '무브제 전담 디렉터가 이사 현장을 점검하는 모습',
+    alt: '태블릿으로 현장을 점검하는 담당자와 상자를 포장하는 작업자',
     label: '무브제 디렉터 현장 사진',
     ratio: '4/3',
   } satisfies ImageSpec,

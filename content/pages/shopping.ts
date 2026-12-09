@@ -27,7 +27,7 @@ export const SHOPPING_INTRO = {
   consultUrl: COMPANY.kakao,
   image: {
     src: '/images/shopping/intro.jpg',
-    alt: '입주전용관 가구가 배치된 거실',
+    alt: '이사 직원들이 상자를 들고 소파가 놓인 거실로 들어오는 모습',
     label: '입주전용관 대표 이미지',
     ratio: '4/3',
   } satisfies ImageSpec,
@@ -36,9 +36,10 @@ export const SHOPPING_INTRO = {
 export const SHOPPING_GALLERY = {
   label: 'GALLERY',
   title: '입주전용관 둘러보기',
-  images: [1, 2, 3, 4, 5, 6].map((n) => ({
+  // 사진이 늘면 번호를 추가한다 (public/images/shopping/gallery-N.jpg) — docs/image-list.md
+  images: [1].map((n) => ({
     src: `/images/shopping/gallery-${n}.jpg`,
-    alt: `통인 입주전용관 이미지 ${n}`,
+    alt: ['원목 테이블과 의자가 놓인 따뜻한 분위기의 실내'][n - 1] ?? `통인 입주전용관 이미지 ${n}`,
     label: `입주전용관 이미지 ${n}`,
     ratio: '1/1',
   })) satisfies ImageSpec[],

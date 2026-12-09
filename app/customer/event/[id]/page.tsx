@@ -7,10 +7,11 @@ import { formatDate, SampleBadge } from '@/components/board/BoardControls';
 import { EventStatusBadge, EventWhen } from '@/components/board/EventFilter';
 import PostNav from '@/components/board/PostNav';
 import Button from '@/components/ui/Button';
-import SiteImage from '@/components/ui/SiteImage';
+import SiteImage, { imageExists } from '@/components/ui/SiteImage';
 import { BOARD_UI, EVENT_UI } from '@/content/board/ui';
 import { getEvent, getEvents } from '@/lib/content/board';
 import { excerpt, renderMarkdown } from '@/lib/content/markdown';
+import { OG_DEFAULTS } from '@/lib/nav';
 
 const LIST = '/customer/event';
 
@@ -30,7 +31,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: event.title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'article', title: `${event.title} | 통인익스프레스`, description, url },
+    // 샘플 게시글은 검색에 노출하지 않는다
+    ...(event.sample && { robots: { index: false, follow: true } }),
+    openGraph: {
+      ...OG_DEFAULTS,
+      type: 'article',
+      title: `${event.title} | 통인익스프레스`,
+      description,
+      url,
+      ...(imageExists(event.thumbnail.src) && { images: [{ url: event.thumbnail.src, alt: event.thumbnail.alt }] }),
+    },
   };
 }
 
@@ -56,7 +66,7 @@ export default async function Page({ params }: Props) {
             <SiteImage
               image={{ src: event.thumbnail.src, alt: event.thumbnail.alt, label: event.title, ratio: '16/9' }}
               sizes="(min-width: 896px) 896px, 100vw"
-              priority
+              preload
             />
             <div className="px-6 py-10 sm:px-12 sm:py-12">
               <header className="border-b border-ink/10 pb-8">
@@ -65,7 +75,7 @@ export default async function Page({ params }: Props) {
                   {event.sample && <SampleBadge />}
                 </div>
                 <h2 className="mt-4 font-serif text-2xl font-bold leading-snug sm:text-3xl sm:leading-snug">{event.title}</h2>
-                <p className="mt-3 flex items-center gap-1.5 text-[14px] text-ink-700/70">
+                <p className="mt-3 flex items-center gap-1.5 text-[14px] text-ink-700/80">
                   <CalendarDays className="h-4 w-4" aria-hidden="true" />
                   <span className="font-semibold">{EVENT_UI.period}</span>
                   <time dateTime={event.startDate}>{formatDate(event.startDate)}</time> ~{' '}

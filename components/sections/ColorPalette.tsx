@@ -24,7 +24,7 @@ export default function ColorPalette({ colors }: { colors: readonly BrandColor[]
           </div>
           <div className="p-5">
             <p className="font-serif text-lg font-bold">{c.name}</p>
-            <p className="mt-1 text-[12.5px] font-semibold tracking-wide text-ink-700/70">{c.pantone}</p>
+            <p className="mt-1 text-[12.5px] font-semibold tracking-wide text-ink-700/80">{c.pantone}</p>
             <p className="mt-3 text-[13.5px] text-ink-700">{c.meaning}</p>
           </div>
         </Reveal>

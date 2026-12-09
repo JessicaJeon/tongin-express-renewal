@@ -66,7 +66,7 @@
 - `.glass` / `.glass-strong`: 다크 배경 위 글라스모피즘 카드 (blur 18px / 24px)
 - `.gold-text`: `#E3C08A → #C49A5E → #9A6B32` 그라데이션 텍스트 (강조 1곳에만)
 - `.seal`: 52px 브론즈 테두리 낙관(인장) 박스, -3° 회전, 명조 한자
-- `.reveal` → `.reveal.in`: `opacity 0 / translateY(24px)` → 원위치, `.8s cubic-bezier(.2,.7,.2,1)`, IntersectionObserver(threshold .12)로 1회 실행, 형제 요소는 `transition-delay` .06~.24s 계단식
+- `.reveal` → `.reveal[data-in]`: `opacity 0 / translateY(24px)` → 원위치, `.8s cubic-bezier(.2,.7,.2,1)`, IntersectionObserver(threshold .12)로 1회 실행, 형제 요소는 `transition-delay` .06~.24s 계단식. 관찰은 React 가 아니라 `components/layout/RevealScript.tsx` 인라인 스크립트가 한다 (첫 화면 LCP 지연 방지)
 - `.chip[aria-pressed="true"]`: ink 배경 선택 상태 / `.region[aria-pressed="true"]`: 브론즈 선택 상태
 - `.flash`(값 변경 시 깜빡임), `.pulse-dot`(LIVE 점), `.floaty`(떠 있는 칩), `.route-path`(점선 경로 애니메이션)
 - 헤더 `.scrolled`: 스크롤 40px 이후 `rgba(250,248,245,.88)` + blur 14px, 텍스트 흰색 → 먹색 전환

@@ -21,7 +21,7 @@ export default function Services() {
               </>
             }
             description={SERVICES_SECTION.description}
-            descriptionClassName="mx-auto mt-4 max-w-xl text-[15px] text-ink-700/75"
+            descriptionClassName="mx-auto mt-4 max-w-xl text-[15px] text-ink-700/80"
           />
         </Reveal>
 

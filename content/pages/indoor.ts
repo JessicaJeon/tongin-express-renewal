@@ -30,9 +30,10 @@ export const INDOOR_FEATURES = {
 export const INDOOR_GALLERY = {
   label: 'GALLERY',
   title: '실내창고 보관 현장',
-  images: [1, 2, 3].map((n) => ({
+  // 사진이 늘면 번호를 추가한다 (public/images/indoor/gallery-N.jpg) — docs/image-list.md
+  images: [1].map((n) => ({
     src: `/images/indoor/gallery-${n}.jpg`,
-    alt: `실내창고 보관 현장 ${n}`,
+    alt: ['통인익스프레스 보관센터 건물 앞에 정차한 이사 트럭들'][n - 1] ?? `실내창고 보관 현장 ${n}`,
     label: `실내창고 보관 현장 ${n}`,
     ratio: '4/3',
   })) satisfies ImageSpec[],

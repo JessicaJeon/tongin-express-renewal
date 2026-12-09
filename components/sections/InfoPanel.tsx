@@ -21,22 +21,23 @@ export default function InfoPanel({ rows, actions, tone = 'hanji', ...heading }:
           {rows.map((r) => {
             const Icon = r.icon;
             return (
-              <div key={r.label} className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-bronze-pale text-bronze">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <dt className="text-[12px] font-semibold tracking-[0.15em] text-ink-700/60">{r.label}</dt>
-                  <dd className="mt-1 break-keep text-[15.5px] font-semibold">
-                    {r.href ? (
-                      <a href={r.href} className="transition hover:text-bronze">
-                        {r.value}
-                      </a>
-                    ) : (
-                      r.value
-                    )}
-                  </dd>
-                </div>
+              // dl 안에는 dt·dd 만 — 아이콘은 dt 안에 넣고 왼쪽에 고정
+              <div key={r.label} className="relative min-h-11 min-w-0 pl-15">
+                <dt className="text-[12px] font-semibold tracking-[0.15em] text-ink-700/80">
+                  <span className="absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-2xl bg-bronze-pale text-bronze" aria-hidden="true">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  {r.label}
+                </dt>
+                <dd className="mt-1 break-keep text-[15.5px] font-semibold">
+                  {r.href ? (
+                    <a href={r.href} className="transition hover:text-bronze">
+                      {r.value}
+                    </a>
+                  ) : (
+                    r.value
+                  )}
+                </dd>
               </div>
             );
           })}

@@ -68,7 +68,7 @@ export default function ConsentField({ type, id, label, checked, onChange, error
           ))}
         </dl>
         <p className="mt-4 text-[13px] leading-relaxed text-ink-700/80">{PRIVACY_UI.refuse}</p>
-        {PRIVACY_DRAFT && <p className="mt-2 text-[12px] text-ink/50">{PRIVACY_UI.draftNote}</p>}
+        {PRIVACY_DRAFT && <p className="mt-2 text-[12px] text-ink/65">{PRIVACY_UI.draftNote}</p>}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <Link href="/privacy" className="border-b border-ink/30 text-[13px] font-semibold transition hover:border-bronze hover:text-bronze">
             {PRIVACY_UI.policyLink}

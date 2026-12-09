@@ -27,7 +27,7 @@ export default async function Page() {
         ) : (
           <div className="rounded-3xl border border-dashed border-ink/15 bg-white px-6 py-16 text-center">
             <p className="font-serif text-lg font-bold">{BLOG_UI.emptyTitle}</p>
-            <p className="mt-2 text-[14px] text-ink-700/70">{BLOG_UI.emptyDesc}</p>
+            <p className="mt-2 text-[14px] text-ink-700/80">{BLOG_UI.emptyDesc}</p>
           </div>
         )}
         {blogUrl && (

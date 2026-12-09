@@ -6,12 +6,16 @@ export const COMPANY = {
   name: '(주)통인익스프레스',
   brandKo: '통인익스프레스',
   brandEn: 'TONG-IN EXPRESS',
+  /** 대표 도메인 — metadataBase · sitemap · robots · JSON-LD 가 함께 쓴다 */
+  url: 'https://www.tonginexp.com',
   since: 1924,
   tagline: 'Since 1924',
   slogan: '100년의 신뢰, 한국 최초 포장이사 — 프리미엄을 위한 프리미엄',
   ceo: '고국종',
   bizNo: '307-81-43194',
   address: '서울특별시 서초구 마방로 48, 통인빌딩 5층',
+  /** 구조화 데이터(JSON-LD)용 주소 나눔 — address 와 같은 내용 */
+  addressParts: { region: '서울특별시', locality: '서초구', street: '마방로 48, 통인빌딩 5층', country: 'KR' },
   phone: '1899-0123',
   phoneHref: 'tel:18990123',
   email: 'cs@tonginexp.com',

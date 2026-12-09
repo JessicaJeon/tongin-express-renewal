@@ -28,7 +28,7 @@ export default function About() {
               delay={i * 0.08}
               className="group border-b border-r border-ink/10 bg-white/60 p-6 transition hover:bg-white sm:p-8"
             >
-              <p className="text-[11px] font-semibold tracking-widest text-ink/40">
+              <p className="text-[11px] font-semibold tracking-widest text-ink/65">
                 {String(i + 1).padStart(2, '0')} / {String(STATS.length).padStart(2, '0')}
               </p>
               <p className="mt-6 font-serif text-4xl font-bold sm:text-5xl">

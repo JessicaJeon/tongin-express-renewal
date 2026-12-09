@@ -21,7 +21,7 @@ export const COMPANY_PAGE = {
   lead: '1924년 인사동 통인가게에서 시작해 1972년 법인을 세우고, 1987년 국내 최초로 포장이사를 도입했습니다. 한 세기 동안 이어 온 손끝의 기술로 오늘의 이사를 책임집니다.',
   description:
     '1924년 인사동 통인가게에서 시작된 통인익스프레스의 역사, CI·BI, 브랜드 가치와 100년의 연혁, 본사 안내를 소개합니다.',
-  heroImage: { src: '/images/company/hero.jpg', alt: '통인익스프레스 본사 전경' },
+  heroImage: { src: '/images/company/hero.jpg', alt: '나무 대문 너머로 보이는 전통 한옥 마당' },
 } as const;
 
 export const COMPANY_TABS: TabItem[] = [
@@ -45,7 +45,7 @@ export const STORY = {
   points: ['1924 · 인사동 통인가게', '1972 · (주)통인익스프레스 설립', '1987 · 국내 최초 고급 포장이사 도입'],
   image: {
     src: '/images/company/story.jpg',
-    alt: '인사동 통인가게의 옛 모습',
+    alt: '고가구와 공예품이 진열된 전통 상점 내부',
     label: '인사동 통인가게 옛 사진',
     ratio: '4/3',
   } satisfies ImageSpec,

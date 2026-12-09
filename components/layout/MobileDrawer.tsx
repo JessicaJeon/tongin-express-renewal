@@ -23,11 +23,32 @@ type Props = {
  */
 export default function MobileDrawer({ open, onClose, openGroup, onToggleGroup }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const asideRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const t = window.setTimeout(() => closeRef.current?.focus(), 50);
-    return () => window.clearTimeout(t);
+    // 열려 있는 동안 Tab 이 드로어 밖(뒤 페이지)으로 나가지 않게 처음↔끝을 잇는다
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !asideRef.current) return;
+      const items = [...asideRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !asideRef.current.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !asideRef.current.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      window.clearTimeout(t);
+      document.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
   const linkBase = 'flex items-center justify-between rounded-xl px-4 py-3.5 hover:bg-white';
@@ -41,7 +62,10 @@ export default function MobileDrawer({ open, onClose, openGroup, onToggleGroup }
         aria-hidden="true"
       />
       <aside
+        ref={asideRef}
         id="drawer"
+        role="dialog"
+        aria-modal={open}
         className={`fixed right-0 top-0 z-[61] flex h-full w-[86%] max-w-sm flex-col bg-hanji shadow-2xl print:hidden${open ? '' : ' closed'}`}
         aria-label="모바일 메뉴"
         inert={!open}
