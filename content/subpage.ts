@@ -14,7 +14,7 @@ export const COMING_SOON = {
 export const PAGE_CTA = {
   label: 'CONSULTATION',
   title: '이사 일정이 정해지셨다면,\n지금 견적부터 확인해 보십시오.',
-  description: '평형과 서비스만 고르면 예상 비용을 바로 확인하실 수 있습니다. 상담은 연중무휴로 운영합니다.',
+  description: '평형과 서비스만 고르면 예상 비용을 바로 확인하실 수 있습니다. 상담 접수는 연중무휴로 받습니다.',
   phoneLabel: '전화 상담',
   kakaoLabel: '카카오톡 상담',
 } as const;

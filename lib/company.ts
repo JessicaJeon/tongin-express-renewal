@@ -21,9 +21,12 @@ export const COMPANY = {
   email: 'cs@tonginexp.com',
   emailHref: 'mailto:cs@tonginexp.com',
   kakao: 'https://pf.kakao.com/_xkhIxfj',
-  hours: '연중무휴 상담 · 365일',
-  // TODO: 상담 시간 표기 확인 — 기존 사이트 '오시는 길'은 "평일 09:00 – 18:00 · 주말 상담 가능" (위 hours 와 다름)
-  officeHours: '평일 09:00 – 18:00 · 주말 상담 가능',
+  /** 상담원 전화 응대 시간 (2026-12 확정: 월~금, 공휴일 제외) — 전화 팝오버 · 푸터 · 챗봇 지식 */
+  agentHours: '평일 09:00~18:00 (공휴일 제외)',
+  /** 상담원 응대 시간 밖 — 대표번호로 AI 상담사가 전화 접수 */
+  afterHours: '그 밖의 시간에는 AI 상담사가 전화로 접수합니다',
+  /** 회사소개 '운영시간' 칸 (위 두 값의 요약) */
+  officeHours: '상담원 평일 09:00~18:00 · 그 밖의 시간 AI 상담사 접수',
   /** 카카오맵 주소 검색 링크 (본사) — 지도 좌표 확정 전까지 주소 검색으로 연결 */
   mapUrl: `https://map.kakao.com/link/search/${encodeURIComponent('서울특별시 서초구 마방로 48')}`,
   copyright: '© 2026 (주)통인익스프레스. All rights reserved.',

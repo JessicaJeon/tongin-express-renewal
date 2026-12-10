@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { COMPANY, FAMILY_SITES, POLICY_LINKS, SOCIAL_LINKS } from '@/lib/company';
 import { FOOTER_COLUMNS } from '@/lib/nav';
+import { PHONE_UI } from '@/content/contact';
 import SocialIcon from '@/components/ui/SocialIcon';
 import FamilySiteDropdown from './FamilySiteDropdown';
 import Logo from './Logo';
@@ -100,7 +101,8 @@ export default function Footer() {
             <PhoneLink className="mt-2 font-serif text-3xl font-bold text-white">
               {COMPANY.phone}
             </PhoneLink>
-            <p className="text-[12px]">{COMPANY.hours}</p>
+            <p className="text-[12px]">{PHONE_UI.hoursLabel} {COMPANY.agentHours}</p>
+            <p className="text-[12px]">{COMPANY.afterHours}</p>
           </div>
         </div>
 

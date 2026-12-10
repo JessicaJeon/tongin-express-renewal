@@ -93,7 +93,7 @@ export type Stat = {
 export const STATS: Stat[] = [
   { to: 100, unit: '+', unitAccent: true, caption: 'YEARS', lines: ['1924년 창립 이래', '한 길의 신뢰'] },
   { to: 17, unit: '개', caption: '시·도', lines: ['전국 직영·가맹', '네트워크 커버리지'] },
-  { to: 365, unit: '일', caption: 'ALL YEAR', lines: ['연중무휴 1:1', '전담 매니저 상담 운영'] },
+  { to: 365, unit: '일', caption: 'ALL YEAR', lines: ['연중무휴', '상담 접수 운영'] },
   { to: 7, unit: '일 무상', caption: 'AFTER CARE', lines: ['이사 완료 후', '사후 점검 책임 케어'] },
 ];
 
@@ -189,7 +189,7 @@ export const APPLY = {
   label: 'READY TO MOVE',
   titleLines: ['이사의 시작,', '1분이면 충분합니다'],
   description: '간단한 정보만 남겨주시면 지역 전담 매니저가 배정되어 무료 방문 상담 일정을 안내해 드립니다.',
-  contacts: { phoneLabel: '대표전화 (연중무휴)', emailLabel: '이메일 문의' },
+  contacts: { phoneLabel: '대표전화 (24시간 접수)', emailLabel: '이메일 문의' },
   steps: ['이사 정보', '연락처', '완료'],
   prefillTitle: 'AI 시뮬레이터 조건이 함께 접수됩니다',
   prefillRemove: '함께 보내지 않기',

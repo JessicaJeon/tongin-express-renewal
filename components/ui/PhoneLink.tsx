@@ -128,8 +128,9 @@ export default function PhoneLink({ children, className, phone = COMPANY.phone, 
             </div>
             <p className="mt-1 font-serif text-[28px] font-bold leading-tight">{phone}</p>
             <p className="mt-2 text-[13px] text-ink-700">
-              <span className="font-semibold">{PHONE_UI.hoursLabel}</span> · {COMPANY.hours}
+              <span className="font-semibold">{PHONE_UI.hoursLabel}</span> · {COMPANY.agentHours}
             </p>
+            <p className="mt-0.5 text-[12.5px] text-ink-700">{COMPANY.afterHours}</p>
             <button
               ref={copyRef}
               type="button"

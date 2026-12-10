@@ -113,6 +113,7 @@ export async function getChatKnowledge(): Promise<ChatKnowledge> {
     `- 상호: ${COMPANY.name} (${COMPANY.brandKo}, ${COMPANY.brandEn})`,
     `- ${COMPANY.tagline} · ${COMPANY.slogan}`,
     `- 대표번호: ${COMPANY.phone} · 이메일: ${COMPANY.email} · 카카오톡 상담: 채널 '통인익스프레스'`,
+    `- 전화 상담: 상담원 ${COMPANY.agentHours}. ${COMPANY.afterHours} (AI 상담사는 대표번호로 받는 전화 접수이며, 이 홈페이지 챗봇과는 별개)`,
     `- 본사: ${COMPANY.address}`,
     `- 실외창고: ${WAREHOUSES.outdoor.name} (${WAREHOUSES.outdoor.address})`,
     '- 서비스 약속: 1:1 베테랑 전담팀 · 특수 포장재 100% 정품 · 7일 무상 사후 점검 · 전국 17개 시·도',
