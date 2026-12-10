@@ -17,7 +17,7 @@ const hnc = FAMILY_SITES.find((s) => s.name === '통인에이치앤씨')?.url ??
 export const HOMECARE_PAGE = {
   lead: '입주청소와 정리수납부터 매트리스·배관 관리, 새집증후군 케어까지. 새 집에서의 일상이 첫날부터 편안하도록 집 안을 살핍니다.',
   description: '입주청소, 정리수납, 매트리스케어, 배관 세척·누수 탐지, 새집증후군, 홈버틀러. 통인익스프레스 토탈홈케어 서비스를 안내합니다.',
-  heroImage: { src: '/images/homecare/hero.jpg', alt: '입주청소 전문 인력이 주방을 청소하는 모습' },
+  heroImage: { src: '/images/homecare/hero.jpg', alt: '열린 한옥 나무 대문 너머로 보이는 단정한 한옥 마당과 창호' },
 } as const;
 
 export const HOMECARE_TABS: TabItem[] = [
