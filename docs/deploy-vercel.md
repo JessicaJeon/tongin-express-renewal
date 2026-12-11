@@ -44,7 +44,6 @@
 | `SHEET_WEBHOOK_SECRET` | 넣기 | 넣기 | Apps Script 속성과 같은 값 |
 | `CS_API_URL` · `CS_API_KEY` | 비움 | 비움 | CS 연동 구현 후 |
 | `NAVER_SITE_VERIFICATION` | 비움 | 오픈 직전 | 실제 도메인 연결 후 등록 |
-| `GOOGLE_SITE_VERIFICATION` | 비움 | 오픈 직전 | 실제 도메인 연결 후 등록 |
 
 > 미리보기에서 접수 테스트를 하면 **실제 구글시트에 행이 쌓인다.** 테스트 시트를 따로 쓰려면 Preview 에만 다른 `SHEET_WEBHOOK_URL`·`SHEET_WEBHOOK_SECRET` 을 넣는다.
 

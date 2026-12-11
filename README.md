@@ -32,7 +32,6 @@ npm run build && npm run start   # 운영과 같은 모드로 확인
 | `SHEET_WEBHOOK_SECRET` | 구글시트 웹앱 공유 비밀값 | `sheet` 사용 시 | 긴 무작위 문자열 |
 | `CS_API_URL` · `CS_API_KEY` | 회사 CS 시스템 연동 (구현 대기) | `cs` 사용 시 | — |
 | `NAVER_SITE_VERIFICATION` | 네이버 서치어드바이저 소유 확인 | 선택(오픈 전) | HTML 태그의 `content` 값 |
-| `GOOGLE_SITE_VERIFICATION` | 구글 서치콘솔 소유 확인 | 선택(오픈 전) | HTML 태그의 `content` 값 |
 | `SITE_INDEXABLE` | 검색엔진 수집 허용 (프로덕션 + `true` 일 때만) | 오픈 때 | `true` |
 | `SITE_PASSWORD` | 사이트 비밀번호 잠금 (값이 있으면 켜짐) | 오픈 전 권장 | 팀에서 정한 비밀번호 |
 

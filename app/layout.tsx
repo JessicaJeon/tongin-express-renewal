@@ -7,7 +7,7 @@ import RevealScript from '@/components/layout/RevealScript';
 import { isAiEnabled } from '@/lib/ai/client';
 import { COMPANY } from '@/lib/company';
 import { OG_DEFAULTS, SKIP_LINK } from '@/lib/nav';
-import { isIndexable } from '@/lib/site';
+import { GOOGLE_SITE_VERIFICATION, isIndexable } from '@/lib/site';
 import './globals.css';
 
 // 제목·한자 넘버링용 명조. 한글 subset은 preload 대상이 아니라 preload: false (next/font 문서 기준)
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
   // 공개 전(미리보기·오픈 전 프로덕션)에는 검색엔진 수집 금지 — lib/site.ts
   ...(!isIndexable() && { robots: { index: false, follow: false } }),
-  // 네이버 서치어드바이저 · 구글 서치콘솔 소유 확인 — 값이 있을 때만 출력 (.env.example)
+  // 소유 확인 — 구글은 lib/site.ts 고정값, 네이버는 환경변수 값이 있을 때만 출력 (.env.example)
   verification: {
-    google: 'O4baEWILbtie9KpipnCJ3ldrwybERiWM3vl7WoJUmgs',
+    google: GOOGLE_SITE_VERIFICATION,
     ...(process.env.NAVER_SITE_VERIFICATION && { other: { 'naver-site-verification': process.env.NAVER_SITE_VERIFICATION } }),
   },
 };
@@ -69,5 +69,3 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     </html>
   );
 }
-
-
