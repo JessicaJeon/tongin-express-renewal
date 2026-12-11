@@ -20,6 +20,9 @@ const notoSerifKR = Noto_Serif_KR({
 });
 
 export const metadata: Metadata = {
+  verification: {
+    google: '04baEWILbtie9KpipnCJ3ldrwybERiWM3vI7WoJUmgs',
+  },
   metadataBase: new URL(COMPANY.url),
   title: {
     default: '통인익스프레스 | 100년의 신뢰, 한국 최초 포장이사 — 프리미엄을 위한 프리미엄',
