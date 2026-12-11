@@ -20,9 +20,6 @@ const notoSerifKR = Noto_Serif_KR({
 });
 
 export const metadata: Metadata = {
-  verification: {
-    google: '04baEWILbtie9KpipnCJ3ldrwybERiWM3vI7WoJUmgs',
-  },
   metadataBase: new URL(COMPANY.url),
   title: {
     default: '통인익스프레스 | 100년의 신뢰, 한국 최초 포장이사 — 프리미엄을 위한 프리미엄',
@@ -37,7 +34,7 @@ export const metadata: Metadata = {
   ...(!isIndexable() && { robots: { index: false, follow: false } }),
   // 네이버 서치어드바이저 · 구글 서치콘솔 소유 확인 — 값이 있을 때만 출력 (.env.example)
   verification: {
-    ...(process.env.GOOGLE_SITE_VERIFICATION && { google: process.env.GOOGLE_SITE_VERIFICATION }),
+    google: '04baEWILbtie9KpipnCJ3ldrwybERiWM3vI7WoJUmgs',
     ...(process.env.NAVER_SITE_VERIFICATION && { other: { 'naver-site-verification': process.env.NAVER_SITE_VERIFICATION } }),
   },
 };
