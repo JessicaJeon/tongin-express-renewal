@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   ...(!isIndexable() && { robots: { index: false, follow: false } }),
   // 네이버 서치어드바이저 · 구글 서치콘솔 소유 확인 — 값이 있을 때만 출력 (.env.example)
   verification: {
-    google: '04baEWILbtie9KpipnCJ3ldrwybERiWM3vI7WoJUmgs',
+    google: 'O4baEWILbtie9KpipnCJ3ldrwybERiWM3vl7WoJUmgs',
     ...(process.env.NAVER_SITE_VERIFICATION && { other: { 'naver-site-verification': process.env.NAVER_SITE_VERIFICATION } }),
   },
 };
