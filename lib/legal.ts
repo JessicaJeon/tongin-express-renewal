@@ -3,7 +3,7 @@ import path from 'node:path';
 import { marked } from 'marked';
 
 /**
- * 법적 문서(약관·규정) — content/legal/*.md 를 읽어 HTML 과 목차로 변환.
+ * 법적 문서(약관·규정·개인정보) — content/legal/*.md 를 읽어 HTML 과 목차로 변환.
  * 개정되면 md 파일만 교체한다 (본문 문장은 원본 그대로, 형식만 마크다운).
  *
  * fs.readFileSync 는 요청과 무관한 "예측 가능한 값"이라 프리렌더 때 정적 셸에 포함된다
@@ -11,7 +11,7 @@ import { marked } from 'marked';
  * marked 는 서버에서만 실행되므로 클라이언트 번들에 들어가지 않는다.
  */
 
-export type LegalSlug = 'regulation';
+export type LegalSlug = 'regulation' | 'privacy';
 
 export type LegalVersion = { label: string; href: string };
 
@@ -24,6 +24,7 @@ type LegalSource = {
 
 const LEGAL_SOURCES: Record<LegalSlug, LegalSource> = {
   regulation: { file: 'regulation.md', previousVersions: [] },
+  privacy: { file: 'privacy.md', previousVersions: [] },
 };
 
 /** level 2: 01·02·03 구분, 3: 제n장, 4: 제n조 (md 의 #, ##, ### , #### 기준) */

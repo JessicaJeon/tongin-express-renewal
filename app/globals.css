@@ -245,6 +245,10 @@
   .legal h5 { margin-top: 1.75rem; font-size: 1rem; font-weight: 700; color: #111827; }
   .legal p { margin-top: .75rem; }
   .legal strong { font-weight: 700; color: #111827; }
+  .legal ul { margin-top: .75rem; padding-left: 1.25rem; list-style: disc; }
+  .legal ol { margin-top: .75rem; padding-left: 1.25rem; list-style: decimal; }
+  .legal li + li { margin-top: .25rem; }
+  .legal li::marker { color: #9A6B32; }
   .legal-table { position: relative; margin-top: 1.25rem; overflow-x: auto; border: 1px solid rgba(17, 24, 39, .1); border-radius: 1rem; -webkit-overflow-scrolling: touch; }
   .legal-table:focus-visible { outline: 2px solid #9A6B32; outline-offset: 2px; }
   .legal table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; line-height: 1.7; }

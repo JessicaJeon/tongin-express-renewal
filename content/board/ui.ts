@@ -59,6 +59,8 @@ export const COMPLIMENT_UI = {
   description: '이사를 마친 고객님이 직접 남겨 주신 후기입니다. 개인정보 보호를 위해 이름은 일부만 표시합니다.',
   filterLabel: '서비스별 보기',
   more: '후기 더 보기',
+  expand: '후기 펼치기',
+  collapse: '접기',
   rating: (n: number) => `별점 5점 만점에 ${n}점`,
   empty: '선택한 서비스의 후기가 아직 없습니다.',
   shown: (shown: number, total: number) => `${total}건 중 ${shown}건 표시`,

@@ -6,12 +6,22 @@ import { BOARD_UI, COMPLIMENT_UI } from '@/content/board/ui';
 import type { Compliment } from '@/lib/content/types';
 
 const STEP = 6;
+/** 이 글자 수를 넘는 후기는 접어 두고 '후기 펼치기'로 연다 */
+const LONG = 220;
 
 /** 후기 카드 목록 — 서비스별 필터 + 더보기 (데이터는 서버에서 캐시된 목록을 받는다) */
 export default function ComplimentBoard({ items }: { items: readonly Compliment[] }) {
   const services = [...new Set(items.map((c) => c.service))];
   const [service, setService] = useState('');
   const [limit, setLimit] = useState(STEP);
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+  const toggle = (id: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   const filtered = service ? items.filter((c) => c.service === service) : items;
   const shown = filtered.slice(0, limit);
@@ -57,13 +67,33 @@ export default function ComplimentBoard({ items }: { items: readonly Compliment[
                   <span className="rounded-full bg-hanji-deep px-2.5 py-1 text-[12px] font-semibold text-ink-700">{c.service}</span>
                 </div>
                 <h3 className="mt-5 font-serif text-lg font-bold leading-snug">{c.title}</h3>
-                <p className="mt-3 flex-1 text-[14px] leading-relaxed text-ink-700/85">{c.body}</p>
+                <div className="mt-3 flex-1">
+                  <p
+                    id={`review-${c.id}`}
+                    className={`whitespace-pre-line text-[14px] leading-relaxed text-ink-700/85 ${c.body.length > LONG && !open.has(c.id) ? 'line-clamp-6' : ''}`}
+                  >
+                    {c.body}
+                  </p>
+                  {c.body.length > LONG && (
+                    <button
+                      type="button"
+                      onClick={() => toggle(c.id)}
+                      aria-expanded={open.has(c.id)}
+                      aria-controls={`review-${c.id}`}
+                      className="mt-2 border-b border-ink/30 text-[13px] font-semibold transition hover:border-bronze hover:text-bronze"
+                    >
+                      {open.has(c.id) ? COMPLIMENT_UI.collapse : COMPLIMENT_UI.expand}
+                    </button>
+                  )}
+                </div>
                 <footer className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink/10 pt-4 text-[12.5px] text-ink-700/80">
                   <span className="font-semibold text-ink-700">{c.author}</span>
-                  <span className="flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    {c.region}
-                  </span>
+                  {c.region && (
+                    <span className="flex items-center gap-1">
+                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      {c.region}
+                    </span>
+                  )}
                   <time dateTime={c.date}>{c.date.replaceAll('-', '.')}</time>
                   {c.sample && (
                     <span className="ml-auto rounded-full border border-ink/15 px-2 py-0.5 text-[11px] font-semibold">{BOARD_UI.sampleBadge}</span>

@@ -50,8 +50,9 @@ export type Compliment = {
   author: string;
   rating: 1 | 2 | 3 | 4 | 5;
   service: string;
-  /** 시·도까지만 */
-  region: string;
+  /** 시·도까지만 (원문에 없으면 생략) */
+  region?: string;
+  /** 이사일 */
   date: string;
   title: string;
   body: string;

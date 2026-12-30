@@ -28,6 +28,8 @@ const BLOG_URL = SOCIAL_LINKS.find((s) => s.id === 'naverBlog')?.url ?? '';
 /** https://blog.naver.com/tonginhome → tonginhome */
 const BLOG_ID = BLOG_URL ? new URL(BLOG_URL).pathname.split('/').filter(Boolean)[0] ?? '' : '';
 export const BLOG_RSS_URL = BLOG_ID ? `https://rss.blog.naver.com/${BLOG_ID}.xml` : '';
+/** 사이트에 보여 줄 최신 글 수 (블로그 페이지 · 홈 공통) */
+export const BLOG_LIMIT = 5;
 
 /** next.config.ts images.remotePatterns 와 짝 — 이 호스트·크기만 허용 */
 const THUMB_HOST = 'blogthumb.pstatic.net';
@@ -124,7 +126,9 @@ export async function getBlogPosts(): Promise<BlogFeed> {
   try {
     const res = await fetch(BLOG_RSS_URL, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error(`RSS ${res.status}`);
-    const posts = parseRss(await res.text());
+    const posts = parseRss(await res.text())
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, BLOG_LIMIT);
     if (posts.length > 0) cacheLife('hours');
     else cacheLife('minutes');
     return { ok: posts.length > 0, blogUrl: BLOG_URL, posts };

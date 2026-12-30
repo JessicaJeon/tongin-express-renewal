@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Modal from '@/components/ui/Modal';
-import { PRIVACY_DRAFT, PRIVACY_NOTICE, PRIVACY_UI } from '@/content/forms/privacy';
+import { PRIVACY_NOTICE, PRIVACY_UI } from '@/content/forms/privacy';
 import { FORM_TEXT } from '@/content/forms/text';
 import type { InquiryType } from '@/lib/forms/schema';
 
@@ -68,7 +68,7 @@ export default function ConsentField({ type, id, label, checked, onChange, error
           ))}
         </dl>
         <p className="mt-4 text-[13px] leading-relaxed text-ink-700/80">{PRIVACY_UI.refuse}</p>
-        {PRIVACY_DRAFT && <p className="mt-2 text-[12px] text-ink/65">{PRIVACY_UI.draftNote}</p>}
+        {notice.draft && <p className="mt-2 text-[12px] text-ink/65">{PRIVACY_UI.draftNote}</p>}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <Link href="/privacy" className="border-b border-ink/30 text-[13px] font-semibold transition hover:border-bronze hover:text-bronze">
             {PRIVACY_UI.policyLink}
