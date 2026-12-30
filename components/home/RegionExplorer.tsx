@@ -81,10 +81,10 @@ export default function RegionExplorer() {
           {franchise.length > 0 && (
             <>
               <p className="mt-6 text-[12px] font-semibold tracking-wider text-ink/65">{NETWORK.listLabel}</p>
-              <ul className="mt-3 grid gap-x-4 gap-y-2.5 sm:grid-cols-2">
+              <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5 sm:gap-x-4">
                 {areas.map((a) => (
-                  <li key={a.area} className={`flex items-start gap-3 ${a.names.length >= 3 ? 'sm:col-span-2' : ''}`}>
-                    <span className="w-14 shrink-0 pt-1.5 text-[12px] font-semibold text-bronze">{a.area}</span>
+                  <li key={a.area} className={`flex min-w-0 flex-col gap-1 sm:flex-row sm:items-start sm:gap-3 ${a.names.length >= 3 ? 'col-span-2' : a.names.length === 2 ? 'col-span-2 sm:col-span-1' : ''}`}>
+                    <span className="shrink-0 text-[12px] font-semibold text-bronze sm:w-14 sm:pt-1.5">{a.area}</span>
                     <ul className="flex flex-wrap gap-1.5" aria-label={a.area}>
                       {a.names.map((n) => (
                         <li key={n} className="rounded-full border border-ink/10 bg-white px-3 py-1 text-[13px]">
