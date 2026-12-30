@@ -103,8 +103,11 @@ export const franchiseSchema = () =>
     phone,
     region: z.enum(FRANCHISE_REGIONS, { error: FORM_MSG.select }),
     field: z.enum(FRANCHISE_FIELDS, { error: FORM_MSG.select }),
+    email: emailOptional.default(''),
     memo: z.string().trim().max(1000, FORM_MSG.tooLong(1000)).default(''),
     agree,
+    /** [선택] 가맹 소식·혜택 안내 수신 동의 — 체크하지 않아도 접수된다 */
+    marketing: z.boolean().default(false),
   });
 
 export const inquirySchema = (today: string) =>

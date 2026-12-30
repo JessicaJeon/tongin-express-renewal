@@ -10,6 +10,7 @@ import SectionTitle from '@/components/ui/SectionTitle';
 import { buttonClass } from '@/components/ui/Button';
 import { ALLIANCE_FORM, FORM_SIDE, FORM_TEXT, FRANCHISE_FORM, VOC_FORM, type SimpleField } from '@/content/forms/text';
 import { COMPANY, FAMILY_SITES, FRANCHISE_CONTACT } from '@/lib/company';
+import { FRANCHISE_CONSENT } from '@/content/forms/privacy';
 import { formatPhone } from '@/lib/forms/phone';
 import { fieldErrors, simpleSchema, todayKST } from '@/lib/forms/schema';
 import { submitInquiry } from '@/lib/forms/submit';
@@ -29,6 +30,8 @@ export default function SimpleInquiryForm({ type, id }: { type: Kind; id?: strin
   const fields = t.fields as readonly SimpleField[];
   const [values, setValues] = useState(() => emptyValues(fields));
   const [agree, setAgree] = useState(false);
+  /** [선택] 가맹 소식 수신 동의 — 가맹 폼에만, 처음엔 꺼진 상태 */
+  const [marketing, setMarketing] = useState(false);
   const [website, setWebsite] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done'>('idle');
@@ -60,7 +63,7 @@ export default function SimpleInquiryForm({ type, id }: { type: Kind; id?: strin
     e.preventDefault();
     if (status === 'submitting') return;
     setFailMsg('');
-    const body = { type, ...values, agree };
+    const body = type === 'franchise' ? { type, ...values, agree, marketing } : { type, ...values, agree };
     const parsed = simpleSchema(type).safeParse(body);
     if (!parsed.success) {
       const errs = fieldErrors(parsed.error);
@@ -87,6 +90,7 @@ export default function SimpleInquiryForm({ type, id }: { type: Kind; id?: strin
   const restart = () => {
     setValues(emptyValues(fields));
     setAgree(false);
+    setMarketing(false);
     setErrors({});
     setFailMsg('');
     setReceiptNo('');
@@ -205,7 +209,18 @@ export default function SimpleInquiryForm({ type, id }: { type: Kind; id?: strin
                   setErrors((prev) => (prev.agree ? { ...prev, agree: '' } : prev));
                 }}
                 error={errors.agree}
+                doc={type === 'franchise' ? FRANCHISE_CONSENT.required : undefined}
               />
+              {type === 'franchise' && (
+                <ConsentField
+                  type={type}
+                  id="franchise-marketing"
+                  label={FRANCHISE_FORM.marketingAgree}
+                  checked={marketing}
+                  onChange={setMarketing}
+                  doc={FRANCHISE_CONSENT.marketing}
+                />
+              )}
               {failMsg && <FormAlert message={failMsg} />}
               <button
                 type="submit"

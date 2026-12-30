@@ -108,7 +108,8 @@ export const FRANCHISE_FORM = {
   doneTitle: '가맹 상담 신청이 접수되었습니다',
   doneDesc: '가맹 담당자가 내용을 확인한 뒤 남겨 주신 연락처로 연락드리겠습니다.',
   again: '다시 신청하기',
-  agree: '[필수] 가맹 상담·회신을 위한 개인정보 수집·이용에 동의합니다.',
+  agree: '[필수] 개인정보 수집·이용에 동의합니다.',
+  marketingAgree: '[선택] 가맹 관련 소식 및 혜택 안내 수신에 동의합니다.',
   /** 폼 옆 안내 — 가맹 문의 전용 번호 · 가맹 사이트 */
   side: { title: '가맹 문의 바로 연결', partnerLabel: '통인익스프레스 가맹 사이트', newTab: '(새 창)' },
   fields: [
@@ -116,6 +117,7 @@ export const FRANCHISE_FORM = {
     { name: 'phone', label: '연락처', kind: 'tel', required: true, placeholder: '010-0000-0000', autoComplete: 'tel' },
     { name: 'region', label: '희망 지역', kind: 'select', required: true, options: FRANCHISE_REGIONS },
     { name: 'field', label: '관심 분야', kind: 'select', required: true, options: FRANCHISE_FIELDS },
+    { name: 'email', label: '이메일', kind: 'email', wide: true, placeholder: 'name@example.com', autoComplete: 'email' },
     { name: 'memo', label: '문의 내용', kind: 'textarea', wide: true, placeholder: '희망 상권, 업계 경력, 궁금한 점 등을 자유롭게 적어 주십시오.', maxLength: 1000 },
   ] satisfies SimpleField[],
 } as const;

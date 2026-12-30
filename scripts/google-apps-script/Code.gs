@@ -6,7 +6,8 @@
  *
  * 동작
  *   1. secret 이 스크립트 속성 SHEET_WEBHOOK_SECRET 과 다르면 거부
- *   2. sheet 이름의 탭이 없으면 만들고 첫 줄에 headers 를 넣는다 (탭: 견적 / 고객의소리 / 제휴문의)
+ *   2. sheet 이름의 탭이 없으면 만들고 첫 줄에 headers 를 넣는다 (탭: 견적 / 고객의소리 / 제휴문의 / 가맹문의)
+ *      이미 있는 탭이라도 홈페이지가 보낸 열이 더 많으면(열 추가) 첫 줄을 새 headers 로 바꾼다
  *   3. values 를 맨 아래 한 줄로 추가
  *   4. { ok: true, row: 줄 번호 } 또는 { ok: false, error: "..." } 로 응답
  *
@@ -42,6 +43,10 @@ function doPost(e) {
       sheet.appendRow(headers);
       sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold').setBackground('#F1E6D6');
       sheet.setFrozenRows(1);
+    } else if (Array.isArray(body.headers) && body.headers.length > sheet.getLastColumn()) {
+      // 열이 추가된 경우 (예: 가맹문의 동의 기록 열) — 기존 줄은 그대로 두고 첫 줄 열 이름만 갱신
+      var newHeaders = body.headers.slice(0, MAX_COLUMNS).map(clean_);
+      sheet.getRange(1, 1, 1, newHeaders.length).setValues([newHeaders]).setFontWeight('bold').setBackground('#F1E6D6');
     }
 
     sheet.appendRow(body.values.map(clean_));

@@ -11,6 +11,7 @@
  */
 import type { AllianceInquiry, FranchiseInquiry, QuoteInquiry, VocInquiry } from '@/lib/forms/schema';
 import { SERVICES } from '@/lib/estimate/data';
+import { FRANCHISE_CONSENT } from '@/content/forms/privacy';
 import type { InquiryPayload, Sender } from '../types';
 
 type Row = { sheet: string; headers: string[]; values: string[] };
@@ -85,8 +86,23 @@ function allianceRow(p: InquiryPayload, d: AllianceInquiry): Row {
 function franchiseRow(p: InquiryPayload, d: FranchiseInquiry): Row {
   return {
     sheet: '가맹문의',
-    headers: ['접수일시', '접수번호', '이름', '연락처', '희망 지역', '관심 분야', '문의 내용', '동의'],
-    values: [kstDateTime(p.receivedAt), p.receiptNo, d.name, d.phone, d.region, d.field, d.memo, d.agree ? AGREED : ''],
+    headers: ['접수일시', '접수번호', '이름', '연락처', '이메일', '희망 지역', '관심 분야', '문의 내용', '개인정보 동의(필수)', '소식 수신 동의(선택)', '동의 일시', '동의 문구 버전'],
+    values: [
+      kstDateTime(p.receivedAt),
+      p.receiptNo,
+      d.name,
+      d.phone,
+      d.email,
+      d.region,
+      d.field,
+      d.memo,
+      d.agree ? AGREED : '',
+      d.marketing ? AGREED : '미동의',
+      // 동의 일시 = 서버가 접수를 받은 시각 (동의 체크 후 제출한 순간)
+      kstDateTime(p.receivedAt),
+      // 문구 버전은 서버의 현재 문구 기준 — 문구를 고치면 content/forms/privacy.ts 의 version 을 올린다
+      FRANCHISE_CONSENT.version,
+    ],
   };
 }
 
