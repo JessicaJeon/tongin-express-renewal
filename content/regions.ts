@@ -6,7 +6,9 @@
  * 출처: 기존 홈페이지 가맹점 현황 지도 4장 (public/images/customer/franchisee/*.jpg, 2026-12 기준)
  * 점주 성함·사진은 개인정보라 옮기지 않고 지점 이름만 쓴다. 지도가 바뀌면 이 목록도 함께 고친다.
  * 해외사업부·미니이사(103·105호점)는 지역 지점이 아니라서 제외.
+ * 지점별 전화번호(tel)는 확인 전까지 비워 두고 대표번호로 연결한다 — 받으면 해당 지점에 tel 만 채우면 된다. (TODO)
  */
+import { COMPANY } from '@/lib/company';
 
 /** 17개 시·도 (표기 순서 = 필터 순서) */
 export const SIDO = [
@@ -26,7 +28,15 @@ export type Branch = {
   regionId: RegionId;
   /** 협력업체 (가맹점이 아닌 협력 이사업체) */
   partner?: boolean;
+  /** 지점 전화 — 없으면 대표번호 */
+  tel?: string;
 };
+
+/** 지점 전화번호 — 등록 전에는 대표번호 */
+export const branchTel = (b: Branch) => b.tel ?? COMPANY.phone;
+
+/** 시·도별 지점 (협력업체 포함, BRANCHES 순서 유지) */
+export const branchesBySido = (sido: Sido) => BRANCHES.filter((b) => b.sido === sido);
 
 /** [지역, 지점 이름…] 묶음을 Branch 로 펼친다 */
 const group = (sido: Sido, regionId: RegionId, rows: readonly (readonly [string, ...string[]])[], partner = false): Branch[] =>

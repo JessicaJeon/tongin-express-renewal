@@ -69,39 +69,25 @@ export const COMPLIMENT_UI = {
 export const FRANCHISEE_UI = {
   label: 'NATIONWIDE NETWORK',
   title: '전국 가맹점 현황',
-  description: '지역별 가맹점과 협력업체 현황입니다. 지도를 누르면 원본 크기로 크게 보실 수 있습니다.',
-  tabsLabel: '가맹점 현황 지역 선택',
-  zoom: '지도 크게 보기',
-  newTab: '(새 창)',
+  description: '지도에서 시·도를 누르면 그 지역 가맹점 목록을 보실 수 있습니다. 전화는 대표번호로 연결되어 담당 지점으로 안내해 드립니다.',
   applyCta: '가맹 상담 신청',
-  /** 지도 이미지 — 원본: 기존 홈페이지 가맹점 소개 배너 (원본 보관 _docs/원본사진/customer/franchisee/) */
-  maps: [
-    {
-      id: 'seoul',
-      label: '서울',
-      src: '/images/customer/franchisee/seoul.jpg',
-      alt: '서울지역 가맹점 현황 지도 — 구별 가맹점 이름과 점주 사진, 송파구·서초구·강남구 등에 여러 지점이 있으며 가맹문의(이사, 홈케어) 070-4554-8604~6',
-    },
-    {
-      id: 'gyeonggi',
-      label: '인천·경기',
-      src: '/images/customer/franchisee/gyeonggi.jpg',
-      alt: '인천경기지역 가맹점 현황 지도 — 인천과 경기 시·군별 가맹점 이름과 점주 사진, 성남·용인·수원 등에 여러 지점이 있으며 가맹문의(이사, 홈케어) 070-4554-8604~6',
-    },
-    {
-      id: 'regional',
-      label: '지방',
-      src: '/images/customer/franchisee/regional.jpg',
-      alt: '지방 가맹점 현황 지도 — 강원·충청·세종·대전·전북·광주·경북·대구·부산·창원·제주 지역 가맹점 이름과 점주 사진, 가맹문의(이사, 홈케어) 070-4554-8604~6',
-    },
-    {
-      id: 'partners',
-      label: '협력업체',
-      src: '/images/customer/franchisee/partners.jpg',
-      alt: '협력업체 현황 지도 — 당진·홍성·서산·예산, 목포, 진주·거제·통영·사천 지역 협력 이사업체, 가맹문의(이사, 홈케어) 070-4554-8604~6',
-    },
-  ],
-  mapSize: { width: 1920, height: 1344 },
+  /** 지도 위 시·도 표시 */
+  mapLabel: '시·도별 가맹점 지도',
+  badgeLabel: (sido: string, n: number) => (n ? `${sido} 가맹점 ${n}곳 보기` : `${sido} — 등록된 가맹점 없음`),
+  /** 목록 */
+  listTitle: '지역별 가맹점 목록',
+  count: (n: number) => `${n}곳`,
+  partner: '협력업체',
+  expandAll: '모두 펼치기',
+  collapseAll: '모두 접기',
+  callLabel: (name: string, tel: string) => `${name} 전화 ${tel}`,
+  note: '가맹점 현황은 2026년 12월 기준입니다. 지점 전화는 대표번호로 연결되며 상담원이 담당 지점으로 안내해 드립니다.',
+  /** 개발 중에만 — 위치 조정 모드 */
+  calibrate: {
+    toggle: '위치 조정 모드',
+    help: '지도를 클릭하면 이미지 기준 % 좌표가 표시됩니다. content/map-positions.ts 에 붙여 넣으세요.',
+    copied: '복사됨',
+  },
 } as const;
 
 export const BLOG_UI = {
