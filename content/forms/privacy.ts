@@ -2,7 +2,7 @@
  * 개인정보 수집·이용 동의 전문 (폼 종류별)
  *
  * - quote(견적·상담 신청): 회사 제공 확정 문안 (content/legal/privacy.md 와 같은 내용, 2026-12-30)
- * - voc · alliance: TODO 회사 확인 필요 — 화면 구성을 위한 초안. 확정되면 draft 를 지웁니다.
+ * - voc · alliance · franchise: TODO 회사 확인 필요 — 화면 구성을 위한 초안. 확정되면 draft 를 지웁니다.
  */
 import type { InquiryType } from '@/lib/forms/schema';
 
@@ -35,6 +35,13 @@ export const PRIVACY_NOTICE: Record<InquiryType, PrivacyNotice> = {
     // TODO: 보유 기간 확인
     draft: true,
     retention: '제휴 검토 완료 후 지체 없이 파기합니다. 다만 관계 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관합니다.',
+  },
+  franchise: {
+    items: '성함, 연락처, 희망 지역, 관심 분야, 문의 내용',
+    purpose: '가맹 상담 및 회신',
+    // TODO: 보유 기간 확인
+    draft: true,
+    retention: '가맹 상담 완료 후 지체 없이 파기합니다. 다만 관계 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관합니다.',
   },
 };
 

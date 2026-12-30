@@ -1,16 +1,16 @@
 /**
  * 접수 폼 스키마 (zod) — 클라이언트 폼과 서버 API(app/api/inquiry)가 같은 스키마를 쓴다.
- * 폼 종류는 type 으로 구분: quote(견적) | voc(고객의소리) | alliance(제휴문의)
+ * 폼 종류는 type 으로 구분: quote(견적) | voc(고객의소리) | alliance(제휴문의) | franchise(가맹 상담)
  *
  * '과거 날짜 불가' 검사는 기준일(today, 'YYYY-MM-DD')을 인자로 받는다.
  * 렌더링 중 Date 사용 금지 규칙 때문에 기준일은 호출하는 쪽(이벤트 핸들러·Route Handler)에서 todayKST()로 구해 넘긴다.
  */
 import { z } from 'zod';
-import { FORM_MSG, VOC_CATEGORIES, ALLIANCE_FIELDS } from '@/content/forms/text';
+import { FORM_MSG, VOC_CATEGORIES, ALLIANCE_FIELDS, FRANCHISE_FIELDS, FRANCHISE_REGIONS } from '@/content/forms/text';
 import type { OptionId, ServiceId } from '@/lib/estimate/data';
 import { PHONE_RE } from './phone';
 
-export const INQUIRY_TYPES = ['quote', 'voc', 'alliance'] as const;
+export const INQUIRY_TYPES = ['quote', 'voc', 'alliance', 'franchise'] as const;
 export type InquiryType = (typeof INQUIRY_TYPES)[number];
 
 /* lib/estimate/data.ts 의 id 와 같아야 한다 (satisfies 로 어긋나면 타입 오류) */
@@ -96,16 +96,29 @@ export const allianceSchema = () =>
     agree,
   });
 
+export const franchiseSchema = () =>
+  z.object({
+    type: z.literal('franchise'),
+    name,
+    phone,
+    region: z.enum(FRANCHISE_REGIONS, { error: FORM_MSG.select }),
+    field: z.enum(FRANCHISE_FIELDS, { error: FORM_MSG.select }),
+    memo: z.string().trim().max(1000, FORM_MSG.tooLong(1000)).default(''),
+    agree,
+  });
+
 export const inquirySchema = (today: string) =>
-  z.discriminatedUnion('type', [quoteSchema(today), vocSchema(), allianceSchema()]);
+  z.discriminatedUnion('type', [quoteSchema(today), vocSchema(), allianceSchema(), franchiseSchema()]);
 
 export type QuoteInquiry = z.output<ReturnType<typeof quoteSchema>>;
 export type VocInquiry = z.output<ReturnType<typeof vocSchema>>;
 export type AllianceInquiry = z.output<ReturnType<typeof allianceSchema>>;
+export type FranchiseInquiry = z.output<ReturnType<typeof franchiseSchema>>;
 export type InquiryData = z.output<ReturnType<typeof inquirySchema>>;
 
-/** 단순 폼(고객의소리·제휴문의) 스키마 선택 */
-export const simpleSchema = (type: 'voc' | 'alliance') => (type === 'voc' ? vocSchema() : allianceSchema());
+/** 단순 폼(고객의소리·제휴문의·가맹 상담) 스키마 선택 */
+export const simpleSchema = (type: 'voc' | 'alliance' | 'franchise') =>
+  type === 'voc' ? vocSchema() : type === 'alliance' ? allianceSchema() : franchiseSchema();
 
 /** zod 오류 → { 필드명: 첫 번째 메시지 } (폼 화면·API 응답 공용) */
 export function fieldErrors(error: z.ZodError): Record<string, string> {

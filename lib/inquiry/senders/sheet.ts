@@ -2,14 +2,14 @@
  * 구글시트 전달 — Google Apps Script 웹앱(scripts/google-apps-script/Code.gs)으로 POST
  *
  * 보내는 형식: { secret, sheet, headers, values }
- *  - sheet   : 탭 이름 (견적 / 고객의소리 / 제휴문의)
+ *  - sheet   : 탭 이름 (견적 / 고객의소리 / 제휴문의 / 가맹문의)
  *  - headers : 탭이 비어 있을 때 첫 줄로 쓰는 열 이름
  *  - values  : 추가할 한 줄
  * 열 구성·이름은 이 파일에서만 정한다 (Code.gs 는 받은 그대로 한 줄 추가만 한다).
  *
  * 환경변수: SHEET_WEBHOOK_URL, SHEET_WEBHOOK_SECRET
  */
-import type { AllianceInquiry, QuoteInquiry, VocInquiry } from '@/lib/forms/schema';
+import type { AllianceInquiry, FranchiseInquiry, QuoteInquiry, VocInquiry } from '@/lib/forms/schema';
 import { SERVICES } from '@/lib/estimate/data';
 import type { InquiryPayload, Sender } from '../types';
 
@@ -82,6 +82,14 @@ function allianceRow(p: InquiryPayload, d: AllianceInquiry): Row {
   };
 }
 
+function franchiseRow(p: InquiryPayload, d: FranchiseInquiry): Row {
+  return {
+    sheet: '가맹문의',
+    headers: ['접수일시', '접수번호', '이름', '연락처', '희망 지역', '관심 분야', '문의 내용', '동의'],
+    values: [kstDateTime(p.receivedAt), p.receiptNo, d.name, d.phone, d.region, d.field, d.memo, d.agree ? AGREED : ''],
+  };
+}
+
 export function toSheetRow(p: InquiryPayload): Row {
   const d = p.data;
   switch (d.type) {
@@ -91,6 +99,8 @@ export function toSheetRow(p: InquiryPayload): Row {
       return vocRow(p, d);
     case 'alliance':
       return allianceRow(p, d);
+    case 'franchise':
+      return franchiseRow(p, d);
   }
 }
 

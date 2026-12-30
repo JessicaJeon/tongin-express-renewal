@@ -1,5 +1,5 @@
 /**
- * 접수 폼 공통 문구 · 고객의소리 · 제휴문의 폼 구성
+ * 접수 폼 공통 문구 · 고객의소리 · 제휴문의 · 가맹 상담 폼 구성
  * (홈 견적 폼 문구는 content/home.ts 의 APPLY)
  */
 import { COMPANY } from '@/lib/company';
@@ -59,6 +59,8 @@ export type SimpleField = {
 
 export const VOC_CATEGORIES = ['칭찬', '불편', '제안', '기타'] as const;
 export const ALLIANCE_FIELDS = ['제휴 마케팅', '기업 이사·임직원 발령', '부동산·인테리어', '기타'] as const;
+export const FRANCHISE_REGIONS = ['서울', '인천·경기', '강원', '대전·세종·충청', '광주·전라', '대구·부산·울산·경상', '제주'] as const;
+export const FRANCHISE_FIELDS = ['이사 가맹', '홈케어 가맹', '기타'] as const;
 
 export const VOC_FORM = {
   label: 'VOICE OF CUSTOMER',
@@ -95,6 +97,26 @@ export const ALLIANCE_FORM = {
     { name: 'email', label: '이메일', kind: 'email', required: true, placeholder: 'name@company.com', autoComplete: 'email' },
     { name: 'field', label: '제휴 분야', kind: 'select', required: true, options: ALLIANCE_FIELDS, wide: true },
     { name: 'content', label: '제안 내용', kind: 'textarea', required: true, wide: true, placeholder: '제휴 목적과 기대 효과, 일정 등을 적어 주십시오.', maxLength: 2000 },
+  ] satisfies SimpleField[],
+} as const;
+
+export const FRANCHISE_FORM = {
+  label: 'FRANCHISE',
+  title: '가맹 상담 신청',
+  description: '희망 지역과 연락처를 남겨 주시면 가맹 담당자가 확인한 뒤 연락드립니다. 상담 내용은 가맹 상담 외의 용도로 쓰지 않습니다.',
+  submit: '가맹 상담 신청하기',
+  doneTitle: '가맹 상담 신청이 접수되었습니다',
+  doneDesc: '가맹 담당자가 내용을 확인한 뒤 남겨 주신 연락처로 연락드리겠습니다.',
+  again: '다시 신청하기',
+  agree: '[필수] 가맹 상담·회신을 위한 개인정보 수집·이용에 동의합니다.',
+  /** 폼 옆 안내 — 가맹 문의 전용 번호 · 가맹 사이트 */
+  side: { title: '가맹 문의 바로 연결', partnerLabel: '통인익스프레스 가맹 사이트', newTab: '(새 창)' },
+  fields: [
+    { name: 'name', label: '성함', kind: 'text', required: true, placeholder: '홍길동', autoComplete: 'name', maxLength: 30 },
+    { name: 'phone', label: '연락처', kind: 'tel', required: true, placeholder: '010-0000-0000', autoComplete: 'tel' },
+    { name: 'region', label: '희망 지역', kind: 'select', required: true, options: FRANCHISE_REGIONS },
+    { name: 'field', label: '관심 분야', kind: 'select', required: true, options: FRANCHISE_FIELDS },
+    { name: 'memo', label: '문의 내용', kind: 'textarea', wide: true, placeholder: '희망 상권, 업계 경력, 궁금한 점 등을 자유롭게 적어 주십시오.', maxLength: 1000 },
   ] satisfies SimpleField[],
 } as const;
 

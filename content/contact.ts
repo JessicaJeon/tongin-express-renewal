@@ -1,6 +1,8 @@
 /** 전화 버튼 PC 팝오버 문구 (components/ui/PhoneLink.tsx) */
 export const PHONE_UI = {
   title: '대표번호',
+  /** 대표번호가 아닌 번호(지점 등)의 팝오버 제목 */
+  otherTitle: '전화번호',
   hoursLabel: '상담원 연결',
   copy: '번호 복사',
   copied: '복사했습니다',

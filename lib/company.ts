@@ -32,6 +32,13 @@ export const COMPANY = {
   copyright: '© 2026 (주)통인익스프레스. All rights reserved.',
 } as const;
 
+/** 가맹 문의 전용 번호 (기존 홈페이지 가맹점 현황 지도 기준: 070-4554-8604~6) — TODO: 담당 부서 번호 최종 확인 */
+export const FRANCHISE_CONTACT = {
+  label: '가맹 문의 (이사 · 홈케어)',
+  phone: '070-4554-8604',
+  display: '070-4554-8604~6',
+} as const;
+
 /** tel: 주소 → 표시용 번호 (대표번호면 하이픈 표기, 그 밖에는 숫자 그대로) */
 export function phoneFromHref(href: string): string {
   return href === COMPANY.phoneHref ? COMPANY.phone : href.replace(/^tel:/, '');

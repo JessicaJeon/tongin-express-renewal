@@ -175,7 +175,7 @@ export default async function Hero() {
           </div>
 
           {/* floating chips */}
-          <div className="floaty glass absolute -left-4 top-24 hidden rounded-2xl px-4 py-3 text-[12px] shadow-xl lg:block">
+          <div className="floaty glass absolute -top-9 right-8 hidden rounded-2xl px-4 py-3 text-[12px] shadow-xl lg:block">
             <p className="text-white/50">{m.floatCrew.label}</p>
             <p className="font-semibold">{m.floatCrew.value}</p>
           </div>

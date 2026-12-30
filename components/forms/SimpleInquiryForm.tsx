@@ -1,29 +1,30 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Check, Mail, MessageCircle, PhoneCall, RotateCcw } from 'lucide-react';
+import { ArrowUpRight, Check, Globe, Mail, MessageCircle, PhoneCall, RotateCcw } from 'lucide-react';
 import ConsentField from '@/components/forms/ConsentField';
 import FormAlert from '@/components/forms/FormAlert';
 import Honeypot from '@/components/forms/Honeypot';
 import Reveal from '@/components/ui/Reveal';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { buttonClass } from '@/components/ui/Button';
-import { ALLIANCE_FORM, FORM_SIDE, FORM_TEXT, VOC_FORM, type SimpleField } from '@/content/forms/text';
-import { COMPANY } from '@/lib/company';
+import { ALLIANCE_FORM, FORM_SIDE, FORM_TEXT, FRANCHISE_FORM, VOC_FORM, type SimpleField } from '@/content/forms/text';
+import { COMPANY, FAMILY_SITES, FRANCHISE_CONTACT } from '@/lib/company';
 import { formatPhone } from '@/lib/forms/phone';
 import { fieldErrors, simpleSchema, todayKST } from '@/lib/forms/schema';
 import { submitInquiry } from '@/lib/forms/submit';
 import PhoneLink from '@/components/ui/PhoneLink';
 
-type Kind = 'voc' | 'alliance';
+type Kind = 'voc' | 'alliance' | 'franchise';
 
-const CONFIG = { voc: VOC_FORM, alliance: ALLIANCE_FORM } as const;
+const CONFIG = { voc: VOC_FORM, alliance: ALLIANCE_FORM, franchise: FRANCHISE_FORM } as const;
+const PARTNERS_URL = FAMILY_SITES.find((s) => s.name === '통인익스프레스 가맹')?.url;
 const FIELD = 'field w-full rounded-xl border border-ink/15 bg-hanji text-[14px]';
 
 const emptyValues = (fields: readonly SimpleField[]) => Object.fromEntries(fields.map((f) => [f.name, ''])) as Record<string, string>;
 
-/** 고객의소리 · 제휴문의 접수 폼 — 항목은 content/forms/text.ts 데이터로 그린다 */
-export default function SimpleInquiryForm({ type }: { type: Kind }) {
+/** 고객의소리 · 제휴문의 · 가맹 상담 접수 폼 — 항목은 content/forms/text.ts 데이터로 그린다 */
+export default function SimpleInquiryForm({ type, id }: { type: Kind; id?: string }) {
   const t = CONFIG[type];
   const fields = t.fields as readonly SimpleField[];
   const [values, setValues] = useState(() => emptyValues(fields));
@@ -93,10 +94,39 @@ export default function SimpleInquiryForm({ type }: { type: Kind }) {
   };
 
   return (
-    <section className="hanji-texture">
+    <section id={id} className="hanji-texture">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:px-8 lg:py-28">
         <Reveal>
           <SectionTitle label={t.label} title={t.title} description={t.description} />
+          {type === 'franchise' ? (
+            <div className="mt-10 rounded-3xl border border-ink/10 bg-white p-6">
+              <p className="text-[13px] font-semibold text-ink-700">{FRANCHISE_FORM.side.title}</p>
+              <ul className="mt-4 space-y-4">
+                <li className="flex items-center gap-4">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-hanji-deep">
+                    <PhoneCall className="h-4 w-4 text-bronze" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-xs text-ink/65">{FRANCHISE_CONTACT.label}</p>
+                    <PhoneLink phone={FRANCHISE_CONTACT.phone} label={FRANCHISE_CONTACT.label} className="font-serif text-lg font-bold">
+                      {FRANCHISE_CONTACT.display}
+                    </PhoneLink>
+                  </div>
+                </li>
+                {PARTNERS_URL && (
+                  <li className="flex items-center gap-4">
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-hanji-deep">
+                      <Globe className="h-4 w-4 text-bronze" aria-hidden="true" />
+                    </span>
+                    <a href={PARTNERS_URL} target="_blank" rel="noopener" className="flex items-center gap-1 text-[14px] font-semibold hover:text-bronze">
+                      {FRANCHISE_FORM.side.partnerLabel} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <span className="sr-only">{FRANCHISE_FORM.side.newTab}</span>
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          ) : (
           <div className="mt-10 rounded-3xl border border-ink/10 bg-white p-6">
             <p className="text-[13px] font-semibold text-ink-700">{FORM_SIDE.title}</p>
             <ul className="mt-4 space-y-4">
@@ -132,6 +162,7 @@ export default function SimpleInquiryForm({ type }: { type: Kind }) {
               </li>
             </ul>
           </div>
+          )}
         </Reveal>
 
         <Reveal delay={0.1} className="relative rounded-3xl border border-ink/10 bg-white p-6 sm:p-9">

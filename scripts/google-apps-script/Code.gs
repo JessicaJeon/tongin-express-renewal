@@ -14,7 +14,7 @@
  * 설정 방법: 같은 폴더의 README.md
  */
 
-var ALLOWED_SHEETS = ['견적', '고객의소리', '제휴문의'];
+var ALLOWED_SHEETS = ['견적', '고객의소리', '제휴문의', '가맹문의'];
 var MAX_COLUMNS = 30;
 var MAX_CELL = 5000;
 

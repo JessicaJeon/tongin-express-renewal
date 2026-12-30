@@ -67,17 +67,41 @@ export const COMPLIMENT_UI = {
 } as const;
 
 export const FRANCHISEE_UI = {
-  label: 'NATIONWIDE BRANCHES',
-  title: '전국 17개 시·도의 통인익스프레스',
-  description: '가까운 지점을 찾아 상담하실 수 있습니다. 어느 지점에서나 같은 기준으로 이사를 진행합니다.',
-  filterLabel: '시·도 선택',
-  call: '전화 상담',
-  count: (n: number) => `지점 ${n}곳`,
-  empty: '선택한 지역의 지점 정보를 준비하고 있습니다. 대표번호로 문의해 주시면 가까운 지점을 안내해 드립니다.',
-  sampleNotice: '※ 지점 정보는 화면 구성을 위한 샘플이며, 실제 지점과 다를 수 있습니다.',
-  partnerTitle: '통인익스프레스와 함께할 가맹점을 모십니다',
-  partnerDesc: '가맹 절차와 조건은 통인익스프레스 가맹 사이트에서 안내해 드립니다.',
-  partnerButton: '가맹 문의하기',
+  label: 'NATIONWIDE NETWORK',
+  title: '전국 가맹점 현황',
+  description: '지역별 가맹점과 협력업체 현황입니다. 지도를 누르면 원본 크기로 크게 보실 수 있습니다.',
+  tabsLabel: '가맹점 현황 지역 선택',
+  zoom: '지도 크게 보기',
+  newTab: '(새 창)',
+  applyCta: '가맹 상담 신청',
+  /** 지도 이미지 — 원본: 기존 홈페이지 가맹점 소개 배너 (원본 보관 _docs/원본사진/customer/franchisee/) */
+  maps: [
+    {
+      id: 'seoul',
+      label: '서울',
+      src: '/images/customer/franchisee/seoul.jpg',
+      alt: '서울지역 가맹점 현황 지도 — 구별 가맹점 이름과 점주 사진, 송파구·서초구·강남구 등에 여러 지점이 있으며 가맹문의(이사, 홈케어) 070-4554-8604~6',
+    },
+    {
+      id: 'gyeonggi',
+      label: '인천·경기',
+      src: '/images/customer/franchisee/gyeonggi.jpg',
+      alt: '인천경기지역 가맹점 현황 지도 — 인천과 경기 시·군별 가맹점 이름과 점주 사진, 성남·용인·수원 등에 여러 지점이 있으며 가맹문의(이사, 홈케어) 070-4554-8604~6',
+    },
+    {
+      id: 'regional',
+      label: '지방',
+      src: '/images/customer/franchisee/regional.jpg',
+      alt: '지방 가맹점 현황 지도 — 강원·충청·세종·대전·전북·광주·경북·대구·부산·창원·제주 지역 가맹점 이름과 점주 사진, 가맹문의(이사, 홈케어) 070-4554-8604~6',
+    },
+    {
+      id: 'partners',
+      label: '협력업체',
+      src: '/images/customer/franchisee/partners.jpg',
+      alt: '협력업체 현황 지도 — 당진·홍성·서산·예산, 목포, 진주·거제·통영·사천 지역 협력 이사업체, 가맹문의(이사, 홈케어) 070-4554-8604~6',
+    },
+  ],
+  mapSize: { width: 1920, height: 1344 },
 } as const;
 
 export const BLOG_UI = {

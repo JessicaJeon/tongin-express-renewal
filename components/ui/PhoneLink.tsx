@@ -11,6 +11,8 @@ type Props = {
   className?: string;
   /** 표시용 번호 (기본: 대표번호). href 는 숫자만 남겨 tel: 로 만든다 */
   phone?: string;
+  /** 팝오버 제목 (기본: 대표번호 / 그 밖의 번호는 '전화번호') */
+  label?: string;
   'aria-label'?: string;
   title?: string;
 };
@@ -24,8 +26,11 @@ const GAP = 10;
  * - PC: 기본 동작을 막고 작은 팝오버(번호 · 상담 시간 · [번호 복사])를 띄운다
  * - 자바스크립트가 없을 때도 <a href="tel:"> 이라 링크는 그대로 동작한다
  */
-export default function PhoneLink({ children, className, phone = COMPANY.phone, ...aria }: Props) {
+export default function PhoneLink({ children, className, phone = COMPANY.phone, label, ...aria }: Props) {
   const href = `tel:${phone.replace(/\D/g, '')}`;
+  // 상담 시간은 대표번호에만 해당 — 지점·가맹 문의 번호에는 표시하지 않는다
+  const isMain = phone === COMPANY.phone;
+  const heading = label ?? (isMain ? PHONE_UI.title : PHONE_UI.otherTitle);
   const triggerRef = useRef<HTMLAnchorElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLButtonElement>(null);
@@ -116,7 +121,7 @@ export default function PhoneLink({ children, className, phone = COMPANY.phone, 
             style={{ width: POP_W, top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
           >
             <div className="flex items-start justify-between gap-3">
-              <p className="text-[12px] font-semibold tracking-[0.15em] text-bronze-dark">{PHONE_UI.title}</p>
+              <p className="text-[12px] font-semibold tracking-[0.15em] text-bronze-dark">{heading}</p>
               <button
                 type="button"
                 onClick={() => close()}
@@ -127,10 +132,14 @@ export default function PhoneLink({ children, className, phone = COMPANY.phone, 
               </button>
             </div>
             <p className="mt-1 font-serif text-[28px] font-bold leading-tight">{phone}</p>
-            <p className="mt-2 text-[13px] text-ink-700">
-              <span className="font-semibold">{PHONE_UI.hoursLabel}</span> · {COMPANY.agentHours}
-            </p>
-            <p className="mt-0.5 text-[12.5px] text-ink-700">{COMPANY.afterHours}</p>
+            {isMain && (
+              <>
+                <p className="mt-2 text-[13px] text-ink-700">
+                  <span className="font-semibold">{PHONE_UI.hoursLabel}</span> · {COMPANY.agentHours}
+                </p>
+                <p className="mt-0.5 text-[12.5px] text-ink-700">{COMPANY.afterHours}</p>
+              </>
+            )}
             <button
               ref={copyRef}
               type="button"
