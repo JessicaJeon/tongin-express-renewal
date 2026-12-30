@@ -174,8 +174,17 @@ export const PROCESS = {
 export const NETWORK = {
   label: 'NATIONWIDE NETWORK',
   titleLines: ['전국 17개 시·도,', '어디서나 같은 통인의 품질'],
-  description: '권역을 선택하면 담당 센터와 주요 커버 지역을 확인할 수 있습니다.',
-  sampleNotice: '※ 프로토타입 시연용 샘플 데이터이며, 실제 지점 정보와 다를 수 있습니다.',
+  description: '권역을 선택하면 그 지역의 통인익스프레스 가맹점을 확인할 수 있습니다. 상담은 대표번호 한 곳에서 지역 가맹점으로 연결해 드립니다.',
+  regionsLabel: '권역 선택',
+  regionSuffix: '권역',
+  coverLabel: '담당 지역',
+  listLabel: '가맹점',
+  count: (branches: number, partners: number) => `가맹점 ${branches}곳${partners ? ` · 협력업체 ${partners}곳` : ''}`,
+  partnerBadge: '협력',
+  partnerTitle: '협력업체',
+  phoneLabel: '지역 상담 연결',
+  mapLink: { label: '지역별 가맹점 지도 보기', href: '/customer/franchisee' },
+  note: '가맹점 현황은 2026년 12월 기준입니다. 담당 가맹점은 이사 지역과 일정에 따라 배정됩니다.',
 } as const;
 
 /* ---------- 6-1. 블로그 최신 글 (네이버 블로그 RSS) ---------- */

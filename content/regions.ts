@@ -1,12 +1,12 @@
 /**
- * 전국 권역 · 지점 — 한 곳에서 관리하고 홈 #network 와 /customer/franchisee 가 함께 쓴다.
- * - BRANCHES: 지점 한 곳씩 (17개 시·도 중 하나 + 홈 권역 id)
- * - REGIONS: 홈 권역 안내 — 권역별 '주요 지점' 목록은 BRANCHES 에서 만든다
+ * 전국 권역 · 가맹점 — 한 곳에서 관리하고 홈 #network 가 쓴다.
+ * - BRANCHES: 가맹점·협력업체 한 곳씩 (지역 · 17개 시·도 · 홈 권역 id)
+ * - REGIONS: 홈 권역 안내 — 권역별 목록은 BRANCHES 에서 만든다
  *
- * ※ 프로토타입 시연용 샘플 데이터. 실제 지점 정보로 교체 필요 (TODO)
- *   기존 tonginexp.com/customer/franchisee 에는 지점 목록이 없고 "184개 전국 가맹점" 수치와 배너 이미지만 있음 (2026-12-08 확인)
+ * 출처: 기존 홈페이지 가맹점 현황 지도 4장 (public/images/customer/franchisee/*.jpg, 2026-12 기준)
+ * 점주 성함·사진은 개인정보라 옮기지 않고 지점 이름만 쓴다. 지도가 바뀌면 이 목록도 함께 고친다.
+ * 해외사업부·미니이사(103·105호점)는 지역 지점이 아니라서 제외.
  */
-import { COMPANY } from '@/lib/company';
 
 /** 17개 시·도 (표기 순서 = 필터 순서) */
 export const SIDO = [
@@ -17,69 +17,114 @@ export type Sido = (typeof SIDO)[number];
 
 export type RegionId = 'seoul' | 'incheon' | 'gyeonggi' | 'gangwon' | 'chung' | 'jeolla' | 'daegu' | 'busan' | 'jeju';
 
-export type Branch = { id: string; name: string; sido: Sido; regionId: RegionId; tel: string };
+export type Branch = {
+  /** 지점 이름 (지도 표기 그대로) */
+  name: string;
+  /** 지도에 묶인 지역 (구·시·군) */
+  area: string;
+  sido: Sido;
+  regionId: RegionId;
+  /** 협력업체 (가맹점이 아닌 협력 이사업체) */
+  partner?: boolean;
+};
 
-// TODO: 지점별 전화번호 — 확인 전까지 모두 대표번호
-const TEL = COMPANY.phone;
+/** [지역, 지점 이름…] 묶음을 Branch 로 펼친다 */
+const group = (sido: Sido, regionId: RegionId, rows: readonly (readonly [string, ...string[]])[], partner = false): Branch[] =>
+  rows.flatMap(([area, ...names]) => names.map((name) => ({ name, area, sido, regionId, ...(partner ? { partner } : {}) })));
 
 export const BRANCHES: readonly Branch[] = [
-  { id: 'gangnam-seocho', name: '강남·서초 직영센터', sido: '서울', regionId: 'seoul', tel: TEL },
-  { id: 'songpa-gangdong', name: '송파·강동 센터', sido: '서울', regionId: 'seoul', tel: TEL },
-  { id: 'mapo-yongsan', name: '마포·용산 센터', sido: '서울', regionId: 'seoul', tel: TEL },
-  { id: 'nowon-gangbuk', name: '노원·강북 센터', sido: '서울', regionId: 'seoul', tel: TEL },
-  { id: 'songdo-yeonsu', name: '송도·연수 센터', sido: '인천', regionId: 'incheon', tel: TEL },
-  { id: 'bupyeong-gyeyang', name: '부평·계양 센터', sido: '인천', regionId: 'incheon', tel: TEL },
-  { id: 'cheongna-seogu', name: '청라·서구 센터', sido: '인천', regionId: 'incheon', tel: TEL },
-  { id: 'bundang-pangyo', name: '분당·판교 센터', sido: '경기', regionId: 'gyeonggi', tel: TEL },
-  { id: 'suwon-yongin', name: '수원·용인 센터', sido: '경기', regionId: 'gyeonggi', tel: TEL },
-  { id: 'ilsan-paju', name: '일산·파주 센터', sido: '경기', regionId: 'gyeonggi', tel: TEL },
-  { id: 'hanam-namyangju', name: '하남·남양주 센터', sido: '경기', regionId: 'gyeonggi', tel: TEL },
-  { id: 'chuncheon', name: '춘천 센터', sido: '강원', regionId: 'gangwon', tel: TEL },
-  { id: 'wonju', name: '원주 센터', sido: '강원', regionId: 'gangwon', tel: TEL },
-  { id: 'gangneung', name: '강릉 센터', sido: '강원', regionId: 'gangwon', tel: TEL },
-  { id: 'daejeon-yuseong', name: '대전 유성 센터', sido: '대전', regionId: 'chung', tel: TEL },
-  { id: 'sejong', name: '세종 센터', sido: '세종', regionId: 'chung', tel: TEL },
-  { id: 'cheonan-asan', name: '천안·아산 센터', sido: '충남', regionId: 'chung', tel: TEL },
-  { id: 'cheongju', name: '청주 센터', sido: '충북', regionId: 'chung', tel: TEL },
-  { id: 'gwangju-sangmu', name: '광주 상무 센터', sido: '광주', regionId: 'jeolla', tel: TEL },
-  { id: 'jeonju', name: '전주 센터', sido: '전북', regionId: 'jeolla', tel: TEL },
-  { id: 'yeosu-suncheon', name: '여수·순천 센터', sido: '전남', regionId: 'jeolla', tel: TEL },
-  { id: 'daegu-suseong', name: '대구 수성 센터', sido: '대구', regionId: 'daegu', tel: TEL },
-  { id: 'pohang', name: '포항 센터', sido: '경북', regionId: 'daegu', tel: TEL },
-  { id: 'gumi', name: '구미 센터', sido: '경북', regionId: 'daegu', tel: TEL },
-  { id: 'busan-haeundae', name: '부산 해운대 센터', sido: '부산', regionId: 'busan', tel: TEL },
-  { id: 'ulsan', name: '울산 센터', sido: '울산', regionId: 'busan', tel: TEL },
-  { id: 'changwon', name: '창원 센터', sido: '경남', regionId: 'busan', tel: TEL },
-  { id: 'jeju-si', name: '제주시 센터', sido: '제주', regionId: 'jeju', tel: TEL },
-  { id: 'seogwipo', name: '서귀포 협력점', sido: '제주', regionId: 'jeju', tel: TEL },
+  /* 서울 */
+  ...group('서울', 'seoul', [
+    ['강남구', 'VIP점', '강남1호점', '개포점', '대치점', '도곡점', '논현신사점', '강남삼성점', '압구정점', '강남일원점', '강남청담점', '역삼점', '강남자곡점'],
+    ['서초구', '신반포점', '서초양재점', '서초점', '서초우면점', '구반포점', '잠원점', '방배점', '서초내곡점'],
+    ['송파구', '송파가락점', '문정특수점', '거여마천점', '송파석촌점', '잠실A점', '송파점', '송파풍납점', '송파신천점', '송파방이점'],
+    ['강동구', '강동점'],
+    ['광진구', '광진광장점'],
+    ['성동구', '성동점'],
+    ['중구', '중구명동점'],
+    ['용산구', '용산점'],
+    ['마포구', '마포점'],
+    ['은평구', '진관점'],
+    ['강북구', '강북미아점'],
+    ['성북구', '성북길음점'],
+    ['도봉구', '방학점'],
+    ['노원구', '노원상계점'],
+    ['강서구', '마곡점'],
+    ['양천구', '목동점'],
+    ['영등포구', '영등포점'],
+    ['동작구', '동작점'],
+  ]),
+  /* 인천 */
+  ...group('인천', 'incheon', [['인천', '인천송도점', '인천서구점', '백령연평점']]),
+  /* 경기 */
+  ...group('경기', 'gyeonggi', [
+    ['성남', '분당이매점', '분당수내점', '분당야탑점', '분당서현점', '분당구미점', '정자점', '서판교점', '동판교점', '위례점', '성남특수점', '스토리지1호점'],
+    ['용인', '용인상현점', '죽전보정점', '수지동천점'],
+    ['수원', '수원점', '수원권선점', '광교점'],
+    ['동탄', '서동탄점', '신동탄점'],
+    ['오산', '오산점'],
+    ['평택', '평택점'],
+    ['안양', '안양점'],
+    ['과천', '과천점'],
+    ['부천', '부천중동점'],
+    ['김포', '김포점'],
+    ['고양', '일산동구점', '고양덕양점'],
+    ['파주', '파주점'],
+    ['양주', '경기양주점'],
+    ['의정부', '의정부점'],
+    ['남양주', '남양주점'],
+    ['구리', '경기구리점', '스토리지3호점'],
+    ['하남', '하남점', '하남특수점'],
+    ['광주', '광주점'],
+    ['이천', '이천점'],
+  ]),
+  /* 강원 */
+  ...group('강원', 'gangwon', [['춘천', '춘천점'], ['원주', '강원원주점']]),
+  /* 대전·세종·충청 */
+  ...group('대전', 'chung', [['대전', '대전유성점', '대전둔산점']]),
+  ...group('세종', 'chung', [['세종', '세종점']]),
+  ...group('충북', 'chung', [['청주', '청주청원점'], ['충주', '충주점']]),
+  ...group('충남', 'chung', [['천안', '천안점'], ['아산', '아산점']]),
+  ...group('충남', 'chung', [['당진·홍성·서산·예산', '개미익스프레스']], true),
+  /* 광주·전라 */
+  ...group('광주', 'jeolla', [['광주', '광주광산점']]),
+  ...group('전북', 'jeolla', [['전주', '전주덕진점']]),
+  ...group('전남', 'jeolla', [['목포', 'OK이사이사']], true),
+  /* 대구·경북 */
+  ...group('대구', 'daegu', [['대구', '대구수성점', '대구달서점']]),
+  ...group('경북', 'daegu', [['포항·경주', '포항경주점']]),
+  /* 부산·경남 */
+  ...group('부산', 'busan', [['부산', '부산동래점', '부산해운대A점']]),
+  ...group('경남', 'busan', [['창원', '창원점']]),
+  ...group('경남', 'busan', [['진주·거제·통영·사천', '뉴월드익스프레스']], true),
+  /* 제주 */
+  ...group('제주', 'jeju', [['제주', '제주점']]),
 ];
 
 /* ---------- 홈 #network 권역 안내 ---------- */
 export type Region = {
   id: RegionId;
   name: string;
-  hub: string;
-  /** 주요 지점 이름 — BRANCHES 에서 만든다 */
-  centers: string[];
+  /** 권역에 속한 시·도 (안내 문구용) */
   cover: string;
-  tel: string;
+  branches: Branch[];
 };
 
-const REGION_META: readonly Omit<Region, 'centers'>[] = [
-  { id: 'seoul', name: '서울', hub: '서울 본사 · 서초 통합관제센터', cover: '서울 25개 자치구 전역', tel: TEL },
-  { id: 'incheon', name: '인천', hub: '인천 서부 센터', cover: '인천 전역 · 강화·옹진 협의', tel: TEL },
-  { id: 'gyeonggi', name: '경기', hub: '경기 남부 거점 · 물류창고', cover: '경기 31개 시·군 전역', tel: TEL },
-  { id: 'gangwon', name: '강원', hub: '강원 센터', cover: '강원 영서·영동 전역', tel: TEL },
-  { id: 'chung', name: '대전·충청', hub: '대전 중부 거점', cover: '대전·세종·충북·충남', tel: TEL },
-  { id: 'jeolla', name: '광주·전라', hub: '광주 호남 거점', cover: '광주·전북·전남', tel: TEL },
-  { id: 'daegu', name: '대구·경북', hub: '대구 영남 북부 거점', cover: '대구·경북 전역', tel: TEL },
-  { id: 'busan', name: '부산·울산·경남', hub: '부산 영남 남부 거점', cover: '부산·울산·경남 전역', tel: TEL },
-  { id: 'jeju', name: '제주', hub: '제주 센터 · 해상 연계', cover: '제주 전역 · 육지↔제주 해상 이사', tel: TEL },
+const REGION_META: readonly Omit<Region, 'branches'>[] = [
+  { id: 'seoul', name: '서울', cover: '서울특별시' },
+  { id: 'incheon', name: '인천', cover: '인천광역시' },
+  { id: 'gyeonggi', name: '경기', cover: '경기도' },
+  { id: 'gangwon', name: '강원', cover: '강원특별자치도' },
+  { id: 'chung', name: '대전·충청', cover: '대전 · 세종 · 충북 · 충남' },
+  { id: 'jeolla', name: '광주·전라', cover: '광주 · 전북 · 전남' },
+  { id: 'daegu', name: '대구·경북', cover: '대구 · 경북' },
+  { id: 'busan', name: '부산·경남', cover: '부산 · 울산 · 경남' },
+  { id: 'jeju', name: '제주', cover: '제주특별자치도' },
 ];
 
 export const REGIONS: readonly Region[] = REGION_META.map((r) => ({
   ...r,
-  centers: BRANCHES.filter((b) => b.regionId === r.id).map((b) => b.name),
+  branches: BRANCHES.filter((b) => b.regionId === r.id),
 }));
 
 export const DEFAULT_REGION_ID: RegionId = 'seoul';
