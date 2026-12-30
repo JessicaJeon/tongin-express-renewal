@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MapPin, Star } from 'lucide-react';
 import { BOARD_UI, COMPLIMENT_UI } from '@/content/board/ui';
 import type { Compliment } from '@/lib/content/types';
@@ -22,6 +22,28 @@ export default function ComplimentBoard({ items }: { items: readonly Compliment[
       else next.add(id);
       return next;
     });
+
+  // 주소의 #후기id (홈 첫 화면 후기 카드에서 이동) — 해당 후기를 펼치고 강조한 뒤 카드 위쪽이 보이게 스크롤
+  const [focused, setFocused] = useState('');
+  useEffect(() => {
+    let done = '';
+    const apply = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id || id === done || !items.some((c) => c.id === id)) return;
+      done = id;
+      setFocused(id);
+      setOpen((prev) => new Set(prev).add(id));
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
+    };
+    apply();
+    // 다른 페이지에서 이동해 오면 주소의 # 가 첫 렌더 뒤에 붙는 경우가 있어 한 번 더 확인
+    const retry = window.setTimeout(apply, 200);
+    window.addEventListener('hashchange', apply);
+    return () => {
+      window.clearTimeout(retry);
+      window.removeEventListener('hashchange', apply);
+    };
+  }, [items]);
 
   const filtered = service ? items.filter((c) => c.service === service) : items;
   const shown = filtered.slice(0, limit);
@@ -57,7 +79,7 @@ export default function ComplimentBoard({ items }: { items: readonly Compliment[
         <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((c) => (
             <li key={c.id}>
-              <article className="flex h-full flex-col rounded-3xl border border-ink/10 bg-white p-7">
+              <article id={c.id} className={`flex h-full flex-col rounded-3xl border bg-white p-7 ${focused === c.id ? 'border-bronze shadow-glow' : 'border-ink/10'}`}>
                 <div className="flex items-center justify-between gap-3">
                   <span className="flex gap-0.5" role="img" aria-label={COMPLIMENT_UI.rating(c.rating)}>
                     {Array.from({ length: 5 }, (_, i) => (

@@ -1,11 +1,17 @@
-import { ArrowDown, Check, Flag, MapPin, ShieldCheck, Sparkles, Star } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, Flag, MapPin, ShieldCheck, Sparkles, Star } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Reveal from '@/components/ui/Reveal';
 import { HERO, HERO_MOCK } from '@/content/home';
+import { getCompliments } from '@/lib/content/board';
 
 /* ===== 2. HERO (헤리티지 & 프리미엄) ===== */
-export default function Hero() {
+export default async function Hero() {
   const m = HERO_MOCK;
+  // 관제 목업 속 후기 카드 · 별점은 실제 칭찬합시다 후기에서 가져온다 (없으면 최신 후기)
+  const reviews = await getCompliments();
+  const review = reviews.find((c) => c.id === m.review.complimentId) ?? reviews[0];
+  // 일반 링크(<a>)로 이동 — 새 페이지로 열어야 후기 위치 이동·강조가 확실하게 동작한다 (Link 는 화면 맨 위로 되돌림)
+  const reviewHref = review ? `${m.review.href}#${review.id}` : m.review.href;
   return (
     <section className="hero-bg relative overflow-hidden pt-[76px] text-white">
       <div className="grid-lines pointer-events-none absolute inset-0" />
@@ -76,37 +82,48 @@ export default function Hero() {
 
             {/* grid */}
             <div className="mt-5 grid grid-cols-6 gap-3">
-              {/* Manager card */}
-              <div className="glass col-span-6 flex items-center gap-4 rounded-2xl p-4 sm:col-span-4">
-                <div className="relative">
+              {/* Review card — 실제 칭찬합시다 후기 */}
+              <a
+                href={reviewHref}
+                title={m.review.linkHint}
+                className="glass group col-span-6 flex items-center gap-4 rounded-2xl p-4 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-light sm:col-span-4"
+              >
+                <div className="relative shrink-0">
                   <div className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-bronze-light to-bronze-dark font-serif text-xl font-bold">
-                    {m.manager.initial}
+                    {review?.author.charAt(0)}
                   </div>
                   <span className="absolute -bottom-0.5 -right-0.5 grid h-5 w-5 place-items-center rounded-full border-2 border-ink bg-emerald-400">
                     <Check className="h-3 w-3 text-ink" aria-hidden="true" />
                   </span>
                 </div>
-                <div className="min-w-0">
-                  <p className="text-[11px] font-semibold tracking-wider text-bronze-light">{m.manager.role}</p>
-                  <p className="truncate text-[15px] font-semibold">
-                    {m.manager.name} <span className="font-normal text-white/50">{m.manager.career}</span>
-                  </p>
-                  <p className="mt-0.5 text-[12px] text-white/60">{m.manager.status}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-semibold tracking-wider text-bronze-light">{m.review.role}</p>
+                  <p className="truncate text-[15px] font-semibold">{review?.title}</p>
+                  {review && (
+                    <p className="mt-0.5 text-[12px] text-white/60">
+                      {review.author} {m.review.customerSuffix} · {m.review.dateLabel} {review.date.replaceAll('-', '.')}
+                    </p>
+                  )}
                 </div>
-              </div>
-              {/* Score */}
-              <div className="glass col-span-3 rounded-2xl p-4 sm:col-span-2">
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-white/50 transition group-hover:text-white" aria-hidden="true" />
+              </a>
+              {/* Score — 같은 후기의 별점 */}
+              <a
+                href={reviewHref}
+                title={m.review.linkHint}
+                className="glass col-span-3 rounded-2xl p-4 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze-light sm:col-span-2"
+              >
                 <p className="text-[11px] text-white/55">{m.score.label}</p>
                 <p className="mt-1 font-serif text-2xl font-bold">
-                  {m.score.value}
+                  {review?.rating}
                   <span className="text-sm text-white/50">{m.score.max}</span>
                 </p>
                 <div className="mt-1 flex gap-0.5 text-bronze-light" aria-hidden="true">
                   {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} className="h-3 w-3 fill-current" />
+                    <Star key={i} className={`h-3 w-3 ${review && i < review.rating ? 'fill-current' : 'opacity-30'}`} />
                   ))}
                 </div>
-              </div>
+              </a>
               {/* Crew (mobile) */}
               <div className="glass col-span-3 rounded-2xl p-4 sm:hidden">
                 <p className="text-[11px] text-white/55">{m.crew.label}</p>

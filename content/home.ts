@@ -1,7 +1,7 @@
 /**
  * 홈 문구 · 목록 데이터 — 원본: _legacy/index.html <main>
  * 문구 수정은 이 파일에서. 컴포넌트(components/home/*)는 렌더링만 한다.
- * ※ hero 목업의 담당자·주문번호·만족도·경로 등은 시연용 예시 값 (실데이터 아님)
+ * ※ hero 목업의 주문번호·인력·경로 등은 시연용 예시 값 (실데이터 아님). 후기 카드·별점만 실제 칭찬합시다 후기(HERO_MOCK.review)
  */
 import {
   Award,
@@ -45,14 +45,16 @@ export const HERO = {
 export const HERO_MOCK = {
   title: '통인 스마트 이사 관제',
   orderNo: 'Order #TI-20261211-084',
-  manager: {
-    initial: '김',
-    role: '1:1 전담 매니저',
-    name: '김통인 팀장',
-    career: '· 경력 21년',
-    status: '전담 팀장 배정 완료 · 오늘 09:12',
+  /** 실제 칭찬합시다 후기 1건 (content/board/compliments.json 의 id) — 누르면 해당 후기로 이동 */
+  review: {
+    complimentId: 'c-1890',
+    role: '칭찬합시다 · 실제 고객 후기',
+    customerSuffix: '고객',
+    dateLabel: '이사일',
+    href: '/customer/compliment',
+    linkHint: '칭찬합시다에서 후기 전문 보기',
   },
-  score: { label: '고객 만족도', value: '4.9', max: '/5' },
+  score: { label: '고객 별점', max: '/5' },
   crew: { label: '투입 인력', value: '6', unit: '명', detail: '패커4 · 주방1 · 팀장1' },
   route: { from: '서초구 반포동', to: '성남시 분당구', distance: '23.4km' },
   progress: [
