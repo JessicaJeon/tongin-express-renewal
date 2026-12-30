@@ -6,7 +6,7 @@ import { ChevronDown, Crosshair, Phone } from 'lucide-react';
 import PhoneLink from '@/components/ui/PhoneLink';
 import { FRANCHISEE_UI } from '@/content/board/ui';
 import { FRANCHISE_MAP, SIDO_POSITIONS } from '@/content/map-positions';
-import { SIDO, branchTel, branchesBySido, type Branch, type Sido } from '@/content/regions';
+import { SIDO_BY_REGION, branchTel, branchesBySido, type Branch, type Sido } from '@/content/regions';
 
 const UI = FRANCHISEE_UI;
 /** 위치 조정 모드 — 개발 서버에서만 (프로덕션 빌드에서는 코드째 빠진다) */
@@ -16,7 +16,8 @@ const NEST_OVER = 10;
 
 type Area = { area: string; branches: Branch[] };
 
-const DATA = SIDO.map((sido) => {
+/** 권역 순서 (수도권 → 강원 → 충청 → 호남 → 영남 → 제주) */
+const DATA = SIDO_BY_REGION.map((sido) => {
   const branches = branchesBySido(sido);
   const areas = branches.reduce<Area[]>((acc, b) => {
     const last = acc.at(-1);

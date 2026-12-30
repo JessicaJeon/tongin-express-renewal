@@ -17,6 +17,12 @@ export const SIDO = [
 ] as const;
 export type Sido = (typeof SIDO)[number];
 
+/** 권역 순서 (가맹점 목록 표시 순서) — 수도권 → 강원 → 충청 → 호남 → 영남 → 제주 */
+export const SIDO_BY_REGION: readonly Sido[] = [
+  '서울', '인천', '경기', '강원', '대전', '세종', '충북', '충남',
+  '광주', '전북', '전남', '대구', '경북', '부산', '울산', '경남', '제주',
+];
+
 export type RegionId = 'seoul' | 'incheon' | 'gyeonggi' | 'gangwon' | 'chung' | 'jeolla' | 'daegu' | 'busan' | 'jeju';
 
 export type Branch = {
