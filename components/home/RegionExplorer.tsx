@@ -16,6 +16,13 @@ export default function RegionExplorer() {
   const r = REGIONS.find((x) => x.id === regionId) ?? REGIONS[0];
   const franchise = r.branches.filter((b) => !b.partner);
   const partners = r.branches.filter((b) => b.partner);
+  /** 지역(구·시)별 묶음 — content/regions.ts 순서 유지 */
+  const areas = franchise.reduce<{ area: string; names: string[] }[]>((acc, b) => {
+    const last = acc.at(-1);
+    if (last?.area === b.area) last.names.push(b.name);
+    else acc.push({ area: b.area, names: [b.name] });
+    return acc;
+  }, []);
 
   return (
     <Reveal className="mt-20 grid overflow-hidden rounded-[32px] border border-ink/10 lg:grid-cols-[1fr_1.1fr]">
@@ -74,10 +81,17 @@ export default function RegionExplorer() {
           {franchise.length > 0 && (
             <>
               <p className="mt-6 text-[12px] font-semibold tracking-wider text-ink/65">{NETWORK.listLabel}</p>
-              <ul className="mt-3 flex flex-wrap gap-1.5">
-                {franchise.map((b) => (
-                  <li key={b.name} title={b.area} className="rounded-full border border-ink/10 bg-white px-3 py-1.5 text-[13px]">
-                    {b.name}
+              <ul className="mt-3 grid gap-x-4 gap-y-2.5 sm:grid-cols-2">
+                {areas.map((a) => (
+                  <li key={a.area} className={`flex items-start gap-3 ${a.names.length >= 3 ? 'sm:col-span-2' : ''}`}>
+                    <span className="w-14 shrink-0 pt-1.5 text-[12px] font-semibold text-bronze">{a.area}</span>
+                    <ul className="flex flex-wrap gap-1.5" aria-label={a.area}>
+                      {a.names.map((n) => (
+                        <li key={n} className="rounded-full border border-ink/10 bg-white px-3 py-1 text-[13px]">
+                          {n}
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
               </ul>
