@@ -31,7 +31,7 @@ export type EstimateResult = {
   /** 예상 견적 범위 (원) */
   priceMin: number;
   priceMax: number;
-  /** "2,300,000 ~ 3,200,000" (원 단위 표기 없이) */
+  /** "1,800,000 ~ 2,300,000" (원 단위 표기 없이) */
   priceText: string;
   /** 추천 투입 인력 목록 (예: ['전문 패커 4명', '주방이모 1명']) */
   crew: string[];

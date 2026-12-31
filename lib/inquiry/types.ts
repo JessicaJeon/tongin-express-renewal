@@ -13,7 +13,7 @@ export type EstimateSnapshot = {
   sizeLabel: string;
   optLabels: string[];
   pkg: string;
-  /** "2,300,000 ~ 3,200,000원" */
+  /** "1,800,000 ~ 2,300,000원" */
   priceText: string;
   priceMin: number;
   priceMax: number;
