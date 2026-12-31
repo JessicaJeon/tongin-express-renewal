@@ -72,6 +72,8 @@ export default function Estimator({ aiEnabled = false }: { /** GEMINI_API_KEY �
   const [opts, setOpts] = useState<ReadonlySet<OptionId>>(() => new Set());
   /** AI 반영 직전 선택 (되돌리기용) */
   const beforeAi = useRef<{ svc: ServiceId; size: SizeId; opts: ReadonlySet<OptionId> } | null>(null);
+  /** 초기화할 때마다 올려 AI 입력칸을 새로 그린다 (입력 문장·결과·안내 모두 비움) */
+  const [aiResetKey, setAiResetKey] = useState(0);
 
   const result = useMemo(() => calc({ svc, size, opts }), [svc, size, opts]);
   const t = ESTIMATOR;
@@ -92,10 +94,13 @@ export default function Estimator({ aiEnabled = false }: { /** GEMINI_API_KEY �
     });
   };
 
+  /** 초기화 — 선택(서비스·평형·옵션)과 AI 입력칸·되돌리기 기억까지 모두 처음 상태로 */
   const reset = () => {
-    setOpts(new Set());
+    setSvc(DEFAULT_SERVICE);
     setSize(DEFAULT_SIZE);
-    selectService(DEFAULT_SERVICE);
+    setOpts(new Set());
+    beforeAi.current = null;
+    setAiResetKey((k) => k + 1);
   };
 
   // GNB 해외이사 프리셋 · 서비스 모달 CTA
@@ -152,7 +157,7 @@ export default function Estimator({ aiEnabled = false }: { /** GEMINI_API_KEY �
 
         {aiEnabled && (
           <Reveal>
-            <EstimatorAiBox onApply={applyAi} onUndo={undoAi} />
+            <EstimatorAiBox key={aiResetKey} onApply={applyAi} onUndo={undoAi} />
           </Reveal>
         )}
 
